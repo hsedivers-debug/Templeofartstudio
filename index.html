@@ -1,1 +1,78 @@
 <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Temple of Art Studio</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Georgia,serif;background:#0a0a0a;color:#f2f2f2;line-height:1.6}
+a{color:#d4af37;text-decoration:none}
+nav{position:sticky;top:0;background:#000;border-bottom:1px solid #d4af37;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;z-index:10}
+.logo{font-size:1.3rem;letter-spacing:4px;color:#d4af37}
+nav ul{list-style:none;display:flex;gap:28px}
+nav ul a{color:#f2f2f2;font-size:.95rem}
+nav ul a:hover{color:#d4af37}
+.hero{min-height:85vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 8%}
+.hero h1{font-size:3.2rem;letter-spacing:6px;color:#d4af37;margin-bottom:18px}
+.hero p{font-size:1.25rem;max-width:700px;color:#ccc;margin-bottom:34px}
+.btn{display:inline-block;border:1px solid #d4af37;color:#d4af37;padding:14px 34px;letter-spacing:2px}
+.btn:hover{background:#d4af37;color:#000}
+section{padding:90px 8%}
+h2{font-size:2.2rem;color:#d4af37;text-align:center;margin-bottom:14px;letter-spacing:3px}
+.sub{text-align:center;color:#aaa;max-width:700px;margin:0 auto 50px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}
+.card{border:1px solid #333;padding:34px;background:#111}
+.card:hover{border-color:#d4af37}
+.card h3{color:#d4af37;margin-bottom:12px}
+.price{font-size:1.6rem;margin:12px 0}
+.dark{background:#000}
+footer{text-align:center;padding:40px;border-top:1px solid #222;color:#777;font-size:.9rem}
+@media(max-width:700px){nav ul{display:none}.hero h1{font-size:2.2rem}}
+</style>
+</head>
+<body>
+<nav>
+<div class="logo">TEMPLE OF ART</div>
+<ul>
+<li><a href="#ai">AI for Business</a></li>
+<li><a href="#studio">Studio</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+<div class="hero">
+<h1>TEMPLE OF ART STUDIO</h1>
+<p>AI agents, chatbots and automations for real estate, construction and hospitality, plus original music and creative content.</p>
+<a class="btn" href="#contact">START A PROJECT</a>
+</div>
+<section id="ai">
+<h2>AI FOR BUSINESS</h2>
+<p class="sub">Custom AI systems that take real work off your team.</p>
+<div class="grid">
+<div class="card"><h3>Starter</h3><div class="price">From $1,500</div><p>A custom AI chatbot for your website that answers customers and captures leads.</p></div>
+<div class="card"><h3>Professional</h3><div class="price">From $4,000</div><p>An AI agent connected to your tools that handles bookings, emails and daily tasks.</p></div>
+<div class="card"><h3>Enterprise</h3><div class="price">Custom</div><p>Full automation for your operations, built around your business.</p></div>
+</div>
+</section>
+<section id="studio" class="dark">
+<h2>THE STUDIO</h2>
+<p class="sub">Original music, kids' animation and gaming content.</p>
+<div class="grid">
+<div class="card"><h3>Music</h3><p>Original production and soundtracks.</p></div>
+<div class="card"><h3>Animation</h3><p>Creative animated content for kids.</p></div>
+<div class="card"><h3>Gaming</h3><p>Game content and creative projects.</p></div>
+</div>
+</section>
+<section id="about">
+<h2>ABOUT</h2>
+<p class="sub">Founded by an engineer with years in hotel operations and construction, Temple of Art Studio builds practical AI that solves real problems.</p>
+</section>
+<section id="contact" class="dark">
+<h2>CONTACT</h2>
+<p class="sub">Tell us about your business and we'll show you what AI can do for it.</p>
+<p style="text-align:center"><a class="btn" href="mailto:info@templeofartstudio.com">info@templeofartstudio.com</a></p>
+</section>
+<footer>&copy; 2026 Temple of Art Studio, LLC. All rights reserved.</footer>
+</body>
+</html>
