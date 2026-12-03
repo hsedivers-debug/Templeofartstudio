@@ -3,76 +3,142 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Temple of Art Studio</title>
+<title>Temple of Art Studio — Intelligent Solutions. Crafted Like Art.</title>
+<meta name="description" content="Temple of Art Studio is a California AI company: automation, custom AI agents, chatbots, content, web + AI, business intelligence and AI strategy.">
+<link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
 <style>
+:root{--bg:#07061a;--ink:#f4f2ff;--muted:#9d97c4;--a:#8a63ff;--b:#36e5ff;--c:#ff5ea8;--line:rgba(255,255,255,.09)}
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Georgia,serif;background:#0a0a0a;color:#f2f2f2;line-height:1.6}
-a{color:#d4af37;text-decoration:none}
-nav{position:sticky;top:0;background:#000;border-bottom:1px solid #d4af37;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;z-index:10}
-.logo{font-size:1.3rem;letter-spacing:4px;color:#d4af37}
-nav ul{list-style:none;display:flex;gap:28px}
-nav ul a{color:#f2f2f2;font-size:.95rem}
-nav ul a:hover{color:#d4af37}
-.hero{min-height:85vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 8%}
-.hero h1{font-size:3.2rem;letter-spacing:6px;color:#d4af37;margin-bottom:18px}
-.hero p{font-size:1.25rem;max-width:700px;color:#ccc;margin-bottom:34px}
-.btn{display:inline-block;border:1px solid #d4af37;color:#d4af37;padding:14px 34px;letter-spacing:2px}
-.btn:hover{background:#d4af37;color:#000}
-section{padding:90px 8%}
-h2{font-size:2.2rem;color:#d4af37;text-align:center;margin-bottom:14px;letter-spacing:3px}
-.sub{text-align:center;color:#aaa;max-width:700px;margin:0 auto 50px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}
-.card{border:1px solid #333;padding:34px;background:#111}
-.card:hover{border-color:#d4af37}
-.card h3{color:#d4af37;margin-bottom:12px}
-.price{font-size:1.6rem;margin:12px 0}
-.dark{background:#000}
-footer{text-align:center;padding:40px;border-top:1px solid #222;color:#777;font-size:.9rem}
-@media(max-width:700px){nav ul{display:none}.hero h1{font-size:2.2rem}}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+canvas#galaxy{position:fixed;inset:0;z-index:0;width:100%;height:100%}
+.veil{position:fixed;inset:0;z-index:0;background:linear-gradient(180deg,rgba(7,6,26,.1),rgba(7,6,26,.75) 70%,var(--bg));pointer-events:none}
+main{position:relative;z-index:1}
+nav{position:fixed;top:0;left:0;right:0;z-index:9;display:flex;align-items:center;justify-content:space-between;padding:22px 5%;mix-blend-mode:screen}
+.brand{font-family:Syne,sans-serif;font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:.8rem;display:flex;align-items:center;gap:12px}
+.brand img,.brand svg{width:30px;height:30px}
+.menu{display:flex;gap:6px}
+.menu a{padding:10px 18px;border-radius:999px;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px solid transparent;transition:.3s}
+.menu a:hover{border-color:var(--line);color:#fff;background:rgba(255,255,255,.04)}
+.menu a.cta{background:#fff;color:#07061a;font-weight:600}
+/* HERO: logo as centerpiece */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 5% 60px;position:relative}
+.logo-stage{position:relative;width:min(900px,92vw);margin:0 auto 10px;perspective:1200px;animation:float 7s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) translateX(0)}30%{transform:translateY(-18px) translateX(10px)}70%{transform:translateY(-8px) translateX(-10px)}}
+.logo-stage img{transition:transform .25s ease-out;transform-style:preserve-3d}
+.logo-stage::before{content:"";position:absolute;left:50%;top:58%;width:90%;height:10%;transform:translate(-50%,-50%) rotateX(70deg);border-radius:50%;background:radial-gradient(ellipse,rgba(54,229,255,.35),transparent 70%);filter:blur(18px)}
+.logo-stage img{position:relative;width:100%;height:auto;display:block;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 6px 10px rgba(54,229,255,.55)) drop-shadow(0 30px 40px rgba(138,99,255,.35));animation:reveal 2.4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes reveal{0%{opacity:0;transform:scale(.3) translateY(-60vh) rotateX(40deg);filter:blur(10px)}70%{opacity:1;filter:blur(0)}100%{opacity:1;transform:rotateX(14deg)}}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:.72rem;letter-spacing:.4em;text-transform:uppercase;color:var(--b);margin:10px 0 22px}
+.kicker i{width:8px;height:8px;border-radius:50%;background:var(--b);box-shadow:0 0 16px var(--b);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.3}}
+h1{font-family:Syne,sans-serif;font-weight:800;font-size:clamp(2.2rem,6.5vw,5.6rem);line-height:1;letter-spacing:-.03em;text-transform:uppercase}
+h1 .grad{background:linear-gradient(90deg,var(--a),var(--b) 55%,var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:600px;color:var(--muted);font-size:1.08rem;font-weight:300;margin:24px auto 34px}
+.btn{display:inline-flex;align-items:center;gap:14px;padding:18px 30px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);backdrop-filter:blur(10px);font-weight:500;letter-spacing:.04em;transition:.3s}
+.btn:hover{background:#fff;color:#07061a}
+.btn b{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;color:#07061a;font-size:1.1rem}
+/* MARQUEE */
+.marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;white-space:nowrap}
+.marquee div{display:inline-block;animation:mq 30s linear infinite;font-family:Syne,sans-serif;font-size:.85rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+.marquee span{margin:0 34px}.marquee span::before{content:"✦";color:var(--a);margin-right:34px}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* SERVICES: horizontal snap rail */
+.sec{padding:120px 5%}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:50px;flex-wrap:wrap}
+h2{font-family:Syne,sans-serif;font-weight:700;font-size:clamp(2rem,5vw,4rem);letter-spacing:-.03em;line-height:1}
+.sec-head p{max-width:380px;color:var(--muted);font-weight:300}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:24px;scrollbar-width:none;margin:0 -5%;padding-inline:5%}
+.rail::-webkit-scrollbar{display:none}
+.slab{flex:0 0 min(360px,82vw);min-width:0;scroll-snap-align:start;aspect-ratio:3/4;border-radius:28px;padding:34px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--line)}
+.slab::before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;filter:blur(60px);opacity:.55;right:-80px;top:-80px;background:var(--a)}
+.slab:nth-child(3n+2)::before{background:var(--b)}.slab:nth-child(3n)::before{background:var(--c)}
+.slab .n{font-family:Syne,sans-serif;font-weight:800;font-size:4.5rem;line-height:1;opacity:.18}
+.slab h3{font-family:Syne,sans-serif;font-weight:600;font-size:1.35rem;line-height:1.2;margin-bottom:12px}
+.slab p{color:var(--muted);font-size:.95rem;font-weight:300}
+.railnav{display:flex;gap:10px;justify-content:flex-end;margin-top:6px}
+.railnav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:transparent;color:#fff;font-size:1.2rem;cursor:pointer;transition:.3s}
+.railnav button:hover{background:#fff;color:#07061a}
+/* ABOUT: big statement */
+.about{padding:140px 5%;text-align:center}
+.about p.big{font-family:Syne,sans-serif;font-weight:500;font-size:clamp(1.6rem,4vw,3.2rem);line-height:1.2;letter-spacing:-.02em;max-width:1000px;margin:0 auto 40px}
+.about p.big em{font-style:normal;color:var(--b)}
+.about p{color:var(--muted);max-width:640px;margin:0 auto;font-weight:300;font-size:1.05rem}
+.pills{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:40px}
+.pills span{padding:10px 20px;border-radius:999px;border:1px solid var(--line);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+/* CONTACT */
+.contact{margin:0 5% 60px;border-radius:36px;padding:90px 8%;text-align:center;position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(138,99,255,.25),rgba(54,229,255,.12) 50%,rgba(255,94,168,.2));border:1px solid var(--line)}
+.contact h2{font-size:clamp(2.4rem,7vw,5.5rem);margin-bottom:20px}
+.contact .mail{font-family:Syne,sans-serif;font-size:clamp(1.1rem,3vw,1.8rem);color:#fff;display:inline-block;margin-bottom:34px;border-bottom:2px solid var(--b);padding-bottom:4px}
+footer{position:relative;z-index:1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:30px 5%;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+@media(max-width:900px){nav{mix-blend-mode:normal;background:linear-gradient(180deg,rgba(7,6,26,.9),transparent)}.menu a:not(.cta){display:none}.hero{padding-top:100px}.sec-head{align-items:start}}
 </style>
 </head>
 <body>
+<canvas id="galaxy"></canvas><div class="veil"></div>
+<main>
 <nav>
-<div class="logo">TEMPLE OF ART</div>
-<ul>
-<li><a href="#ai">AI for Business</a></li>
-<li><a href="#studio">Studio</a></li>
-<li><a href="#about">About</a></li>
-<li><a href="#contact">Contact</a></li>
-</ul>
+  <a class="brand" href="#top"><img src="logo.png" alt="" style="width:46px;height:auto">Temple of Art Studio</a>
+  <div class="menu"><a href="#services">Services</a><a href="#about">About</a><a class="cta" href="#contact">Start a Project</a></div>
 </nav>
-<div class="hero">
-<h1>TEMPLE OF ART STUDIO</h1>
-<p>AI agents, chatbots and automations for real estate, construction and hospitality, plus original music and creative content.</p>
-<a class="btn" href="#contact">START A PROJECT</a>
-</div>
-<section id="ai">
-<h2>AI FOR BUSINESS</h2>
-<p class="sub">Custom AI systems that take real work off your team.</p>
-<div class="grid">
-<div class="card"><h3>Starter</h3><div class="price">From $1,500</div><p>A custom AI chatbot for your website that answers customers and captures leads.</p></div>
-<div class="card"><h3>Professional</h3><div class="price">From $4,000</div><p>An AI agent connected to your tools that handles bookings, emails and daily tasks.</p></div>
-<div class="card"><h3>Enterprise</h3><div class="price">Custom</div><p>Full automation for your operations, built around your business.</p></div>
-</div>
+
+<header class="hero" id="top">
+    <div class="logo-stage"><img src="logo-ship.png" alt="Temple of Art Studio"></div>
+  <div class="kicker"><i></i>AI Studio · California</div>
+  <h1>Intelligent Solutions. <span class="grad">Crafted Like Art.</span></h1>
+  <p class="lead">Custom automation, intelligent agents, chatbots and data systems — designed to run your business around the clock, and built to look like the future.</p>
+  <a class="btn" href="#contact">Start a Project <b>→</b></a>
+</header>
+
+<div class="marquee"><div><span>AI Automation</span><span>Custom Agents</span><span>Chatbots</span><span>Content</span><span>Web + AI</span><span>Business Intelligence</span><span>Strategy</span><span>AI Automation</span><span>Custom Agents</span><span>Chatbots</span><span>Content</span><span>Web + AI</span><span>Business Intelligence</span><span>Strategy</span></div></div>
+
+<section class="sec" id="services">
+  <div class="sec-head"><h2>What we build.</h2><p>Seven services. One intelligent operation. Swipe to explore.</p></div>
+  <div class="rail" id="rail">
+    <div class="slab"><div class="n">01</div><div><h3>AI Automation &amp; Workflow Optimization</h3><p>Repetitive tasks, approvals and data flows handled automatically, so your team focuses on decisions.</p></div></div>
+    <div class="slab"><div class="n">02</div><div><h3>Custom AI Agents &amp; Virtual Assistants</h3><p>Multilingual agents that book, follow up, answer and act — connected to the tools you already use.</p></div></div>
+    <div class="slab"><div class="n">03</div><div><h3>AI Chatbots for Support &amp; Lead Generation</h3><p>Website and WhatsApp chatbots that answer customers 24/7 and capture qualified leads.</p></div></div>
+    <div class="slab"><div class="n">04</div><div><h3>AI Content Creation &amp; Marketing</h3><p>On-brand copy, visuals and campaigns produced at the speed your market moves.</p></div></div>
+    <div class="slab"><div class="n">05</div><div><h3>Website &amp; AI Integration</h3><p>Modern websites with intelligence built in: search, recommendations, assistants and forms that think.</p></div></div>
+    <div class="slab"><div class="n">06</div><div><h3>Business Intelligence &amp; Data Insights</h3><p>Dashboards and models that turn your data into clear, daily, actionable answers.</p></div></div>
+    <div class="slab"><div class="n">07</div><div><h3>AI Strategy &amp; Consulting</h3><p>A practical roadmap for where AI pays off first in your business, and how to get there.</p></div></div>
+  </div>
+  <div class="railnav"><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></div>
 </section>
-<section id="studio" class="dark">
-<h2>THE STUDIO</h2>
-<p class="sub">Original music, kids' animation and gaming content.</p>
-<div class="grid">
-<div class="card"><h3>Music</h3><p>Original production and soundtracks.</p></div>
-<div class="card"><h3>Animation</h3><p>Creative animated content for kids.</p></div>
-<div class="card"><h3>Gaming</h3><p>Game content and creative projects.</p></div>
-</div>
+
+<section class="about" id="about">
+  <p class="big">Founded by an engineer who kept complex operations running for years — now building AI that is <em>reliable, measurable</em> and beautiful to use.</p>
+  <p>Temple of Art Studio is a California AI company. Every system is designed around your operation, not a template — for real estate, hospitality, construction and any business ready to move faster.</p>
+  <div class="pills"><span>Real Estate</span><span>Hospitality</span><span>Construction</span><span>Multilingual</span><span>24/7</span></div>
 </section>
-<section id="about">
-<h2>ABOUT</h2>
-<p class="sub">Founded by an engineer with years in hotel operations and construction, Temple of Art Studio builds practical AI that solves real problems.</p>
+
+<section class="contact" id="contact">
+  <h2>Let’s build your AI.</h2>
+  <a class="mail" href="mailto:info@templeofartstudio.com">info@templeofartstudio.com</a><br>
+  <a class="btn" href="mailto:info@templeofartstudio.com">Book a Free Consultation <b>→</b></a>
 </section>
-<section id="contact" class="dark">
-<h2>CONTACT</h2>
-<p class="sub">Tell us about your business and we'll show you what AI can do for it.</p>
-<p style="text-align:center"><a class="btn" href="mailto:info@templeofartstudio.com">info@templeofartstudio.com</a></p>
-</section>
-<footer>&copy; 2026 Temple of Art Studio, LLC. All rights reserved.</footer>
+</main>
+<footer><span>© 2026 Temple of Art Studio, LLC</span><span>California, USA</span></footer>
+<script>
+// galaxy spiral + "factory" emitter: sparks of AI streaming out of the logo
+const c=document.getElementById('galaxy'),x=c.getContext('2d');let w,h,P=[],E=[];
+function rs(){w=c.width=innerWidth;h=c.height=innerHeight;P=[];const n=Math.min(900,w*0.9);for(let i=0;i<n;i++){const arm=i%3,t=Math.random()*5+.3,r=t*Math.min(w,h)*.11,a=t*1.6+arm*2.094+(Math.random()-.5)*.6;P.push({r:r+(Math.random()-.5)*40,a,s:Math.random()*1.3+.2,o:Math.random()*.7+.2,col:['#ffffff','#b9a7ff','#8fe9ff','#ffb3d8'][i%4]})}}
+addEventListener('resize',rs);rs();
+const ship=document.querySelector('.logo-stage img');
+function emit(){const r=ship.getBoundingClientRect();if(r.bottom<0||r.top>h)return;const tx=r.left+r.width/2,ty=r.bottom-r.height*.06;for(let k=0;k<3;k++){if(E.length>420)break;const sp=1.5+Math.random()*2.5;E.push({x:tx+(Math.random()-.5)*14,y:ty,vx:(Math.random()-.5)*.9,vy:sp,l:1,sz:Math.random()*2.2+.8,col:['#36e5ff','#8a63ff','#ffffff','#9ff3ff'][Math.random()*4|0]})}
+// engine wake: two side nozzles at the triangle's top corners
+for(const sx of [r.left+r.width*.08,r.right-r.width*.08]){if(Math.random()<.35&&E.length<480)E.push({x:sx,y:r.top+r.height*.22,vx:(sx<tx?-1:1)*(.6+Math.random()),vy:1.2+Math.random(),l:.8,sz:Math.random()*1.6+.5,col:'#ff5ea8'})}}
+(function f(t){x.clearRect(0,0,w,h);const sc=scrollY,cx=w*.5,cy=h*.45-sc*.3,rot=t*.00004;
+for(const p of P){const a=p.a+rot;const px=cx+Math.cos(a)*p.r*1.25,py=cy+Math.sin(a)*p.r*.55;x.globalAlpha=p.o*(.6+.4*Math.sin(t/900+p.r));x.fillStyle=p.col;x.beginPath();x.arc(px,py,p.s,0,7);x.fill()}
+
+for(let i=E.length-1;i>=0;i--){const e=E[i];e.x+=e.vx;e.y+=e.vy;e.vy*=1.01;e.l-=.012;if(e.l<=0){E.splice(i,1);continue}x.globalAlpha=e.l;x.fillStyle=e.col;x.shadowBlur=12;x.shadowColor=e.col;x.beginPath();x.arc(e.x,e.y,e.sz,0,7);x.fill();x.shadowBlur=0}
+requestAnimationFrame(f)})(0);
+const rail=document.getElementById('rail');document.getElementById('next').onclick=()=>rail.scrollBy({left:380,behavior:'smooth'});document.getElementById('prev').onclick=()=>rail.scrollBy({left:-380,behavior:'smooth'});
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')rail.scrollBy({left:380,behavior:'smooth'});if(e.key==='ArrowLeft')rail.scrollBy({left:-380,behavior:'smooth'})});
+
+const st=document.querySelector('.logo-stage img');addEventListener('pointermove',e=>{const rx=((e.clientY/innerHeight)-.5)*-10,ry=((e.clientX/innerWidth)-.5)*14;st.style.transform=`rotateX(${14+rx}deg) rotateY(${ry}deg)`});
+</script>
 </body>
 </html>
