@@ -25,11 +25,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:9;display:flex;align-items:cente
 .menu a.cta{background:#fff;color:#07061a;font-weight:600}
 /* HERO: logo as centerpiece */
 .hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 5% 60px;position:relative}
-.logo-stage{position:relative;width:min(400px,70vw);margin:0 auto 10px;perspective:1200px;animation:float 7s ease-in-out infinite}
 @keyframes float{0%,100%{transform:translateY(0) translateX(0)}30%{transform:translateY(-18px) translateX(10px)}70%{transform:translateY(-8px) translateX(-10px)}}
-.logo-stage img{transition:transform .25s ease-out;transform-style:preserve-3d}
-.logo-stage::before{content:"";position:absolute;left:50%;top:58%;width:90%;height:10%;transform:translate(-50%,-50%) rotateX(70deg);border-radius:50%;background:radial-gradient(ellipse,rgba(54,229,255,.35),transparent 70%);filter:blur(18px)}
-.logo-stage img{position:relative;width:100%;height:auto;display:block;filter:drop-shadow(0 24px 30px rgba(0,0,0,.6)) drop-shadow(0 0 40px rgba(138,99,255,.18));animation:reveal 2.4s cubic-bezier(.2,.8,.2,1) both}
 @keyframes reveal{0%{opacity:0;transform:scale(.3) translateY(-60vh) rotateX(40deg);filter:blur(10px)}70%{opacity:1;filter:blur(0)}100%{opacity:1;transform:none}}
 .kicker{display:inline-flex;align-items:center;gap:10px;font-size:.72rem;letter-spacing:.4em;text-transform:uppercase;color:var(--b);margin:10px 0 22px}
 .kicker i{width:8px;height:8px;border-radius:50%;background:var(--b);box-shadow:0 0 16px var(--b);animation:pulse 2s infinite}
@@ -40,6 +36,33 @@ h1 .grad{background:linear-gradient(90deg,var(--a),var(--b) 55%,var(--c));-webki
 .btn{display:inline-flex;align-items:center;gap:14px;padding:18px 30px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);backdrop-filter:blur(10px);font-weight:500;letter-spacing:.04em;transition:.3s}
 .btn:hover{background:#fff;color:#07061a}
 .btn b{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;color:#07061a;font-size:1.1rem}
+/* SHIP: intro flight, dock, contact pod */
+#ship{position:fixed;z-index:40;left:50%;top:46%;width:min(420px,72vw);transform:translate(-50%,-50%) scale(.04) rotate(-25deg);opacity:0;cursor:pointer;border:0;background:none;padding:0;filter:drop-shadow(0 22px 26px rgba(0,0,0,.6)) drop-shadow(0 0 36px rgba(138,99,255,.25))}
+#ship img{width:100%;height:auto;display:block;pointer-events:none}
+#ship.docked{left:auto;top:auto;right:22px;bottom:22px;width:118px;transform:none;opacity:1;animation:hover 5s ease-in-out infinite}
+#ship.docked::after{content:"Contact us";position:absolute;right:100%;top:50%;transform:translateY(-50%);margin-right:10px;white-space:nowrap;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#fff;background:rgba(10,8,30,.8);border:1px solid var(--line);padding:8px 14px;border-radius:999px;opacity:0;transition:opacity .3s}
+#ship.docked:hover::after,#ship.docked:focus-visible::after{opacity:1}
+#ship:focus-visible{outline:2px solid var(--b);outline-offset:6px;border-radius:12px}
+@keyframes hover{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+.hero .kicker,.hero h1,.hero .lead,.hero .btn{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.hero.show .kicker,.hero.show h1,.hero.show .lead,.hero.show .btn{opacity:1;transform:none}
+.hero.show h1{transition-delay:.12s}.hero.show .lead{transition-delay:.24s}.hero.show .btn{transition-delay:.36s}
+#pod{position:fixed;inset:0;z-index:35;display:none;align-items:flex-start;justify-content:center;padding:clamp(150px,30vh,240px) 16px 24px;background:rgba(5,4,20,.55);backdrop-filter:blur(4px)}
+#pod.open{display:flex}
+#pod .beam{position:absolute;left:50%;top:clamp(90px,18vh,150px);width:min(520px,92vw);height:70vh;transform:translateX(-50%);background:linear-gradient(180deg,rgba(54,229,255,.35),rgba(138,99,255,.08) 60%,transparent);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);animation:beam .6s ease-out both;pointer-events:none}
+@keyframes beam{from{opacity:0;transform:translateX(-50%) scaleY(.2);transform-origin:top}to{opacity:1}}
+#pod form{position:relative;width:min(440px,100%);background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border:1px solid var(--line);border-radius:24px;padding:26px;backdrop-filter:blur(14px);animation:drop .7s .25s cubic-bezier(.2,.8,.2,1) both}
+@keyframes drop{from{opacity:0;transform:translateY(-60px) scale(.9)}to{opacity:1;transform:none}}
+#pod h3{font-family:Syne,sans-serif;font-size:1.5rem;margin-bottom:4px}
+#pod p{color:var(--muted);font-size:.92rem;margin-bottom:16px}
+#pod label{display:block;font-size:.8rem;color:var(--muted);margin:10px 0 6px}
+#pod input,#pod textarea{width:100%;font:16px 'DM Sans',sans-serif;color:#fff;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+#pod textarea{min-height:110px;resize:vertical}
+#pod input:focus,#pod textarea:focus{outline:2px solid var(--b);outline-offset:1px}
+#pod .send{margin-top:16px;width:100%;min-height:48px;border:0;border-radius:999px;font:600 16px 'DM Sans',sans-serif;color:#07061a;background:linear-gradient(90deg,var(--a),var(--b));cursor:pointer}
+#pod .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.08);color:#fff;font-size:1.3rem;cursor:pointer}
+#pod .alt{display:block;text-align:center;margin-top:12px;font-size:.85rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){#ship.docked{animation:none}.hero .kicker,.hero h1,.hero .lead,.hero .btn{transition:none}}
 /* MARQUEE */
 .marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;white-space:nowrap}
 .marquee div{display:inline-block;animation:mq 30s linear infinite;font-family:Syne,sans-serif;font-size:.85rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
@@ -85,7 +108,6 @@ footer{position:relative;z-index:1;display:flex;justify-content:space-between;fl
 </nav>
 
 <header class="hero" id="top">
-    <div class="logo-stage"><img src="logo-ship-3d.png" alt="Temple of Art Studio"></div>
   <div class="kicker"><i></i>AI Studio · California</div>
   <h1>Intelligent Solutions. <span class="grad">Crafted Like Art.</span></h1>
   <p class="lead">Custom automation, intelligent agents, chatbots and data systems — designed to run your business around the clock, and built to look like the future.</p>
@@ -120,16 +142,27 @@ footer{position:relative;z-index:1;display:flex;justify-content:space-between;fl
   <a class="btn" href="mailto:info@templeofartstudio.com">Book a Free Consultation <b>→</b></a>
 </section>
 </main>
+<button id="ship" aria-label="Contact us"><img src="logo-ship-3d.png" alt="Temple of Art Studio"></button>
+<div id="pod" role="dialog" aria-modal="true" aria-labelledby="podt">
+  <div class="beam"></div>
+  <form id="podf">
+    <button type="button" class="x" aria-label="Close">×</button>
+    <h3 id="podt">Beam us your message</h3>
+    <p>Tell us what you want to build. We reply within one business day.</p>
+    <label for="pn">Name</label><input id="pn" required autocomplete="name">
+    <label for="pe">Email</label><input id="pe" type="email" required autocomplete="email">
+    <label for="pm">Your project</label><textarea id="pm" required></textarea>
+    <button class="send" type="submit">Send to the ship →</button>
+    <span class="alt">or email info@templeofartstudio.com</span>
+  </form>
+</div>
+
 <footer><span>© 2026 Temple of Art Studio, LLC</span><span>California, USA</span></footer>
 <script>
 // galaxy spiral + "factory" emitter: sparks of AI streaming out of the logo
 const c=document.getElementById('galaxy'),x=c.getContext('2d');let w,h,P=[],E=[];
 function rs(){w=c.width=innerWidth;h=c.height=innerHeight;P=[];const n=Math.min(900,w*0.9);for(let i=0;i<n;i++){const arm=i%3,t=Math.random()*5+.3,r=t*Math.min(w,h)*.11,a=t*1.6+arm*2.094+(Math.random()-.5)*.6;P.push({r:r+(Math.random()-.5)*40,a,s:Math.random()*1.3+.2,o:Math.random()*.7+.2,col:['#ffffff','#b9a7ff','#8fe9ff','#ffb3d8'][i%4]})}}
 addEventListener('resize',rs);rs();
-const ship=document.querySelector('.logo-stage img');
-function emit(){const r=ship.getBoundingClientRect();if(r.bottom<0||r.top>h)return;const tx=r.left+r.width/2,ty=r.bottom-r.height*.06;for(let k=0;k<3;k++){if(E.length>420)break;const sp=1.5+Math.random()*2.5;E.push({x:tx+(Math.random()-.5)*14,y:ty,vx:(Math.random()-.5)*.9,vy:sp,l:1,sz:Math.random()*2.2+.8,col:['#36e5ff','#8a63ff','#ffffff','#9ff3ff'][Math.random()*4|0]})}
-// engine wake: two side nozzles at the triangle's top corners
-for(const sx of [r.left+r.width*.08,r.right-r.width*.08]){if(Math.random()<.35&&E.length<480)E.push({x:sx,y:r.top+r.height*.22,vx:(sx<tx?-1:1)*(.6+Math.random()),vy:1.2+Math.random(),l:.8,sz:Math.random()*1.6+.5,col:'#ff5ea8'})}}
 (function f(t){x.clearRect(0,0,w,h);const sc=scrollY,cx=w*.5,cy=h*.45-sc*.3,rot=t*.00004;
 for(const p of P){const a=p.a+rot;const px=cx+Math.cos(a)*p.r*1.25,py=cy+Math.sin(a)*p.r*.55;x.globalAlpha=p.o*(.6+.4*Math.sin(t/900+p.r));x.fillStyle=p.col;x.beginPath();x.arc(px,py,p.s,0,7);x.fill()}
 
@@ -138,7 +171,32 @@ requestAnimationFrame(f)})(0);
 const rail=document.getElementById('rail');document.getElementById('next').onclick=()=>rail.scrollBy({left:380,behavior:'smooth'});document.getElementById('prev').onclick=()=>rail.scrollBy({left:-380,behavior:'smooth'});
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')rail.scrollBy({left:380,behavior:'smooth'});if(e.key==='ArrowLeft')rail.scrollBy({left:-380,behavior:'smooth'})});
 
-const st=document.querySelector('.logo-stage img');addEventListener('pointermove',e=>{const rx=((e.clientY/innerHeight)-.5)*-10,ry=((e.clientX/innerWidth)-.5)*14;st.style.transform=`rotateX(${rx*.6}deg) rotateY(${ry*.6}deg)`});
+
+
+{const ship=document.getElementById('ship'),hero=document.querySelector('.hero'),pod=document.getElementById('pod'),f=document.getElementById('podf');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;let intro=null,phase='intro';
+function dock(){if(phase==='docked')return;phase='docked';if(intro)intro.cancel();hero.classList.add('show');ship.style.cssText='';ship.classList.add('docked');
+ if(!still)ship.animate([{transform:'translateY(160px) scale(.6)',opacity:0},{transform:'none',opacity:1}],{duration:900,easing:'cubic-bezier(.2,.8,.2,1)'})}
+if(still){dock()}else{
+ intro=ship.animate([
+  {transform:'translate(-50%,-50%) scale(.04) rotate(-25deg)',opacity:0,offset:0},
+  {transform:'translate(-50%,-50%) scale(1) rotate(0deg)',opacity:1,offset:.38},
+  {transform:'translate(-50%,-50%) scale(1.03) rotate(0deg)',opacity:1,offset:.68},
+  {transform:'translate(-50%,40vh) scale(.35) rotate(8deg)',opacity:0,offset:1}],
+  {duration:4200,easing:'ease-in-out',fill:'forwards'});
+ setTimeout(()=>hero.classList.add('show'),3300);
+ intro.onfinish=()=>setTimeout(dock,500);
+ addEventListener('wheel',dock,{once:true,passive:true});addEventListener('touchmove',dock,{once:true,passive:true});}
+function openPod(e){if(e)e.preventDefault();if(phase!=='docked'){dock()}
+ const a=still?null:ship.animate([{transform:'none'},{transform:'translate(calc(-50vw + 59px + 22px), calc(-80vh + 59px)) rotate(360deg) scale(1.5)'}],{duration:900,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});
+ const show=()=>{pod.classList.add('open');document.getElementById('pn').focus()};a?a.onfinish=show:show();pod._a=a}
+function closePod(){pod.classList.remove('open');if(pod._a){pod._a.reverse();pod._a=null}ship.focus()}
+ship.addEventListener('click',e=>{if(phase!=='docked'){dock();return}openPod()});
+document.querySelectorAll('a[href="#contact"]').forEach(x=>x.addEventListener('click',openPod));
+pod.querySelector('.x').onclick=closePod;pod.addEventListener('click',e=>{if(e.target===pod)closePod()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&pod.classList.contains('open'))closePod()});
+f.addEventListener('submit',e=>{e.preventDefault();const n=document.getElementById('pn').value,m=document.getElementById('pe').value,t=document.getElementById('pm').value;
+ location.href='mailto:info@templeofartstudio.com?subject='+encodeURIComponent('New project from '+n)+'&body='+encodeURIComponent(t+'\n\n'+n+'\n'+m)});}
 </script>
 </body>
 </html>
