@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Temple of Art Studio — Intelligent Solutions. Crafted Like Art.</title>
-<meta name="description" content="Temple of Art Studio is a California AI company: automation, custom AI agents, chatbots, content, web + AI, business intelligence and AI strategy.">
+<meta name="description" content="Temple of Art Studio is a California AI company: chatbots, automation, AI content, websites with AI, custom agents, business intelligence and AI strategy.">
 <link rel="icon" href="logo.png">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
 <style>
@@ -36,33 +36,52 @@ h1 .grad{background:linear-gradient(90deg,var(--a),var(--b) 55%,var(--c));-webki
 .btn{display:inline-flex;align-items:center;gap:14px;padding:18px 30px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);backdrop-filter:blur(10px);font-weight:500;letter-spacing:.04em;transition:.3s}
 .btn:hover{background:#fff;color:#07061a}
 .btn b{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;color:#07061a;font-size:1.1rem}
-/* SHIP: intro flight, dock, contact pod */
-#ship{position:fixed;z-index:40;left:50%;top:46%;width:min(420px,72vw);transform:translate(-50%,-50%) scale(.04) rotate(-25deg);opacity:0;cursor:pointer;border:0;background:none;padding:0;filter:drop-shadow(0 22px 26px rgba(0,0,0,.6)) drop-shadow(0 0 36px rgba(138,99,255,.25))}
+/* SHIP: flies in from the galaxy, opens, docks low in the corner, comes back out with the contact screen */
+#ship{position:fixed;z-index:40;left:50%;top:50%;width:118px;transform:translate(-50%,-50%);opacity:0;cursor:pointer;border:0;background:none;padding:0;-webkit-tap-highlight-color:transparent}
+#ship .hull{display:block;filter:drop-shadow(0 22px 26px rgba(0,0,0,.6)) drop-shadow(0 0 30px rgba(138,99,255,.35))}
 #ship img{width:100%;height:auto;display:block;pointer-events:none}
-#ship.docked{left:auto;top:auto;right:22px;bottom:22px;width:118px;transform:none;opacity:1;animation:hover 5s ease-in-out infinite}
-#ship.docked::after{content:"Contact us";position:absolute;right:100%;top:50%;transform:translateY(-50%);margin-right:10px;white-space:nowrap;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#fff;background:rgba(10,8,30,.8);border:1px solid var(--line);padding:8px 14px;border-radius:999px;opacity:0;transition:opacity .3s}
-#ship.docked:hover::after,#ship.docked:focus-visible::after{opacity:1}
+#ship.docked .hull{animation:hover 5s ease-in-out infinite}
+#ship .tag{position:absolute;right:100%;top:50%;transform:translateY(-50%);margin-right:10px;white-space:nowrap;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#fff;background:rgba(10,8,30,.82);border:1px solid var(--line);padding:8px 14px;border-radius:999px;opacity:0;transition:opacity .4s;pointer-events:none}
+#ship.docked:hover .tag,#ship.docked:focus-visible .tag,#ship.hint .tag{opacity:1}
+#ship.docked::before{content:"";position:absolute;inset:-14% -8%;border-radius:50%;background:radial-gradient(closest-side,rgba(54,229,255,.22),transparent);animation:glow 3s ease-in-out infinite;pointer-events:none}
+@keyframes glow{50%{opacity:.35;transform:scale(.9)}}
 #ship:focus-visible{outline:2px solid var(--b);outline-offset:6px;border-radius:12px}
-@keyframes hover{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
-.hero .kicker,.hero h1,.hero .lead,.hero .btn{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
-.hero.show .kicker,.hero.show h1,.hero.show .lead,.hero.show .btn{opacity:1;transform:none}
-.hero.show h1{transition-delay:.12s}.hero.show .lead{transition-delay:.24s}.hero.show .btn{transition-delay:.36s}
-#pod{position:fixed;inset:0;z-index:35;display:none;align-items:flex-start;justify-content:center;padding:clamp(150px,30vh,240px) 16px 24px;background:rgba(5,4,20,.55);backdrop-filter:blur(4px)}
+@keyframes hover{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+.shock{position:fixed;z-index:39;left:50%;top:50%;width:10px;height:10px;border-radius:50%;transform:translate(-50%,-50%);border:2px solid rgba(54,229,255,.9);box-shadow:0 0 40px rgba(54,229,255,.7),inset 0 0 30px rgba(138,99,255,.6);opacity:0;pointer-events:none}
+.hero .kicker,.hero h1,.hero .lead,.hero .ctas{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.hero.show .kicker,.hero.show h1,.hero.show .lead,.hero.show .ctas{opacity:1;transform:none}
+.hero.show h1{transition-delay:.12s}.hero.show .lead{transition-delay:.24s}.hero.show .ctas{transition-delay:.36s}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.btn.ghost{background:transparent}
+/* CONTACT SCREEN: projected from the ship like a cinema screen in space */
+#pod{position:fixed;inset:0;z-index:35;display:none;justify-content:center;align-items:flex-start;overflow-y:auto;padding:var(--st,190px) 16px 28px;background:rgba(5,4,20,.6);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 #pod.open{display:flex}
-#pod .beam{position:absolute;left:50%;top:clamp(90px,18vh,150px);width:min(520px,92vw);height:70vh;transform:translateX(-50%);background:linear-gradient(180deg,rgba(54,229,255,.35),rgba(138,99,255,.08) 60%,transparent);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);animation:beam .6s ease-out both;pointer-events:none}
-@keyframes beam{from{opacity:0;transform:translateX(-50%) scaleY(.2);transform-origin:top}to{opacity:1}}
-#pod form{position:relative;width:min(440px,100%);background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border:1px solid var(--line);border-radius:24px;padding:26px;backdrop-filter:blur(14px);animation:drop .7s .25s cubic-bezier(.2,.8,.2,1) both}
-@keyframes drop{from{opacity:0;transform:translateY(-60px) scale(.9)}to{opacity:1;transform:none}}
-#pod h3{font-family:Syne,sans-serif;font-size:1.5rem;margin-bottom:4px}
-#pod p{color:var(--muted);font-size:.92rem;margin-bottom:16px}
+#pod .beam{position:fixed;left:50%;top:var(--bt,90px);width:min(560px,96vw);height:75vh;transform:translateX(-50%);transform-origin:top;background:linear-gradient(180deg,rgba(54,229,255,.4),rgba(138,99,255,.1) 55%,transparent);clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);animation:beam .55s ease-out both;pointer-events:none}
+@keyframes beam{from{opacity:0;transform:translateX(-50%) scaleY(.1)}to{opacity:1;transform:translateX(-50%) scaleY(1)}}
+#pod .screen{position:relative;width:min(460px,100%);border-radius:22px;padding:26px 24px 22px;background:linear-gradient(165deg,rgba(54,229,255,.14),rgba(138,99,255,.1) 45%,rgba(10,8,30,.78));border:1px solid rgba(54,229,255,.35);box-shadow:0 0 0 1px rgba(255,255,255,.04),0 0 60px rgba(54,229,255,.18),inset 0 0 40px rgba(138,99,255,.15);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden;animation:proj .6s .3s cubic-bezier(.2,.8,.2,1) both}
+#pod .screen::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,rgba(255,255,255,.035) 0 1px,transparent 1px 4px);pointer-events:none;border-radius:inherit}
+@keyframes proj{0%{opacity:0;transform:scaleY(.02) scaleX(.6);filter:brightness(3)}60%{opacity:1;transform:scaleY(1.03);filter:brightness(1.4)}100%{opacity:1;transform:none;filter:none}}
+#pod .scr-k{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--b);margin-bottom:6px}
+#pod h3{font-family:Syne,sans-serif;font-size:1.45rem;line-height:1.15;margin-bottom:6px;padding-right:44px}
+#pod p{color:var(--muted);font-size:.92rem;margin-bottom:14px}
+#pod .scr-mail{display:block;font-family:Syne,sans-serif;font-size:clamp(1rem,4.6vw,1.25rem);color:#fff;word-break:break-all;padding:12px 14px;border-radius:12px;background:rgba(0,0,0,.35);border:1px solid var(--line);margin-bottom:10px}
+#pod .scr-book{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px;font-weight:600;color:#07061a;background:linear-gradient(90deg,var(--a),var(--b))}
+#pod .or{display:flex;align-items:center;gap:10px;margin:16px 0 4px;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+#pod .or::before,#pod .or::after{content:"";flex:1;height:1px;background:var(--line)}
 #pod label{display:block;font-size:.8rem;color:var(--muted);margin:10px 0 6px}
 #pod input,#pod textarea{width:100%;font:16px 'DM Sans',sans-serif;color:#fff;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-#pod textarea{min-height:110px;resize:vertical}
+#pod textarea{min-height:96px;resize:vertical}
 #pod input:focus,#pod textarea:focus{outline:2px solid var(--b);outline-offset:1px}
-#pod .send{margin-top:16px;width:100%;min-height:48px;border:0;border-radius:999px;font:600 16px 'DM Sans',sans-serif;color:#07061a;background:linear-gradient(90deg,var(--a),var(--b));cursor:pointer}
-#pod .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.08);color:#fff;font-size:1.3rem;cursor:pointer}
-#pod .alt{display:block;text-align:center;margin-top:12px;font-size:.85rem;color:var(--muted)}
-@media (prefers-reduced-motion:reduce){#ship.docked{animation:none}.hero .kicker,.hero h1,.hero .lead,.hero .btn{transition:none}}
+#pod .send{margin-top:14px;width:100%;min-height:48px;border:1px solid rgba(54,229,255,.5);border-radius:999px;font:600 16px 'DM Sans',sans-serif;color:#fff;background:rgba(54,229,255,.12);cursor:pointer}
+#pod .x{position:absolute;top:12px;right:12px;z-index:2;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;font-size:1.3rem;cursor:pointer}
+@media (prefers-reduced-motion:reduce){#ship.docked .hull,#ship.docked::before{animation:none}.hero .kicker,.hero h1,.hero .lead,.hero .ctas{transition:none}#pod .screen,#pod .beam{animation:none}}
+/* WHY */
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:1000px;margin:50px auto 0;text-align:left}
+.why div{padding:24px;border-radius:22px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.why b{display:block;font-family:Syne,sans-serif;font-weight:600;font-size:1.1rem;margin-bottom:6px}
+.why span{color:var(--muted);font-weight:300;font-size:.95rem}
+.slab .q{position:absolute;top:30px;right:28px;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--b);border:1px solid rgba(54,229,255,.4);padding:6px 10px;border-radius:999px}
+@media(max-width:760px){.why{grid-template-columns:minmax(0,1fr)}}
 /* MARQUEE */
 .marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;white-space:nowrap}
 .marquee div{display:inline-block;animation:mq 30s linear infinite;font-family:Syne,sans-serif;font-size:.85rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
@@ -110,22 +129,22 @@ footer{position:relative;z-index:1;display:flex;justify-content:space-between;fl
 <header class="hero" id="top">
   <div class="kicker"><i></i>AI Studio · California</div>
   <h1>Intelligent Solutions. <span class="grad">Crafted Like Art.</span></h1>
-  <p class="lead">Custom automation, intelligent agents, chatbots and data systems — designed to run your business around the clock, and built to look like the future.</p>
-  <a class="btn" href="#contact">Start a Project <b>→</b></a>
+  <p class="lead">AI services that help businesses automate work, serve customers, and grow. Temple of Art Studio builds chatbots, automated workflows, AI content and AI-powered websites that fit the way your business already works.</p>
+  <div class="ctas"><a class="btn" href="#contact">Book a Consultation <b>→</b></a><a class="btn ghost" href="#services">Explore Services</a></div>
 </header>
 
-<div class="marquee"><div><span>AI Automation</span><span>Custom Agents</span><span>Chatbots</span><span>Content</span><span>Web + AI</span><span>Business Intelligence</span><span>Strategy</span><span>AI Automation</span><span>Custom Agents</span><span>Chatbots</span><span>Content</span><span>Web + AI</span><span>Business Intelligence</span><span>Strategy</span></div></div>
+<div class="marquee"><div><span>Chatbots</span><span>AI Automation</span><span>AI Content</span><span>Web + AI</span><span>Custom Agents</span><span>Business Intelligence</span><span>Strategy</span><span>Chatbots</span><span>AI Automation</span><span>AI Content</span><span>Web + AI</span><span>Custom Agents</span><span>Business Intelligence</span><span>Strategy</span></div></div>
 
 <section class="sec" id="services">
-  <div class="sec-head"><h2>What we build.</h2><p>Seven services. One intelligent operation. Swipe to explore.</p></div>
+  <div class="sec-head"><h2>Our Services</h2><p>We help businesses put AI to work where it counts. Pick one service or combine several. Every project starts with a conversation about your goals.</p></div>
   <div class="rail" id="rail">
-    <div class="slab"><div class="n">01</div><div><h3>AI Chatbots for Support &amp; Lead Generation</h3><p>Website and WhatsApp chatbots that answer customers 24/7 and capture qualified leads.</p></div></div>
-    <div class="slab"><div class="n">02</div><div><h3>AI Automation &amp; Workflow Optimization</h3><p>Repetitive tasks, approvals and data flows handled automatically, so your team focuses on decisions.</p></div></div>
-    <div class="slab"><div class="n">03</div><div><h3>AI Content Creation &amp; Marketing</h3><p>On-brand copy, visuals and campaigns produced at the speed your market moves.</p></div></div>
-    <div class="slab"><div class="n">04</div><div><h3>Website &amp; AI Integration</h3><p>Modern websites with intelligence built in: search, recommendations, assistants and forms that think.</p></div></div>
-    <div class="slab"><div class="n">05</div><div><h3>Custom AI Agents &amp; Virtual Assistants</h3><p>Multilingual agents that book, follow up, answer and act — connected to the tools you already use.</p></div></div>
-    <div class="slab"><div class="n">06</div><div><h3>Business Intelligence &amp; Data Insights</h3><p>Dashboards and models that turn your data into clear, daily, actionable answers.</p></div></div>
-    <div class="slab"><div class="n">07</div><div><h3>AI Strategy &amp; Consulting</h3><p>A practical roadmap for where AI pays off first in your business, and how to get there.</p></div></div>
+    <div class="slab"><div class="n">01</div><span class="q">Quick start</span><div><h3>AI Chatbots for Customer Support &amp; Lead Generation</h3><p>Chatbots that answer customer questions, qualify leads, and pass the right conversations to your team. Your customers get fast answers, and you capture more opportunities.</p></div></div>
+    <div class="slab"><div class="n">02</div><span class="q">Quick start</span><div><h3>AI Automation &amp; Workflow Optimization</h3><p>We find the repetitive tasks that slow your team down and automate them. Fewer manual steps, fewer errors, and more time for the work that matters.</p></div></div>
+    <div class="slab"><div class="n">03</div><span class="q">Quick start</span><div><h3>AI Content Creation &amp; Marketing Solutions</h3><p>AI-assisted content for your website, social media, and marketing campaigns. Consistent, on-brand, and produced faster.</p></div></div>
+    <div class="slab"><div class="n">04</div><span class="q">Quick start</span><div><h3>Website &amp; AI Integration</h3><p>We build modern websites and connect AI features into new or existing sites: chat, smart search, personalization, and automated forms.</p></div></div>
+    <div class="slab"><div class="n">05</div><div><h3>Custom AI Agents &amp; Virtual Assistants</h3><p>AI agents built for your business: they handle tasks, answer questions, and work with the tools you already use. Designed around your processes, not a generic template.</p></div></div>
+    <div class="slab"><div class="n">06</div><div><h3>Business Intelligence &amp; Data Insights</h3><p>We turn your business data into clear dashboards and reports, so you can see what is working and decide what to do next.</p></div></div>
+    <div class="slab"><div class="n">07</div><div><h3>AI Strategy &amp; Consulting</h3><p>Not sure where AI fits? We review your business, find the best opportunities, and give you a clear plan to put AI to work.</p></div></div>
   </div>
   <div class="railnav"><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></div>
 </section>
@@ -133,27 +152,33 @@ footer{position:relative;z-index:1;display:flex;justify-content:space-between;fl
 <section class="about" id="about">
   <p class="big">Founded by an engineer who kept complex operations running for years — now building AI that is <em>reliable, measurable</em> and beautiful to use.</p>
   <p>Temple of Art Studio is a California AI company. Every system is designed around your operation, not a template — for real estate, hospitality, construction and any business ready to move faster.</p>
+  <div class="why"><div><b>Built for your business</b><span>We start with the problem you need solved, not the technology.</span></div><div><b>Human-centered</b><span>AI that supports your team and your customers, not AI that gets in their way.</span></div><div><b>Crafted with care</b><span>Clean design and solid build, from first idea to launch.</span></div></div>
   <div class="pills"><span>Real Estate</span><span>Hospitality</span><span>Construction</span><span>Multilingual</span><span>24/7</span></div>
 </section>
 
 <section class="contact" id="contact">
   <h2>Let’s build your AI.</h2>
+  <p class="lead" style="margin:0 auto 26px">Have an idea or a problem to solve? Let’s talk about what AI can do for your business.</p>
   <a class="mail" href="mailto:info@templeofartstudio.com">info@templeofartstudio.com</a><br>
-  <a class="btn" href="mailto:info@templeofartstudio.com">Book a Free Consultation <b>→</b></a>
+  <a class="btn" href="#contact">Book a Consultation <b>→</b></a>
 </section>
 </main>
-<button id="ship" aria-label="Contact us"><img src="logo-ship-3d.png" alt="Temple of Art Studio"></button>
+<div class="shock" aria-hidden="true"></div>
+<button id="ship" aria-label="Contact us"><span class="hull"><img src="logo-ship-3d.png" alt="Temple of Art Studio"></span><span class="tag">Contact us</span></button>
 <div id="pod" role="dialog" aria-modal="true" aria-labelledby="podt">
   <div class="beam"></div>
-  <form id="podf">
+  <form class="screen" id="podf">
     <button type="button" class="x" aria-label="Close">×</button>
-    <h3 id="podt">Beam us your message</h3>
-    <p>Tell us what you want to build. We reply within one business day.</p>
+    <div class="scr-k">Temple of Art Studio</div>
+    <h3 id="podt">Contact us</h3>
+    <p>Have an idea or a problem to solve? Let’s talk about what AI can do for your business.</p>
+    <a class="scr-mail" href="mailto:info@templeofartstudio.com">info@templeofartstudio.com</a>
+    <a class="scr-book" href="mailto:info@templeofartstudio.com?subject=Book%20a%20Consultation">Book a Consultation →</a>
+    <div class="or">or send a message</div>
     <label for="pn">Name</label><input id="pn" required autocomplete="name">
     <label for="pe">Email</label><input id="pe" type="email" required autocomplete="email">
-    <label for="pm">Your project</label><textarea id="pm" required></textarea>
+    <label for="pm">What do you need?</label><textarea id="pm" required></textarea>
     <button class="send" type="submit">Send to the ship →</button>
-    <span class="alt">or email info@templeofartstudio.com</span>
   </form>
 </div>
 
@@ -173,30 +198,51 @@ addEventListener('keydown',e=>{if(e.key==='ArrowRight')rail.scrollBy({left:380,b
 
 
 
-{const ship=document.getElementById('ship'),hero=document.querySelector('.hero'),pod=document.getElementById('pod'),f=document.getElementById('podf');
-const still=matchMedia('(prefers-reduced-motion: reduce)').matches;let intro=null,phase='intro';
-function dock(){if(phase==='docked')return;phase='docked';if(intro)intro.cancel();hero.classList.add('show');ship.style.cssText='';ship.classList.add('docked');
- if(!still)ship.animate([{transform:'translateY(160px) scale(.6)',opacity:0},{transform:'none',opacity:1}],{duration:900,easing:'cubic-bezier(.2,.8,.2,1)'})}
-if(still){dock()}else{
- intro=ship.animate([
-  {transform:'translate(-50%,-50%) scale(.04) rotate(-25deg)',opacity:0,offset:0},
-  {transform:'translate(-50%,-50%) scale(1) rotate(0deg)',opacity:1,offset:.38},
-  {transform:'translate(-50%,-50%) scale(1.03) rotate(0deg)',opacity:1,offset:.68},
-  {transform:'translate(-50%,40vh) scale(.35) rotate(8deg)',opacity:0,offset:1}],
-  {duration:4200,easing:'ease-in-out',fill:'forwards'});
- setTimeout(()=>hero.classList.add('show'),3300);
- intro.onfinish=()=>setTimeout(dock,500);
- addEventListener('wheel',dock,{once:true,passive:true});addEventListener('touchmove',dock,{once:true,passive:true});}
-function openPod(e){if(e)e.preventDefault();if(phase!=='docked'){dock()}
- const a=still?null:ship.animate([{transform:'none'},{transform:'translate(calc(-50vw + 59px + 22px), calc(-80vh + 59px)) rotate(360deg) scale(1.5)'}],{duration:900,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});
- const show=()=>{pod.classList.add('open');document.getElementById('pn').focus()};a?a.onfinish=show:show();pod._a=a}
-function closePod(){pod.classList.remove('open');if(pod._a){pod._a.reverse();pod._a=null}ship.focus()}
-ship.addEventListener('click',e=>{if(phase!=='docked'){dock();return}openPod()});
+{const ship=document.getElementById('ship'),hull=ship.querySelector('.hull'),hero=document.querySelector('.hero'),pod=document.getElementById('pod'),f=document.getElementById('podf'),shock=document.querySelector('.shock');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches,K=Number(new URLSearchParams(location.search).get('slow'))||1,R=777/1200;
+let phase='intro',run=0,hintT;
+const vw=()=>document.documentElement.clientWidth,vh=()=>innerHeight;
+const center=()=>{const w=Math.min(440,vw()*.78);return{l:vw()/2,t:vh()*.45,w}};
+const docked=()=>{const w=vw()<600?92:118;return{l:vw()-16-w/2,t:vh()-18-w*R/2,w}};
+const top=()=>{const w=Math.min(210,vw()*.46);return{l:vw()/2,t:16+w*R/2+(vw()<900?40:56),w}};
+const css=b=>({left:b.l+'px',top:b.t+'px',width:b.w+'px'});
+const put=b=>Object.assign(ship.style,css(b));
+const now=()=>{const r=ship.getBoundingClientRect();return{l:r.left+r.width/2,t:r.top+r.height/2,w:r.width}};
+const fly=(a,b,ms,ease)=>{put(b);return ship.animate([css(a),css(b)],{duration:ms*K,easing:ease||'cubic-bezier(.65,0,.35,1)'}).finished.catch(()=>{})};
+const wait=ms=>new Promise(r=>setTimeout(r,ms*K));
+function hint(){ship.classList.add('hint');clearTimeout(hintT);hintT=setTimeout(()=>ship.classList.remove('hint'),4500)}
+function settle(){phase='docked';ship.style.opacity=1;ship.classList.add('docked');hero.classList.add('show');put(docked());hint()}
+async function intro(){const my=++run;const c=center();put(c);
+ if(still){ship.animate([{opacity:0},{opacity:1}],{duration:500}).finished.catch(()=>{});ship.style.opacity=1;await wait(1500);if(my!==run)return;
+  await ship.animate([{opacity:1},{opacity:0}],{duration:350}).finished.catch(()=>{});if(my!==run)return;put(docked());ship.animate([{opacity:0},{opacity:1}],{duration:350});settle();return}
+ ship.style.opacity=1;
+ // 1. comes out of the galaxy, spinning in from deep space
+ await hull.animate([{transform:'translateY(-28vh) scale(.04) rotate(-35deg)',opacity:0,filter:'blur(6px)'},{opacity:1,offset:.35},{transform:'translateY(0) scale(1) rotate(0)',opacity:1,filter:'blur(0)'}],{duration:1700*K,easing:'cubic-bezier(.2,.75,.25,1)',fill:'backwards'}).finished.catch(()=>{});if(my!==run)return;
+ // 2. opens up: flash and an energy ring
+ shock.animate([{width:'40px',height:'40px',opacity:1},{width:'150vmax',height:'150vmax',opacity:0}],{duration:1200*K,easing:'cubic-bezier(.1,.6,.3,1)'});
+ await hull.animate([{transform:'scale(1)',filter:'brightness(1)'},{transform:'scale(1.1)',filter:'brightness(1.9) drop-shadow(0 0 40px rgba(54,229,255,.9))',offset:.35},{transform:'scale(1)',filter:'brightness(1)'}],{duration:1100*K,easing:'ease-out'}).finished.catch(()=>{});if(my!==run)return;
+ hero.classList.add('show');await wait(250);if(my!==run)return;
+ // 3. flies back to its place, low in the corner of the galaxy
+ hull.animate([{transform:'rotate(0)'},{transform:'rotate(-14deg)',offset:.5},{transform:'rotate(0)'}],{duration:1300*K,easing:'ease-in-out'});
+ await fly(c,docked(),1300);if(my!==run)return;settle()}
+async function skip(){if(phase!=='intro')return;run++;phase='moving';ship.getAnimations().concat(hull.getAnimations()).forEach(a=>a.cancel());ship.style.opacity=1;const a=now();await fly(a,docked(),450);settle()}
+async function openPod(e){if(e)e.preventDefault();if(phase==='open'||phase==='moving')return;if(phase==='intro'){run++;ship.getAnimations().concat(hull.getAnimations()).forEach(a=>a.cancel());ship.style.opacity=1}
+ phase='moving';ship.classList.remove('docked','hint');const t=top(),h=t.w*R;
+ pod.style.setProperty('--bt',(t.t+h*.2)+'px');pod.style.setProperty('--st',(t.t+h/2+18)+'px');
+ if(!still){hull.animate([{transform:'rotate(0)'},{transform:'rotate(360deg) scale(1.08)',offset:.8},{transform:'rotate(360deg)'}],{duration:950,easing:'cubic-bezier(.4,0,.2,1)'});await fly(now(),t,950)}else put(t);
+ pod.classList.add('open');phase='open';document.getElementById('pn').focus({preventScroll:true})}
+async function closePod(){if(phase!=='open')return;pod.classList.remove('open');phase='moving';
+ if(!still){hull.animate([{transform:'rotate(0)'},{transform:'rotate(-360deg)'}],{duration:800,easing:'cubic-bezier(.4,0,.2,1)'});await fly(top(),docked(),800)}
+ settle();ship.focus({preventScroll:true})}
+ship.addEventListener('click',()=>phase==='open'?closePod():openPod());
 document.querySelectorAll('a[href="#contact"]').forEach(x=>x.addEventListener('click',openPod));
 pod.querySelector('.x').onclick=closePod;pod.addEventListener('click',e=>{if(e.target===pod)closePod()});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&pod.classList.contains('open'))closePod()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closePod()});
+['wheel','touchmove'].forEach(ev=>addEventListener(ev,skip,{once:true,passive:true}));
+addEventListener('resize',()=>{if(phase==='docked')put(docked());if(phase==='open'){const t=top(),h=t.w*R;put(t);pod.style.setProperty('--bt',(t.t+h*.2)+'px');pod.style.setProperty('--st',(t.t+h/2+18)+'px')}});
 f.addEventListener('submit',e=>{e.preventDefault();const n=document.getElementById('pn').value,m=document.getElementById('pe').value,t=document.getElementById('pm').value;
- location.href='mailto:info@templeofartstudio.com?subject='+encodeURIComponent('New project from '+n)+'&body='+encodeURIComponent(t+'\n\n'+n+'\n'+m)});}
+ location.href='mailto:info@templeofartstudio.com?subject='+encodeURIComponent('New project from '+n)+'&body='+encodeURIComponent(t+'\n\n'+n+'\n'+m)});
+const img=hull.querySelector('img');(img.complete?Promise.resolve():new Promise(r=>{img.onload=r;img.onerror=r})).then(intro);}
 </script>
 </body>
 </html>
