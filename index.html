@@ -54,7 +54,7 @@ h1 .grad{background:linear-gradient(90deg,var(--a),var(--b) 55%,var(--c));-webki
 .ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
 .btn.ghost{background:transparent}
 /* CONTACT SCREEN: projected from the ship like a cinema screen in space */
-#pod{position:fixed;inset:0;z-index:35;display:none;justify-content:center;align-items:flex-start;overflow-y:auto;padding:var(--st,190px) 16px 28px;background:rgba(5,4,20,.6);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+#pod{position:fixed;inset:0;z-index:35;display:none;justify-content:center;align-items:flex-start;overflow-y:auto;overflow-x:hidden;padding:var(--st,190px) 16px 28px;background:rgba(5,4,20,.6);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 #pod.open{display:flex}
 #pod .beam{position:fixed;left:50%;top:var(--bt,90px);width:min(560px,96vw);height:75vh;transform:translateX(-50%);transform-origin:top;background:linear-gradient(180deg,rgba(54,229,255,.4),rgba(138,99,255,.1) 55%,transparent);clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);animation:beam .55s ease-out both;pointer-events:none}
 @keyframes beam{from{opacity:0;transform:translateX(-50%) scaleY(.1)}to{opacity:1;transform:translateX(-50%) scaleY(1)}}
@@ -230,7 +230,7 @@ async function openPod(e){if(e)e.preventDefault();if(phase==='open'||phase==='mo
  phase='moving';ship.classList.remove('docked','hint');const t=top(),h=t.w*R;
  pod.style.setProperty('--bt',(t.t+h*.2)+'px');pod.style.setProperty('--st',(t.t+h/2+18)+'px');
  if(!still){hull.animate([{transform:'rotate(0)'},{transform:'rotate(360deg) scale(1.08)',offset:.8},{transform:'rotate(360deg)'}],{duration:950,easing:'cubic-bezier(.4,0,.2,1)'});await fly(now(),t,950)}else put(t);
- pod.classList.add('open');phase='open';document.getElementById('pn').focus({preventScroll:true})}
+ pod.classList.add('open');phase='open';pod.querySelector('.x').focus({preventScroll:true})}
 async function closePod(){if(phase!=='open')return;pod.classList.remove('open');phase='moving';
  if(!still){hull.animate([{transform:'rotate(0)'},{transform:'rotate(-360deg)'}],{duration:800,easing:'cubic-bezier(.4,0,.2,1)'});await fly(top(),docked(),800)}
  settle();ship.focus({preventScroll:true})}
