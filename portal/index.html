@@ -75,6 +75,11 @@
       </form>
     </div>
   </div>
+  <div class="panel mt"><h2>My account</h2>
+    <div class="stats mt" id="acct"></div>
+    <p class="muted small" id="ptsNote"></p>
+    <table class="stack mt"><thead><tr><th>Invoice</th><th>Date</th><th>For</th><th class="num">Amount</th><th>Status</th></tr></thead><tbody id="invRows"></tbody></table>
+  </div>
   <div class="panel mt"><h2>My requests</h2><div class="list" id="myReqs"></div></div>
 </section>
 
@@ -88,8 +93,32 @@
     <div class="list" id="aReqs"></div>
   </div>
   <div class="panel mt">
+    <h2>Invoices</h2>
+    <table class="stack mt"><thead><tr><th>Invoice</th><th>Client</th><th>For</th><th class="num">Amount</th><th>Status</th><th></th></tr></thead><tbody id="aInv"></tbody></table>
+    <h3 class="mt">Add an invoice</h3>
+    <form id="if"><div class="row2">
+      <div><label for="ic">Client</label><select id="ic" required></select></div>
+      <div><label for="ia">Amount (USD)</label><input id="ia" type="number" min="0.01" step="0.01" inputmode="decimal" required></div>
+      <div><label for="idsc">What it's for</label><input id="idsc" required maxlength="200" placeholder="Example: Monthly care, January"></div>
+      <div><label for="is">Status</label><select id="is"><option value="unpaid">Unpaid</option><option value="paid">Paid</option></select></div>
+    </div><button class="btn mt" type="submit">Add invoice</button><div class="ok" id="iok" role="status"></div></form>
+  </div>
+  <div class="panel mt">
+    <h2>Reward points</h2>
+    <p class="muted small" style="margin-top:6px">Clients earn points on every dollar they pay. You can also give bonus points.</p>
+    <form id="pf"><div class="row2">
+      <div><label for="pr">Points for each $1 paid</label><input id="pr" type="number" min="0" step="0.5" required></div>
+      <div><label for="pw">What points get the client</label><input id="pw" maxlength="300" required></div>
+    </div><button class="btn mt" type="submit">Save points rule</button><div class="ok" id="pok" role="status"></div></form>
+    <h3 class="mt">Give bonus points</h3>
+    <form id="bf"><div class="row2">
+      <div><label for="bc">Client</label><select id="bc" required></select></div>
+      <div><label for="bn">Points (use minus to remove)</label><input id="bn" type="number" step="1" required></div>
+    </div><button class="btn mt" type="submit">Give points</button><div class="ok" id="bok" role="status"></div></form>
+  </div>
+  <div class="panel mt">
     <h2>Clients</h2>
-    <table class="stack mt"><thead><tr><th>Client</th><th>Email</th><th>Agent</th><th>Open requests</th></tr></thead><tbody id="cRows"></tbody></table>
+    <table class="stack mt"><thead><tr><th>Client</th><th>Email</th><th>Agent</th><th class="num">Paid</th><th class="num">Points</th><th>Open requests</th></tr></thead><tbody id="cRows"></tbody></table>
     <h3 class="mt">Add a client</h3>
     <form id="cf"><div class="row2">
       <div><label for="cn">Company name</label><input id="cn" required></div>

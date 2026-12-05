@@ -6,6 +6,8 @@ function isAdmin() { return signedIn() && exists(/databases/$(database)/document
 function isClient() { return signedIn() && exists(/databases/$(database)/documents/clients/$(request.auth.uid)); }
 match /admins/{uid} { allow read: if signedIn() && request.auth.uid == uid; allow write: if false; }
 match /clients/{uid} { allow read: if isAdmin() || (signedIn() && request.auth.uid == uid); allow write: if isAdmin(); }
+match /invoices/{id} { allow read: if isAdmin() || (signedIn() && resource.data.clientUid == request.auth.uid); allow write: if isAdmin(); }
+match /settings/{id} { allow read: if signedIn(); allow write: if isAdmin(); }
 match /requests/{id} {
 allow read: if isAdmin() || (signedIn() && resource.data.clientUid == request.auth.uid);
 allow create: if isClient() && request.resource.data.clientUid == request.auth.uid && request.resource.data.status == 'new' && request.resource.data.reply == '' && request.resource.data.title is string && request.resource.data.title.size() > 0 && request.resource.data.title.size() <= 120 && request.resource.data.details is string && request.resource.data.details.size() <= 5000;

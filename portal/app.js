@@ -13,6 +13,13 @@ const ST = { new: ["New", "s-new"], prog: ["In progress", "s-prog"], done: ["Don
 const pill = s => `<span class="pill ${(ST[s] || ST.new)[1]}">${(ST[s] || ST.new)[0]}</span>`;
 const when = t => t && t.toDate ? t.toDate().toLocaleDateString("en-US", { month: "short", day: "numeric" }) : "just now";
 const ms = t => t && t.toMillis ? t.toMillis() : Date.now();
+const money = n => Number(n || 0).toLocaleString("en-US", { style: "currency", currency: "USD" });
+const ipill = s => s === "paid" ? '<span class="pill s-paid">Paid</span>' : '<span class="pill s-unpaid">Unpaid</span>';
+let PTS = { rate: 1, what: "Points are a thank-you from us. Ask us how to use yours." };
+const loadPts = async () => { try { const p = await getDoc(doc(db, "settings", "points")); if (p.exists()) PTS = { ...PTS, ...p.data() }; } catch {} };
+const sumPaid = list => list.filter(i => i.status === "paid").reduce((t, i) => t + (Number(i.amount) || 0), 0);
+const sumDue = list => list.filter(i => i.status !== "paid").reduce((t, i) => t + (Number(i.amount) || 0), 0);
+const points = (list, bonus) => Math.floor(sumPaid(list) * (Number(PTS.rate) || 0)) + (Number(bonus) || 0);
 const safeLink = u => { try { const x = new URL(u); return x.protocol === "https:" ? x.href : ""; } catch { return ""; } };
 let unsub = [];
 const stopAll = () => { unsub.forEach(f => f()); unsub = []; };
@@ -63,6 +70,14 @@ function startClient(user, c) {
   $("#aStatus").textContent = live; $("#aStatus").className = "pill " + (live === "Live" ? "s-live" : "s-prog");
   $("#aFacts").innerHTML = [[c.kind, "Type"], [c.langs, "Languages"], [c.activity || "Not tracked yet", "Activity"], [when(c.updatedAt), "Last update"]]
     .map(f => `<div class="fact"><b title="${esc(f[0])}">${esc(f[0])}</b><span>${f[1]}</span></div>`).join("");
+  loadPts().then(() => {
+    unsub.push(onSnapshot(query(collection(db, "invoices"), where("clientUid", "==", user.uid)), snap => {
+      const inv = snap.docs.map(d => d.data()).sort((a, b) => (b.no || 0) - (a.no || 0));
+      $("#acct").innerHTML = [[money(sumPaid(inv)), "Total paid"], [money(sumDue(inv)), "Still to pay"], [points(inv, c.bonusPoints).toLocaleString("en-US"), "Reward points", "pts"]].map(x => `<div class="panel stat ${x[2] || ""}"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("");
+      $("#ptsNote").textContent = `You earn ${PTS.rate} point${PTS.rate == 1 ? "" : "s"} for every $1 you pay. ${PTS.what || ""}`;
+      $("#invRows").innerHTML = inv.length ? inv.map(i => `<tr><td>TOA-${esc(i.no)}</td><td>${when(i.createdAt)}</td><td>${esc(i.desc)}</td><td class="num">${money(i.amount)}</td><td>${ipill(i.status)}</td></tr>`).join("") : '<tr><td colspan="5" class="muted">No invoices yet.</td></tr>';
+    }));
+  });
   const q = query(collection(db, "requests"), where("clientUid", "==", user.uid));
   unsub.push(onSnapshot(q, snap => {
     const mine = snap.docs.map(d => d.data()).sort((a, b) => ms(b.createdAt) - ms(a.createdAt));
@@ -78,11 +93,13 @@ function startClient(user, c) {
 }
 
 // ---------- owner ----------
-let tab = "open", reqs = [], clients = [];
+let tab = "open", reqs = [], clients = [], invs = [];
 function startAdmin() {
   show("admin");
   unsub.push(onSnapshot(collection(db, "requests"), s => { reqs = s.docs.map(d => ({ id: d.id, ...d.data() })); drawAdmin(); }));
   unsub.push(onSnapshot(collection(db, "clients"), s => { clients = s.docs.map(d => ({ id: d.id, ...d.data() })); drawAdmin(); }));
+  unsub.push(onSnapshot(collection(db, "invoices"), s => { invs = s.docs.map(d => ({ id: d.id, ...d.data() })); drawAdmin(); }));
+  loadPts().then(() => { $("#pr").value = PTS.rate; $("#pw").value = PTS.what; drawAdmin(); });
 }
 function drawAdmin() {
   const open = reqs.filter(r => r.status !== "done");
@@ -93,7 +110,11 @@ function drawAdmin() {
     <label for="rr-${esc(r.id)}">Reply to client</label><textarea id="rr-${esc(r.id)}" style="min-height:70px">${esc(r.reply)}</textarea></div>
     <div><label for="rs-${esc(r.id)}">Status</label><select id="rs-${esc(r.id)}">${Object.keys(ST).map(k => `<option value="${k}"${k === r.status ? " selected" : ""}>${ST[k][0]}</option>`).join("")}</select>
     <button class="btn" style="width:100%;margin-top:12px" type="button" data-save="${esc(r.id)}">Save</button><div class="ok" id="ro-${esc(r.id)}"></div></div></div>`).join("") : '<div class="empty">Nothing here.</div>';
-  $("#cRows").innerHTML = clients.length ? clients.map(c => `<tr><td><b>${esc(c.name)}</b></td><td>${esc(c.email)}</td><td>${esc(c.agent)}</td><td>${reqs.filter(r => r.clientUid === c.id && r.status !== "done").length}</td></tr>`).join("") : '<tr><td colspan="4" class="muted">No clients yet. Add your first one below.</td></tr>';
+  $("#cRows").innerHTML = clients.length ? clients.map(c => { const mine = invs.filter(i => i.clientUid === c.id); return `<tr><td><b>${esc(c.name)}</b></td><td>${esc(c.email)}</td><td>${esc(c.agent)}</td><td class="num">${money(sumPaid(mine))}</td><td class="num">${points(mine, c.bonusPoints).toLocaleString("en-US")}</td><td>${reqs.filter(r => r.clientUid === c.id && r.status !== "done").length}</td></tr>`; }).join("") : '<tr><td colspan="6" class="muted">No clients yet. Add your first one below.</td></tr>';
+  const cname = id => (clients.find(c => c.id === id) || {}).name || "";
+  $("#aInv").innerHTML = invs.length ? invs.slice().sort((a, b) => (b.no || 0) - (a.no || 0)).map(i => `<tr><td>TOA-${esc(i.no)}</td><td>${esc(cname(i.clientUid) || i.clientName)}</td><td>${esc(i.desc)}</td><td class="num">${money(i.amount)}</td><td>${ipill(i.status)}</td><td><button class="linkbtn" type="button" data-pay="${esc(i.id)}">${i.status === "paid" ? "Mark unpaid" : "Mark paid"}</button></td></tr>`).join("") : '<tr><td colspan="6" class="muted">No invoices yet.</td></tr>';
+  const opts = clients.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("");
+  ["#ic", "#bc"].forEach(sel => { const el = $(sel), v = el.value; el.innerHTML = opts; if (v) el.value = v; });
 }
 $("#tabs").addEventListener("click", e => { const b = e.target.closest("[data-t]"); if (b) { tab = b.dataset.t; drawAdmin(); } });
 $("#aReqs").addEventListener("click", async e => {
@@ -101,6 +122,29 @@ $("#aReqs").addEventListener("click", async e => {
   const id = b.dataset.save, o = document.getElementById("ro-" + id);
   try { await updateDoc(doc(db, "requests", id), { status: document.getElementById("rs-" + id).value, reply: document.getElementById("rr-" + id).value.trim(), updatedAt: serverTimestamp() }); if (o) o.textContent = "Saved. The client sees it now."; }
   catch { if (o) o.textContent = "Couldn't save. Try again."; }
+});
+$("#aInv").addEventListener("click", async e => {
+  const b = e.target.closest("[data-pay]"); if (!b) return;
+  const i = invs.find(x => x.id === b.dataset.pay); if (!i) return;
+  try { await updateDoc(doc(db, "invoices", i.id), { status: i.status === "paid" ? "unpaid" : "paid", paidAt: i.status === "paid" ? null : serverTimestamp() }); } catch {}
+});
+$("#if").addEventListener("submit", async e => {
+  e.preventDefault(); const ok = $("#iok"); const cid = $("#ic").value; if (!cid) { ok.textContent = "Add a client first."; return; }
+  const no = Math.max(1000, ...invs.map(i => Number(i.no) || 0)) + 1, paid = $("#is").value === "paid";
+  try { await addDoc(collection(db, "invoices"), { no, clientUid: cid, clientName: (clients.find(c => c.id === cid) || {}).name || "", desc: $("#idsc").value.trim(), amount: Math.round(parseFloat($("#ia").value) * 100) / 100, status: paid ? "paid" : "unpaid", createdAt: serverTimestamp(), paidAt: paid ? serverTimestamp() : null }); e.target.reset(); ok.textContent = "Invoice TOA-" + no + " added. The client sees it in their account."; }
+  catch { ok.textContent = "Couldn't add the invoice. Try again."; }
+});
+$("#pf").addEventListener("submit", async e => {
+  e.preventDefault(); const ok = $("#pok");
+  const next = { rate: Math.max(0, parseFloat($("#pr").value) || 0), what: $("#pw").value.trim() };
+  try { await setDoc(doc(db, "settings", "points"), next); PTS = next; drawAdmin(); ok.textContent = "Saved. Every client's points use the new rule."; }
+  catch { ok.textContent = "Couldn't save. Try again."; }
+});
+$("#bf").addEventListener("submit", async e => {
+  e.preventDefault(); const ok = $("#bok"), cid = $("#bc").value, n = parseInt($("#bn").value, 10) || 0;
+  const c = clients.find(x => x.id === cid); if (!c) { ok.textContent = "Add a client first."; return; }
+  try { await updateDoc(doc(db, "clients", cid), { bonusPoints: (Number(c.bonusPoints) || 0) + n }); e.target.reset(); ok.textContent = "Done. Their points are updated."; }
+  catch { ok.textContent = "Couldn't update points. Try again."; }
 });
 $("#cf").addEventListener("submit", async e => {
   e.preventDefault(); const ok = $("#cok"); ok.textContent = "Adding…";
