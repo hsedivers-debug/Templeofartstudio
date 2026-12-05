@@ -14,10 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
 <script>
-/* Same switches as the homepage: Meta Pixel ID, empty = off */
-window.SITE={META_PIXEL_ID:""};
 (function(){try{var q=new URLSearchParams(location.search),k=['utm_source','utm_medium','utm_campaign','fbclid'],o={};k.forEach(function(x){if(q.get(x))o[x]=q.get(x)});if(Object.keys(o).length)sessionStorage.setItem('toa_src',JSON.stringify(o))}catch(e){}})();
-if(SITE.META_PIXEL_ID){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',SITE.META_PIXEL_ID);fbq('track','PageView')}
 </script>
 <style>
 :root{--bg:#07061a;--ink:#f4f2ff;--muted:#9d97c4;--a:#8a63ff;--b:#36e5ff;--c:#ff5ea8;--line:rgba(255,255,255,.09)}
@@ -45,6 +42,7 @@ p,li{color:#cfcaf0;font-weight:300;font-size:1.06rem}p{margin-bottom:14px}ul,ol{
 .pts{list-style:none;margin:26px 0;padding:0}.pts li{padding:16px 18px 16px 50px;position:relative;border:1px solid var(--line);border-radius:18px;margin-bottom:10px;background:rgba(255,255,255,.03)}.pts li::before{content:"✦";position:absolute;left:20px;top:15px;color:var(--b)}
 footer{padding:30px 5%;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 </style>
+<script src="../consent.js" defer></script>
 </head>
 <body>
 <nav><a class="brand" href="../"><img src="../logo.png" alt="">Temple of Art Studio</a><a class="cta" href="../#book">Free consultation</a></nav>
@@ -52,6 +50,6 @@ footer{padding:30px 5%;font-size:.72rem;letter-spacing:.2em;text-transform:upper
 <a class="post" href="ai-chatbot-for-small-business.html"><div class="kicker">AI Chatbots</div><h2>What an AI chatbot can do for a small business</h2><p>Where a chatbot helps most, what it does not replace, and how to get started.</p></a>
 <a class="post" href="tasks-to-automate-with-ai.html"><div class="kicker">AI Automation</div><h2>5 everyday business tasks you can hand to AI</h2><p>Five repetitive jobs AI and automation handle well, and where to start.</p></a>
 <div class="box"><h2>Want to see what AI can do for your business?</h2><p>Try our live AI assistant, or book a free consultation and we will look at your business together.</p><a class="btn" href="../#book">Book a Free Consultation →</a><a class="btn ghost" href="../#demo">Try the Live Demo</a></div></main>
-<footer><span>© 2026 Temple of Art Studio, LLC</span><span><a href="../">Home</a> · <a href="../blog/">Blog</a> · <a href="../faq/">FAQ</a></span></footer>
+<footer><span>© 2026 Temple of Art Studio, LLC</span><span><a href="../">Home</a> · <a href="../blog/">Blog</a> · <a href="../faq/">FAQ</a> · <a href="../privacy/">Privacy</a> · <a href="#" data-cookie-settings>Cookie settings</a></span></footer>
 </body>
 </html>
