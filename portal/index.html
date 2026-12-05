@@ -79,7 +79,6 @@
   </div>
   <div class="panel mt"><h2>My account</h2>
     <div class="stats mt" id="acct"></div>
-    <div id="loyal"></div>
     <p class="muted small mt" id="ptsNote"></p>
     <table class="stack mt"><thead><tr><th>Invoice</th><th>Date</th><th>For</th><th class="num">Amount</th><th>Status</th></tr></thead><tbody id="invRows"></tbody></table>
   </div>
@@ -104,9 +103,7 @@
       <div><label for="ia">Amount (USD)</label><input id="ia" type="number" min="0.01" step="0.01" inputmode="decimal"></div>
       <div><label for="idsc">What it's for</label><input id="idsc" maxlength="200" placeholder="Example: Monthly care, January"></div>
       <div><label for="is">Status</label><select id="is"><option value="unpaid">Unpaid</option><option value="paid">Paid</option></select></div>
-      <div><label for="imo">Monthly plan month (leave empty for one-time work)</label><input id="imo" type="month"></div>
-    </div><p class="small" id="ifree" style="color:var(--ok);min-height:22px;margin-top:10px"></p>
-    <button class="btn" type="submit">Add invoice</button><div class="ok" id="iok" role="status"></div></form>
+    </div><button class="btn mt" type="submit">Add invoice</button><div class="ok" id="iok" role="status"></div></form>
   </div>
   <div class="panel mt">
     <h2>Reward points</h2>

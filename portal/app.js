@@ -15,19 +15,11 @@ const when = t => t && t.toDate ? t.toDate().toLocaleDateString("en-US", { month
 const ms = t => t && t.toMillis ? t.toMillis() : Date.now();
 const money = n => Number(n || 0).toLocaleString("en-US", { style: "currency", currency: "USD" });
 const MN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const mIdx = m => { const [y, mm] = String(m).split("-").map(Number); return y * 12 + mm - 1; };
 const mLabel = m => m ? MN[+String(m).split("-")[1] - 1] + " " + String(m).split("-")[0] : "";
-const streakOf = list => {
-  const ms = list.filter(i => i.month).sort((a, b) => mIdx(a.month) - mIdx(b.month)); let st = 0, prev = null;
-  ms.forEach((i, k) => { const x = mIdx(i.month); if (prev !== null && x !== prev + 1) st = 0; if (i.status === "free") st = 0; else if (i.status === "paid") st++; else if (k < ms.length - 1) st = 0; prev = x; });
-  const last = ms[ms.length - 1]; let next = null; if (last) { const n = mIdx(last.month) + 1; next = Math.floor(n / 12) + "-" + String(n % 12 + 1).padStart(2, "0"); }
-  return { st: Math.min(st, 11), next, has: ms.length > 0 };
-};
-const loyalty = list => { const L = streakOf(list); if (!L.has) return ""; const msg = L.st >= 11 ? `You've paid 11 months in a row. Your next month${L.next ? " (" + mLabel(L.next) + ")" : ""} is free.` : `${L.st} of 11 months paid in a row. ${11 - L.st} more and your 12th month is free.`; return `<div class="loyal"><div class="lt"><b>Loyalty reward</b><span>${msg}</span></div><div class="bar"><i style="width:${Math.round(L.st / 11 * 100)}%"></i></div></div>`; };
 const ymd = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
 const trialLeft = t => { if (!t) return null; const [y, m, d] = t.split("-").map(Number); const now = new Date(); now.setHours(0, 0, 0, 0); return Math.round((new Date(y, m - 1, d) - now) / 864e5); };
 const trialTxt = t => { const n = trialLeft(t); if (n === null) return ""; const [, m, d] = t.split("-").map(Number); const day = MN[m - 1] + " " + d; return n >= 0 ? `Free trial: ${n} day${n === 1 ? "" : "s"} left (ends ${day})` : `Free trial ended ${day}`; };
-const ipill = s => s === "free" ? '<span class="pill s-live">Free month</span>' : s === "paid" ? '<span class="pill s-paid">Paid</span>' : '<span class="pill s-unpaid">Unpaid</span>';
+const ipill = s => s === "paid" ? '<span class="pill s-paid">Paid</span>' : '<span class="pill s-unpaid">Unpaid</span>';
 let PTS = { rate: 1, what: "Points are a thank-you from us. Ask us how to use yours." };
 const loadPts = async () => { try { const p = await getDoc(doc(db, "settings", "points")); if (p.exists()) PTS = { ...PTS, ...p.data() }; } catch {} };
 const sumPaid = list => list.filter(i => i.status === "paid").reduce((t, i) => t + (Number(i.amount) || 0), 0);
@@ -88,7 +80,6 @@ function startClient(user, c) {
     unsub.push(onSnapshot(query(collection(db, "invoices"), where("clientUid", "==", user.uid)), snap => {
       const inv = snap.docs.map(d => d.data()).sort((a, b) => (b.no || 0) - (a.no || 0));
       $("#acct").innerHTML = [[money(sumPaid(inv)), "Total paid"], [money(sumDue(inv)), "Still to pay"], [points(inv, c.bonusPoints).toLocaleString("en-US"), "Reward points", "pts"]].map(x => `<div class="panel stat ${x[2] || ""}"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("");
-      $("#loyal").innerHTML = loyalty(inv);
       $("#ptsNote").textContent = `You earn ${PTS.rate} point${PTS.rate == 1 ? "" : "s"} for every $1 you pay. ${PTS.what || ""}`;
       $("#invRows").innerHTML = inv.length ? inv.map(i => `<tr><td>TOA-${esc(i.no)}</td><td>${when(i.createdAt)}</td><td>${esc(i.desc)}${i.month ? " · " + mLabel(i.month) : ""}</td><td class="num">${money(i.amount)}</td><td>${ipill(i.status)}</td></tr>`).join("") : '<tr><td colspan="5" class="muted">No invoices yet.</td></tr>';
     }));
@@ -127,7 +118,7 @@ function drawAdmin() {
     <button class="btn" style="width:100%;margin-top:12px" type="button" data-save="${esc(r.id)}">Save</button><div class="ok" id="ro-${esc(r.id)}"></div></div></div>`).join("") : '<div class="empty">Nothing here.</div>';
   $("#cRows").innerHTML = clients.length ? clients.map(c => { const mine = invs.filter(i => i.clientUid === c.id); return `<tr><td><b>${esc(c.name)}</b></td><td>${esc(c.email)}</td><td>${esc(c.agent)}${c.trialEnds && trialLeft(c.trialEnds) >= 0 ? `<br><span class="small" style="color:var(--b)">${esc(trialTxt(c.trialEnds))}</span>` : ""}</td><td class="num">${money(sumPaid(mine))}</td><td class="num">${points(mine, c.bonusPoints).toLocaleString("en-US")}</td><td>${reqs.filter(r => r.clientUid === c.id && r.status !== "done").length}</td></tr>`; }).join("") : '<tr><td colspan="6" class="muted">No clients yet. Add your first one below.</td></tr>';
   const cname = id => (clients.find(c => c.id === id) || {}).name || "";
-  $("#aInv").innerHTML = invs.length ? invs.slice().sort((a, b) => (b.no || 0) - (a.no || 0)).map(i => `<tr><td>TOA-${esc(i.no)}</td><td>${esc(cname(i.clientUid) || i.clientName)}</td><td>${esc(i.desc)}${i.month ? " · " + mLabel(i.month) : ""}</td><td class="num">${money(i.amount)}</td><td>${ipill(i.status)}</td><td>${i.status === "free" ? "" : `<button class="linkbtn" type="button" data-pay="${esc(i.id)}">${i.status === "paid" ? "Mark unpaid" : "Mark paid"}</button>`}</td></tr>`).join("") : '<tr><td colspan="6" class="muted">No invoices yet.</td></tr>';
+  $("#aInv").innerHTML = invs.length ? invs.slice().sort((a, b) => (b.no || 0) - (a.no || 0)).map(i => `<tr><td>TOA-${esc(i.no)}</td><td>${esc(cname(i.clientUid) || i.clientName)}</td><td>${esc(i.desc)}${i.month ? " · " + mLabel(i.month) : ""}</td><td class="num">${money(i.amount)}</td><td>${ipill(i.status)}</td><td><button class="linkbtn" type="button" data-pay="${esc(i.id)}">${i.status === "paid" ? "Mark unpaid" : "Mark paid"}</button></td></tr>`).join("") : '<tr><td colspan="6" class="muted">No invoices yet.</td></tr>';
   const opts = clients.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("");
   ["#ic", "#bc"].forEach(sel => { const el = $(sel), v = el.value; el.innerHTML = opts; if (v) el.value = v; });
 }
@@ -143,22 +134,12 @@ $("#aInv").addEventListener("click", async e => {
   const i = invs.find(x => x.id === b.dataset.pay); if (!i) return;
   try { await updateDoc(doc(db, "invoices", i.id), { status: i.status === "paid" ? "unpaid" : "paid", paidAt: i.status === "paid" ? null : serverTimestamp() }); } catch {}
 });
-const freeCheck = () => {
-  const m = $("#imo").value, L = streakOf(invs.filter(i => i.clientUid === $("#ic").value)), free = !!m && L.st >= 11;
-  $("#ifree").textContent = free ? "This client paid 11 months in a row, so this month is free." : (m ? `Loyalty: ${L.st} of 11 months paid in a row.` : "");
-  $("#ia").disabled = free; $("#is").disabled = free; if (free) $("#ia").value = ""; return free;
-};
-["#imo", "#ic"].forEach(sel => $(sel).addEventListener("input", freeCheck));
 $("#if").addEventListener("submit", async e => {
   e.preventDefault(); const ok = $("#iok"); const cid = $("#ic").value; if (!cid) { ok.textContent = "Add a client first."; return; }
-  const free = freeCheck(), m = $("#imo").value, amt = Math.round(parseFloat($("#ia").value) * 100) / 100;
-  if (!free && !(amt > 0)) { ok.textContent = "Enter an amount."; return; }
-  const no = Math.max(1000, ...invs.map(i => Number(i.no) || 0)) + 1, paid = !free && $("#is").value === "paid";
-  try {
-    await addDoc(collection(db, "invoices"), { no, clientUid: cid, clientName: (clients.find(c => c.id === cid) || {}).name || "", desc: $("#idsc").value.trim() || (m ? "Monthly plan" : "Services"), amount: free ? 0 : amt, status: free ? "free" : (paid ? "paid" : "unpaid"), month: m || null, createdAt: serverTimestamp(), paidAt: paid ? serverTimestamp() : null });
-    e.target.reset(); $("#ia").disabled = false; $("#is").disabled = false; $("#ifree").textContent = "";
-    ok.textContent = (free ? "Free month TOA-" : "Invoice TOA-") + no + " added. The client sees it in their account.";
-  } catch { ok.textContent = "Couldn't add the invoice. Try again."; }
+  const amt = Math.round(parseFloat($("#ia").value) * 100) / 100; if (!(amt > 0)) { ok.textContent = "Enter an amount."; return; }
+  const no = Math.max(1000, ...invs.map(i => Number(i.no) || 0)) + 1, paid = $("#is").value === "paid";
+  try { await addDoc(collection(db, "invoices"), { no, clientUid: cid, clientName: (clients.find(c => c.id === cid) || {}).name || "", desc: $("#idsc").value.trim() || "Services", amount: amt, status: paid ? "paid" : "unpaid", createdAt: serverTimestamp(), paidAt: paid ? serverTimestamp() : null }); e.target.reset(); ok.textContent = "Invoice TOA-" + no + " added. The client sees it in their account."; }
+  catch { ok.textContent = "Couldn't add the invoice. Try again."; }
 });
 $("#pf").addEventListener("submit", async e => {
   e.preventDefault(); const ok = $("#pok");
