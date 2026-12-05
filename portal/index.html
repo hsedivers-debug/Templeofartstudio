@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Client Portal · Temple of Art Studio</title>
+<link rel="icon" href="../logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="g"></canvas><div class="veil"></div>
+<main>
+<nav class="top">
+  <a class="brand" href="../" style="color:inherit;text-decoration:none"><img src="../logo-ship-3d.png" alt="Temple of Art Studio logo">Temple of Art Studio</a>
+  <div class="menu"><a href="../">Website</a></div>
+</nav>
+
+<section class="view" id="v-load"><div class="gate"><p class="muted">Loading…</p></div></section>
+
+<section class="view" id="v-login">
+  <div class="gate"><form class="panel" id="lf">
+    <img class="ship" src="../logo-ship-3d.png" alt="">
+    <h2 style="text-align:center">Client login</h2>
+    <p class="muted small" style="text-align:center;margin-top:6px">Sign in to see your AI agent and send change requests.</p>
+    <label for="le">Email</label><input id="le" type="email" autocomplete="username" required>
+    <label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password" required>
+    <button class="btn mt" style="width:100%" type="submit">Sign in</button>
+    <div class="err" id="lerr" role="alert"></div>
+    <div class="hint"><button type="button" id="forgot">Forgot your password?</button></div>
+  </form></div>
+</section>
+
+<section class="view" id="v-setup">
+  <div class="gate"><form class="panel" id="sf">
+    <h2>Owner account</h2>
+    <p class="muted small" style="margin-top:6px">Create the studio owner's login. After this, the owner is marked in the database once and this page is not needed again.</p>
+    <label for="se">Email</label><input id="se" type="email" autocomplete="username" required>
+    <label for="sp">Password (at least 8 characters)</label><input id="sp" type="password" autocomplete="new-password" minlength="8" required>
+    <button class="btn mt" style="width:100%" type="submit">Create owner account</button>
+    <div class="err" id="serr" role="alert"></div>
+  </form></div>
+</section>
+
+<section class="view" id="v-wait">
+  <div class="gate"><div class="panel">
+    <h2>Almost there</h2>
+    <p class="muted" style="margin-top:10px">You're signed in, but this account isn't linked to a client profile yet. If you're a client, contact Temple of Art Studio at info@templeofartstudio.com.</p>
+    <p class="small muted" style="margin-top:10px">Account ID: <span id="uidv"></span></p>
+    <button class="btn ghost mt" data-out>Sign out</button>
+  </div></div>
+</section>
+
+<section class="view" id="v-client">
+  <div class="head"><div><p class="muted small" id="cHello"></p><h1 id="cName"></h1></div>
+    <button class="btn ghost" data-out>Sign out</button></div>
+  <div class="grid">
+    <div class="panel agent"><div class="orb" aria-hidden="true"></div>
+      <span class="pill" id="aStatus"></span>
+      <h2 style="margin-top:12px" id="aName"></h2>
+      <p class="muted" style="margin-top:8px" id="aDesc"></p>
+      <div class="facts" id="aFacts"></div>
+    </div>
+    <div class="panel">
+      <h2>Request a change</h2>
+      <p class="muted small" style="margin-top:6px">Tell us what to add or fix in your agent. We reply here.</p>
+      <form id="rf">
+        <label for="rt">What do you want changed?</label><input id="rt" maxlength="120" required placeholder="Example: Add our new weekend hours">
+        <label for="rd">Details</label><textarea id="rd" maxlength="5000" required placeholder="Write it the way you'd explain it to a person."></textarea>
+        <div class="row2"><div><label for="rp">How urgent?</label><select id="rp"><option>Normal</option><option>Soon</option><option>Urgent</option></select></div>
+        <div><label for="rl">Link to a file (optional)</label><input id="rl" type="url" placeholder="Google Drive, Dropbox…"></div></div>
+        <button class="btn mt" style="width:100%" type="submit">Send request</button>
+        <div class="ok" id="rok" role="status"></div>
+      </form>
+    </div>
+  </div>
+  <div class="panel mt"><h2>My requests</h2><div class="list" id="myReqs"></div></div>
+</section>
+
+<section class="view" id="v-admin">
+  <div class="head"><div><p class="muted small">Owner console</p><h1>All clients and requests</h1></div>
+    <button class="btn ghost" data-out>Sign out</button></div>
+  <div class="stats" id="stats"></div>
+  <div class="panel">
+    <h2>Requests</h2>
+    <div class="tabs" id="tabs"></div>
+    <div class="list" id="aReqs"></div>
+  </div>
+  <div class="panel mt">
+    <h2>Clients</h2>
+    <table class="stack mt"><thead><tr><th>Client</th><th>Email</th><th>Agent</th><th>Open requests</th></tr></thead><tbody id="cRows"></tbody></table>
+    <h3 class="mt">Add a client</h3>
+    <form id="cf"><div class="row2">
+      <div><label for="cn">Company name</label><input id="cn" required></div>
+      <div><label for="cc">Contact name</label><input id="cc" required></div>
+      <div><label for="ce">Client email</label><input id="ce" type="email" required></div>
+      <div><label for="ca">Agent name</label><input id="ca" required placeholder="Example: Booking assistant"></div>
+      <div><label for="ck">Agent type</label><select id="ck"><option>Website chatbot</option><option>Automation</option><option>Voice agent</option><option>Content agent</option></select></div>
+      <div><label for="cg">Languages</label><input id="cg" value="English"></div>
+    </div>
+    <label for="cd">What the agent does</label><textarea id="cd" style="min-height:70px" required></textarea>
+    <button class="btn mt" type="submit">Add client</button>
+    <p class="muted small" style="margin-top:8px">The client gets an email from the portal to set their own password.</p>
+    <div class="ok" id="cok" role="status"></div></form>
+  </div>
+</section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
