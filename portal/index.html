@@ -24,6 +24,7 @@
     <img class="ship" src="../logo-ship-3d.png" alt="">
     <h2 style="text-align:center">Client login</h2>
     <p class="muted small" style="text-align:center;margin-top:6px">Sign in to see your AI agent and send change requests.</p>
+    <p class="offer">New client? Your AI agent is free for the first 7 days.</p>
     <label for="le">Email</label><input id="le" type="email" autocomplete="username" required>
     <label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password" required>
     <button class="btn mt" style="width:100%" type="submit">Sign in</button>
@@ -61,6 +62,7 @@
       <h2 style="margin-top:12px" id="aName"></h2>
       <p class="muted" style="margin-top:8px" id="aDesc"></p>
       <div class="facts" id="aFacts"></div>
+      <p class="trial" id="aTrial"></p>
     </div>
     <div class="panel">
       <h2>Request a change</h2>
@@ -77,7 +79,8 @@
   </div>
   <div class="panel mt"><h2>My account</h2>
     <div class="stats mt" id="acct"></div>
-    <p class="muted small" id="ptsNote"></p>
+    <div id="loyal"></div>
+    <p class="muted small mt" id="ptsNote"></p>
     <table class="stack mt"><thead><tr><th>Invoice</th><th>Date</th><th>For</th><th class="num">Amount</th><th>Status</th></tr></thead><tbody id="invRows"></tbody></table>
   </div>
   <div class="panel mt"><h2>My requests</h2><div class="list" id="myReqs"></div></div>
@@ -98,10 +101,12 @@
     <h3 class="mt">Add an invoice</h3>
     <form id="if"><div class="row2">
       <div><label for="ic">Client</label><select id="ic" required></select></div>
-      <div><label for="ia">Amount (USD)</label><input id="ia" type="number" min="0.01" step="0.01" inputmode="decimal" required></div>
-      <div><label for="idsc">What it's for</label><input id="idsc" required maxlength="200" placeholder="Example: Monthly care, January"></div>
+      <div><label for="ia">Amount (USD)</label><input id="ia" type="number" min="0.01" step="0.01" inputmode="decimal"></div>
+      <div><label for="idsc">What it's for</label><input id="idsc" maxlength="200" placeholder="Example: Monthly care, January"></div>
       <div><label for="is">Status</label><select id="is"><option value="unpaid">Unpaid</option><option value="paid">Paid</option></select></div>
-    </div><button class="btn mt" type="submit">Add invoice</button><div class="ok" id="iok" role="status"></div></form>
+      <div><label for="imo">Monthly plan month (leave empty for one-time work)</label><input id="imo" type="month"></div>
+    </div><p class="small" id="ifree" style="color:var(--ok);min-height:22px;margin-top:10px"></p>
+    <button class="btn" type="submit">Add invoice</button><div class="ok" id="iok" role="status"></div></form>
   </div>
   <div class="panel mt">
     <h2>Reward points</h2>
@@ -129,6 +134,7 @@
       <div><label for="cg">Languages</label><input id="cg" value="English"></div>
     </div>
     <label for="cd">What the agent does</label><textarea id="cd" style="min-height:70px" required></textarea>
+    <label style="display:flex;gap:10px;align-items:center;margin-top:16px;color:var(--ink)"><input id="ct" type="checkbox" checked style="width:22px;min-height:22px">Start with the 7-day free trial</label>
     <button class="btn mt" type="submit">Add client</button>
     <p class="muted small" style="margin-top:8px">The client gets an email from the portal to set their own password.</p>
     <div class="ok" id="cok" role="status"></div></form>
