@@ -454,7 +454,7 @@ const el=(t,c,txt)=>{const n=document.createElement(t);if(c)n.className=c;if(txt
   b.onclick=()=>{day=lab;days.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};days.append(b)}
  TIMES.forEach(t=>{const b=el('button','',t);b.type='button';b.onclick=()=>{time=t;times.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};times.append(b)});
  f.addEventListener('submit',e=>{e.preventDefault();
-  if(!day||!time){alert('Please pick a day and a time.');return}
+  if(!day||!time){const z=f.querySelector('.tz');z.textContent='Please pick a day and a time first.';z.style.color='#ff9ec8';z.scrollIntoView({block:'center',behavior:'smooth'});return}
   const v=id=>document.getElementById(id).value.trim();let src='';try{const o=JSON.parse(sessionStorage.getItem('toa_src')||'{}');src=Object.entries(o).map(([k,x])=>k+': '+x).join(', ')}catch(_){}
   const body=['Free consultation request','','Preferred time: '+day+', '+time+' (Pacific Time)','Service: '+v('bs'),'Name: '+v('bn'),'Email: '+v('be'),v('bp')?'Phone: '+v('bp'):'','',v('bm')?'Notes: '+v('bm'):'',src?'\nCame from: '+src:''].filter((x,i,a)=>x!==''||a[i-1]!=='').join('\n');
   track('Lead',{content_name:'Free consultation'});
