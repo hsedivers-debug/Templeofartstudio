@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07061a">
+<title>Temple of Art Studio</title>
+<meta name="description" content="Temple of Art Studio LLC. Intelligent solutions, crafted like art.">
+<meta property="og:title" content="Temple of Art Studio">
+<meta property="og:description" content="Intelligent Solutions. Crafted Like Art.">
+<meta property="og:image" content="https://www.templeofartstudio.com/og-image.jpg">
+<meta property="og:url" content="https://www.templeofartstudio.com/card/">
+<link rel="icon" href="../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a night reveal, a little theatrical, then quiet so the card and the logo do the talking.
+   IDEA: the physical business card handed over in the dark, then the temple door that waits for a knock.
+   PICTURE: the real gold card spinning in 3D with a holographic sheen, and the steel ship logo beating like a heart over an ECG line.
+   COLOUR and TYPE: deep night navy field, card gold as the accent, violet and cyan sparks from the card's own stars; Syne for the wide lettering, DM Sans for small text (the website's own pair).
+   LAYOUT: one phone screen: card on top, heartbeat door below, a short line under each; stacks the same at every width. */
+:root{color-scheme:dark;--bg:#07061a;--ink:#f4f2ff;--mute:#9d97c4;--gold:#d8b25a;--gold2:#f4dc95;--vio:#8a63ff;--cy:#36e5ff;--pk:#ff5ea8}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(90% 55% at 15% 10%,rgba(138,99,255,.28),transparent 70%),radial-gradient(80% 50% at 90% 60%,rgba(54,229,255,.14),transparent 70%),radial-gradient(70% 45% at 30% 95%,rgba(255,94,168,.14),transparent 70%),var(--bg);color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main{position:relative;z-index:1;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:clamp(18px,4vh,40px);
+  padding:calc(env(safe-area-inset-top) + 22px) 16px calc(env(safe-area-inset-bottom) + 18px)}
+.brand{font:600 13px/1.2 Syne,sans-serif;letter-spacing:.32em;color:var(--gold2);opacity:.9;text-align:center;margin:0}
+/* card */
+.stage{width:min(92vw,560px);perspective:1400px;touch-action:pan-y;container-type:inline-size}
+.card{position:relative;width:100%;aspect-ratio:1050/600;transform-style:preserve-3d;cursor:grab;will-change:transform;opacity:0}
+.card.on{opacity:1}
+.face{position:absolute;inset:0;border-radius:4.2%/7.3%;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  background:var(--stars,none),radial-gradient(70% 90% at 12% 15%,rgba(138,99,255,.55),transparent 65%),radial-gradient(60% 80% at 95% 85%,rgba(54,229,255,.28),transparent 65%),radial-gradient(50% 60% at 70% 5%,rgba(255,94,168,.25),transparent 70%),linear-gradient(160deg,#0d0a2c,#05041a 60%,#0a0620);
+  box-shadow:0 30px 60px -18px rgba(0,0,0,.85),0 0 0 1px rgba(216,178,90,.6),0 0 46px -6px rgba(138,99,255,.5)}
+.frame{position:absolute;inset:4.6% 3.2%;padding:max(1.5px,.34cqw);border-radius:2.4cqw;pointer-events:none;
+  background:linear-gradient(120deg,#8c601e,#ffeaa8 30%,#c9963a 50%,#fff1c0 70%,#8c601e);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.frame.in{inset:6.2% 4.4%;padding:max(1px,.12cqw);border-radius:1.8cqw;opacity:.55}
+.gold{background:linear-gradient(100deg,#b98a35,#fff1c0 35%,#d8b25a 55%,#fff6d8 75%,#a87a2a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.grad{background:linear-gradient(90deg,var(--vio),var(--cy) 50%,var(--pk));-webkit-background-clip:text;background-clip:text;color:transparent}
+.front{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2cqw;text-align:center}
+.front img{width:34cqw;height:auto;filter:drop-shadow(0 1.4cqw 2.4cqw rgba(0,0,0,.7)) drop-shadow(0 0 3cqw rgba(216,178,90,.35))}
+.llc{font:700 2.5cqw/1 Syne,sans-serif;letter-spacing:.42em;margin:1cqw 0 0;padding-left:.42em}
+.rule{width:22cqw;height:max(1px,.22cqw);background:linear-gradient(90deg,transparent,var(--vio),var(--cy),var(--pk),transparent)}
+.tag{font:700 2.3cqw/1 Syne,sans-serif;letter-spacing:.16em;color:#f4f2ff;margin:0;padding-left:.16em}
+.back{transform:rotateY(180deg);display:grid;grid-template-columns:36% 1fr;align-items:center;padding:0 7cqw 0 6cqw;gap:4cqw}
+.back img{width:100%;height:auto;filter:drop-shadow(0 0 2.4cqw rgba(216,178,90,.3))}
+.who{border-left:max(1px,.2cqw) solid rgba(216,178,90,.45);padding-left:4cqw}
+.nm{font:800 6.2cqw/1.02 Syne,sans-serif;letter-spacing:.04em;margin:0}
+.role{font:600 2.5cqw/1 Syne,sans-serif;letter-spacing:.5em;margin:1.6cqw 0 0}
+.who .rule{width:14cqw;margin:2.2cqw 0}
+.ln{font:400 3.1cqw/1.5 "DM Sans",sans-serif;color:#e9e6ff;margin:0;padding-left:2.6cqw;position:relative}
+.ln i{position:absolute;left:0;top:.55em;width:1.1cqw;height:1.1cqw;border-radius:50%}
+.ln.add{margin-top:.2cqw}
+.co{font:700 2.1cqw/1 Syne,sans-serif;letter-spacing:.34em;margin:2.6cqw 0 0}
+.face::after{content:"";position:absolute;inset:-40%;pointer-events:none;mix-blend-mode:overlay;opacity:.75;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.0) 38%,rgba(255,240,200,.85) 47%,rgba(140,220,255,.6) 51%,rgba(200,150,255,.5) 55%,transparent 64%);
+  transform:translateX(var(--sx,0%))}
+.face::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.hint{margin:12px 0 0;text-align:center;color:var(--mute);font-size:14px}
+.hint b{color:var(--ink);font-weight:500}
+/* heartbeat door */
+.door{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--ink);outline:none;position:relative}
+.heart{position:relative;width:min(56vw,260px);aspect-ratio:760/486;display:grid;place-items:center}
+.heart img{width:100%;height:auto;display:block;position:relative;z-index:2;animation:beat 1.15s cubic-bezier(.3,.6,.4,1) infinite;
+  filter:drop-shadow(0 0 0 rgba(216,178,90,0));transform-origin:50% 45%}
+.glow{position:absolute;inset:-18% -10%;z-index:1;border-radius:50%;background:radial-gradient(closest-side,rgba(216,178,90,.55),rgba(124,92,255,.25) 55%,transparent 75%);animation:glow 1.15s ease-out infinite}
+.ring{position:absolute;left:50%;top:42%;width:62%;aspect-ratio:1;border-radius:50%;border:2px solid rgba(244,220,149,.7);transform:translate(-50%,-50%) scale(.6);opacity:0;z-index:0;animation:ring 2.3s ease-out infinite}
+.ring.r2{animation-delay:.18s;border-color:rgba(53,208,230,.55)}
+@keyframes beat{0%{transform:scale(1)}10%{transform:scale(1.13);filter:drop-shadow(0 0 22px rgba(244,220,149,.9))}20%{transform:scale(.98)}30%{transform:scale(1.08);filter:drop-shadow(0 0 14px rgba(244,220,149,.7))}45%,100%{transform:scale(1);filter:drop-shadow(0 0 0 rgba(216,178,90,0))}}
+@keyframes glow{0%,100%{opacity:.35;transform:scale(.92)}10%{opacity:1;transform:scale(1.05)}30%{opacity:.8}}
+@keyframes ring{0%{opacity:.9;transform:translate(-50%,-50%) scale(.6)}70%,100%{opacity:0;transform:translate(-50%,-50%) scale(2.1)}}
+.ecg{width:min(80vw,360px);height:44px;margin-top:6px;display:block}
+.ecg path{fill:none;stroke:url(#eg);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:420;stroke-dashoffset:420;animation:trace 2.3s linear infinite}
+@keyframes trace{to{stroke-dashoffset:-420}}
+.cta{font:800 clamp(18px,5vw,22px)/1.1 Syne,sans-serif;letter-spacing:.06em;margin-top:6px;background:linear-gradient(90deg,var(--gold2),#fff,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:sheen 3s linear infinite}
+@keyframes sheen{to{background-position:-200% 0}}
+.sub{color:var(--mute);font-size:14px;margin-top:4px}
+.door:focus-visible .heart{outline:2px solid var(--gold2);outline-offset:8px;border-radius:16px}
+/* knock */
+.door.knock .heart img{animation:open .75s cubic-bezier(.5,-.3,.6,1) forwards}
+.door.knock .glow{animation:burst .75s ease-out forwards}
+@keyframes open{0%{transform:scale(1)}25%{transform:scale(.88)}100%{transform:scale(3.2);opacity:0;filter:drop-shadow(0 0 60px #fff)}}
+@keyframes burst{to{transform:scale(6);opacity:0}}
+#flash{position:fixed;inset:0;z-index:5;pointer-events:none;background:radial-gradient(circle at 50% 70%,#fff6dc,rgba(216,178,90,.6) 30%,rgba(7,9,20,0) 70%);opacity:0;transition:opacity .45s ease .25s}
+#flash.on{opacity:1}
+footer{color:#6f7392;font-size:13px;text-align:center}
+footer a{color:var(--mute)}
+@media (min-height:820px){main{justify-content:center}}
+@media (prefers-reduced-motion:reduce){.heart img,.glow,.ring,.ecg path,.cta{animation:none}.ecg path{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<main>
+  <p class="brand">TEMPLE OF ART STUDIO</p>
+  <section aria-label="Business card">
+    <div class="stage" id="stage">
+      <div class="card" id="card" role="button" tabindex="0" aria-label="Temple of Art Studio business card, tap to flip">
+        <div class="face front">
+          <span class="frame"></span><span class="frame in"></span>
+          <img src="logo-gold.webp" alt="Temple of Art Studio logo" width="760" height="486">
+          <p class="llc gold">TEMPLE OF ART STUDIO LLC</p>
+          <span class="rule"></span>
+          <p class="tag">INTELLIGENT SOLUTIONS. <span class="grad">CRAFTED LIKE ART.</span></p>
+        </div>
+        <div class="face back">
+          <span class="frame"></span><span class="frame in"></span>
+          <img src="logo-line-gold.webp" alt="" width="900" height="654">
+          <div class="who">
+            <p class="nm gold">TEMPLE<br>OF ART</p>
+            <p class="role grad">STUDIO LLC</p>
+            <span class="rule"></span>
+            <p class="ln"><i style="background:var(--vio)"></i>info@templeofartstudio.com</p>
+            <p class="ln"><i style="background:var(--cy)"></i>templeofartstudio.com</p>
+            <p class="ln add"><i style="background:var(--pk)"></i>319 Palos Verdes Blvd<br>Redondo Beach, CA 90277</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="hint"><b>Tap</b> to flip · <b>swipe</b> to spin</p>
+  </section>
+
+  <a class="door" id="door" href="https://www.templeofartstudio.com/" aria-label="Open templeofartstudio.com">
+    <div class="heart">
+      <span class="ring"></span><span class="ring r2"></span><span class="glow"></span>
+      <img src="logo-gold.webp" alt="" width="760" height="486">
+    </div>
+    <svg class="ecg" viewBox="0 0 360 44" aria-hidden="true"><defs><linearGradient id="eg" x1="0" x2="1"><stop offset="0" stop-color="#8a63ff" stop-opacity="0"/><stop offset=".3" stop-color="#36e5ff"/><stop offset=".5" stop-color="#f4dc95"/><stop offset=".7" stop-color="#ff5ea8"/><stop offset="1" stop-color="#8a63ff" stop-opacity="0"/></linearGradient></defs>
+      <path d="M0 24H120l8-6 8 6h14l7-20 9 38 8-30 6 12h22l6-5 7 5H360"/></svg>
+    <span class="cta">TAP THE TEMPLE TO ENTER</span>
+    <span class="sub">templeofartstudio.com</span>
+  </a>
+
+  <footer>© Temple of Art Studio LLC · <a href="mailto:info@templeofartstudio.com">info@templeofartstudio.com</a></footer>
+</main>
+<div id="flash"></div>
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* starfield */
+const cv=document.getElementById('sky'),cx=cv.getContext('2d');let W=0,H=0,stars=[];
+const cols=['#f4dc95','#8a63ff','#36e5ff','#ff5ea8','#ffffff'];
+function size(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+  stars=Array.from({length:Math.round(W*H/5200)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+.3,c:cols[Math.random()*cols.length|0],p:Math.random()*6.28,v:Math.random()*.15+.03}))}
+function sky(t){cx.clearRect(0,0,W,H);for(const s of stars){const a=.35+.65*Math.abs(Math.sin(s.p+t/1400));cx.globalAlpha=a;cx.fillStyle=s.c;cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.283);cx.fill();
+  if(s.r>1.45){cx.globalAlpha=a*.5;cx.fillRect(s.x-s.r*3,s.y-.4,s.r*6,.8);cx.fillRect(s.x-.4,s.y-s.r*3,.8,s.r*6)}
+  if(!reduce){s.y-=s.v;if(s.y<-4){s.y=H+4;s.x=Math.random()*W}}}
+  cx.globalAlpha=1;if(!reduce)requestAnimationFrame(sky)}
+size();addEventListener('resize',size);requestAnimationFrame(sky);
+
+/* card stars, drawn once */
+{let d='';const c=['#f4dc95','#ffffff','#8a63ff','#36e5ff','#ff5ea8'];for(let i=0;i<70;i++){const x=(Math.random()*1050).toFixed(0),y=(Math.random()*600).toFixed(0),r=(Math.random()*1.8+.4).toFixed(1),k=c[i%5];
+  d+=`<circle cx='${x}' cy='${y}' r='${r}' fill='${k}' opacity='${(Math.random()*.6+.3).toFixed(2)}'/>`;
+  if(i%9===0)d+=`<path d='M${x} ${y-9}V${+y+9}M${x-9} ${y}H${+x+9}' stroke='${k}' stroke-width='.8' opacity='.7'/>`}
+ const u=`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1050 600' preserveAspectRatio='none'>${d}</svg>`)}") center/100% 100% no-repeat`;
+ document.querySelectorAll('.face').forEach(f=>f.style.setProperty('--stars',u))}
+/* card: spin-in, tap to flip, swipe to spin with momentum, tilt sheen */
+const card=document.getElementById('card'),stage=document.getElementById('stage');
+let ry=0,rx=0,target=0,vel=0,drag=false,sx=0,sy=0,startRy=0,lastX=0,lastT=0,moved=0,anim=null;
+function render(){card.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`;
+  const n=((ry%360)+360)%360,sh=(Math.sin(ry*Math.PI/180)*90+rx*3);card.style.setProperty('--sx',sh.toFixed(1)+'%')}
+function settle(){cancelAnimationFrame(anim);const step=()=>{const d=target-ry;vel=vel*.86+d*.06;ry+=vel;rx*=.9;render();
+  if(Math.abs(d)>.05||Math.abs(vel)>.05||Math.abs(rx)>.05)anim=requestAnimationFrame(step);else{ry=target;rx=0;render()}};anim=requestAnimationFrame(step)}
+function flip(dir=1){target=Math.round(target/180)*180+180*dir;settle()}
+/* intro */
+if(reduce){card.classList.add('on');render()}else{ry=-540;rx=18;card.style.transform=`translateZ(-600px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+  requestAnimationFrame(()=>{card.classList.add('on');card.style.transition='transform 1.6s cubic-bezier(.16,.84,.24,1),opacity .4s';card.style.transform='translateZ(0) rotateX(0) rotateY(0)';
+    setTimeout(()=>{card.style.transition='';ry=0;rx=0;render();setTimeout(()=>{if(!moved)flip(1)},900);setTimeout(()=>{if(!moved)flip(1)},3600)},1650)})}
+card.addEventListener('pointerdown',e=>{drag=true;moved=0;sx=lastX=e.clientX;sy=e.clientY;startRy=ry;lastT=performance.now();vel=0;cancelAnimationFrame(anim);card.style.cursor='grabbing';card.setPointerCapture(e.pointerId)});
+card.addEventListener('pointermove',e=>{const b=stage.getBoundingClientRect();
+  if(!drag){if(e.pointerType==='mouse'){rx=((e.clientY-b.top)/b.height-.5)*-14;ry=target+((e.clientX-b.left)/b.width-.5)*18;render()}return}
+  const dx=e.clientX-sx;moved=Math.max(moved,Math.abs(dx),Math.abs(e.clientY-sy));ry=startRy+dx*.6;rx=Math.max(-14,Math.min(14,(e.clientY-sy)*-.12));
+  const t=performance.now();vel=(e.clientX-lastX)/Math.max(t-lastT,1)*10;lastX=e.clientX;lastT=t;render()});
+function up(e){if(!drag)return;drag=false;card.style.cursor='grab';
+  if(moved<8&&e.type==='pointerup'){flip(1);return}
+  target=Math.round((ry+vel*12)/180)*180;vel=0;settle()}
+card.addEventListener('pointerup',up);card.addEventListener('pointercancel',up);
+card.addEventListener('pointerleave',e=>{if(!drag&&e.pointerType==='mouse'){ry=target;rx=0;settle()}});
+card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();moved=1;flip(1)}if(e.key==='ArrowLeft'){moved=1;flip(-1)}if(e.key==='ArrowRight'){moved=1;flip(1)}});
+
+/* knock to enter: on the real site, play the open burst and then go */
+const door=document.getElementById('door'),flash=document.getElementById('flash');
+door.addEventListener('click',e=>{if(navigator.vibrate)try{navigator.vibrate([30,60,30])}catch(_){}
+  door.classList.add('knock');flash.classList.add('on');
+  const framed=(()=>{try{return window.top!==window}catch(_){return true}})();
+  if(!framed&&!reduce){e.preventDefault();setTimeout(()=>{location.href=door.href},720)}
+  setTimeout(()=>{door.classList.remove('knock');flash.classList.remove('on')},1600)});
+addEventListener('pageshow',()=>{door.classList.remove('knock');flash.classList.remove('on')});
+}
+</script>
+</body>
+</html>
