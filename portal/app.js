@@ -20,6 +20,11 @@ const ymd = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0
 const trialLeft = t => { if (!t) return null; const [y, m, d] = t.split("-").map(Number); const now = new Date(); now.setHours(0, 0, 0, 0); return Math.round((new Date(y, m - 1, d) - now) / 864e5); };
 const trialTxt = t => { const n = trialLeft(t); if (n === null) return ""; const [, m, d] = t.split("-").map(Number); const day = MN[m - 1] + " " + d; return n >= 0 ? `Free trial: ${n} day${n === 1 ? "" : "s"} left (ends ${day})` : `Free trial ended ${day}`; };
 const ipill = s => s === "paid" ? '<span class="pill s-paid">Paid</span>' : '<span class="pill s-unpaid">Unpaid</span>';
+const SERVICES = ["AI Chatbot", "AI Automation", "AI Content & Marketing", "Website & AI", "Custom AI Agent", "Business Intelligence", "AI Strategy & Consulting"];
+let TRIALS = { "AI Chatbot": 7, "Custom AI Agent": 7 };
+const offerTxt = () => { const on = SERVICES.filter(x => TRIALS[x] > 0); if (!on.length) return ""; const same = on.every(x => TRIALS[x] === TRIALS[on[0]]);
+  return same ? `New client? Try ${on.join(" or ")} free for ${TRIALS[on[0]]} days.` : "New client? Free trial: " + on.map(x => `${x} ${TRIALS[x]} days`).join(", ") + "."; };
+const showOffer = () => { const t = offerTxt(), el = document.getElementById("offer"); el.textContent = t; el.hidden = !t; };
 let PTS = { rate: 1, what: "Points are a thank-you from us. Ask us how to use yours." };
 const loadPts = async () => { try { const p = await getDoc(doc(db, "settings", "points")); if (p.exists()) PTS = { ...PTS, ...p.data() }; } catch {} };
 const sumPaid = list => list.filter(i => i.status === "paid").reduce((t, i) => t + (Number(i.amount) || 0), 0);
@@ -50,6 +55,8 @@ $("#sf").addEventListener("submit", async e => {
 });
 document.querySelectorAll("[data-out]").forEach(b => b.onclick = () => signOut(auth));
 
+getDoc(doc(db, "settings", "trials")).then(t => { if (t.exists()) TRIALS = t.data(); }).catch(() => {}).finally(showOffer);
+
 onAuthStateChanged(auth, async user => {
   stopAll();
   if (!user) { show(location.hash === "#setup" ? "setup" : "login"); return; }
@@ -74,7 +81,7 @@ function startClient(user, c) {
   $("#aTrial").textContent = trialTxt(c.trialEnds);
   const live = (c.status || "Live");
   $("#aStatus").textContent = live; $("#aStatus").className = "pill " + (live === "Live" ? "s-live" : "s-prog");
-  $("#aFacts").innerHTML = [[c.kind, "Type"], [c.langs, "Languages"], [c.activity || "Not tracked yet", "Activity"], [when(c.updatedAt), "Last update"]]
+  $("#aFacts").innerHTML = [[c.kind, "Service"], [c.langs, "Languages"], [c.activity || "Not tracked yet", "Activity"], [when(c.updatedAt), "Last update"]]
     .map(f => `<div class="fact"><b title="${esc(f[0])}">${esc(f[0])}</b><span>${f[1]}</span></div>`).join("");
   loadPts().then(() => {
     unsub.push(onSnapshot(query(collection(db, "invoices"), where("clientUid", "==", user.uid)), snap => {
@@ -106,6 +113,8 @@ function startAdmin() {
   unsub.push(onSnapshot(collection(db, "clients"), s => { clients = s.docs.map(d => ({ id: d.id, ...d.data() })); drawAdmin(); }));
   unsub.push(onSnapshot(collection(db, "invoices"), s => { invs = s.docs.map(d => ({ id: d.id, ...d.data() })); drawAdmin(); }));
   loadPts().then(() => { $("#pr").value = PTS.rate; $("#pw").value = PTS.what; drawAdmin(); });
+  $("#ck").innerHTML = SERVICES.map(x => `<option>${esc(x)}</option>`).join(""); trialHint();
+  $("#trows").innerHTML = SERVICES.map((x, k) => `<div><label for="tr${k}">${esc(x)}</label><input id="tr${k}" type="number" min="0" max="90" step="1" value="${Number(TRIALS[x]) || 0}"></div>`).join("");
 }
 function drawAdmin() {
   const open = reqs.filter(r => r.status !== "done");
@@ -141,6 +150,13 @@ $("#if").addEventListener("submit", async e => {
   try { await addDoc(collection(db, "invoices"), { no, clientUid: cid, clientName: (clients.find(c => c.id === cid) || {}).name || "", desc: $("#idsc").value.trim() || "Services", amount: amt, status: paid ? "paid" : "unpaid", createdAt: serverTimestamp(), paidAt: paid ? serverTimestamp() : null }); e.target.reset(); ok.textContent = "Invoice TOA-" + no + " added. The client sees it in their account."; }
   catch { ok.textContent = "Couldn't add the invoice. Try again."; }
 });
+function trialHint() { const d = Number(TRIALS[$("#ck").value]) || 0; $("#ctrial").textContent = d > 0 ? `This service starts with a ${d}-day free trial.` : "No free trial for this service."; }
+$("#ck").addEventListener("change", trialHint);
+$("#tf").addEventListener("submit", async e => {
+  e.preventDefault(); const t = {}; SERVICES.forEach((x, k) => { const n = parseInt($("#tr" + k).value, 10) || 0; if (n > 0) t[x] = Math.min(90, n); });
+  try { await setDoc(doc(db, "settings", "trials"), t); TRIALS = t; trialHint(); showOffer(); $("#tok").textContent = "Saved. The login page offer updates too."; }
+  catch { $("#tok").textContent = "Couldn't save. Try again."; }
+});
 $("#pf").addEventListener("submit", async e => {
   e.preventDefault(); const ok = $("#pok");
   const next = { rate: Math.max(0, parseFloat($("#pr").value) || 0), what: $("#pw").value.trim() };
@@ -161,9 +177,9 @@ $("#cf").addEventListener("submit", async e => {
   try {
     const pw = Array.from(crypto.getRandomValues(new Uint8Array(24)), x => x.toString(16).padStart(2, "0")).join("");
     const cred = await createUserWithEmailAndPassword(tAuth, email, pw);
-    await setDoc(doc(db, "clients", cred.user.uid), { name: $("#cn").value.trim(), contact: $("#cc").value.trim(), email, agent: $("#ca").value.trim(), kind: $("#ck").value, langs: $("#cg").value.trim(), desc: $("#cd").value.trim(), status: "Setting up", trialEnds: $("#ct").checked ? ymd(new Date(Date.now() + 7 * 864e5)) : null, createdAt: serverTimestamp(), updatedAt: serverTimestamp() });
+    await setDoc(doc(db, "clients", cred.user.uid), { name: $("#cn").value.trim(), contact: $("#cc").value.trim(), email, agent: $("#ca").value.trim(), kind: $("#ck").value, langs: $("#cg").value.trim(), desc: $("#cd").value.trim(), status: "Setting up", trialEnds: (Number(TRIALS[$("#ck").value]) || 0) > 0 ? ymd(new Date(Date.now() + Number(TRIALS[$("#ck").value]) * 864e5)) : null, createdAt: serverTimestamp(), updatedAt: serverTimestamp() });
     await sendPasswordResetEmail(tAuth, email);
-    e.target.reset(); $("#cg").value = "English";
+    e.target.reset(); $("#cg").value = "English"; trialHint();
     ok.textContent = "Added. " + email + " got an email to set their password.";
   } catch (err) {
     ok.textContent = err.code === "auth/email-already-in-use" ? "That email already has a login." : "Couldn't add the client. Check the email and try again.";
