@@ -11,5 +11,10 @@ allow read: if isAdmin() || (signedIn() && resource.data.clientUid == request.au
 allow create: if isClient() && request.resource.data.clientUid == request.auth.uid && request.resource.data.status == 'new' && request.resource.data.reply == '' && request.resource.data.title is string && request.resource.data.title.size() > 0 && request.resource.data.title.size() <= 120 && request.resource.data.details is string && request.resource.data.details.size() <= 5000;
 allow update, delete: if isAdmin();
 }
+// Newsletter sign-ups from the homepage: anyone may add one email; only the owner can read them
+match /subscribers/{id} {
+allow create: if request.resource.data.keys().hasOnly(['email','source','createdAt']) && request.resource.data.email is string && request.resource.data.email.size() > 4 && request.resource.data.email.size() <= 200 && request.resource.data.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$') && request.resource.data.source is string && request.resource.data.source.size() <= 100 && request.resource.data.createdAt == request.time;
+allow read, update, delete: if isAdmin();
+}
 }
 }
