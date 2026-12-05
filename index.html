@@ -164,6 +164,11 @@ h1 .grad{background:linear-gradient(90deg,var(--a),var(--b) 55%,var(--c));-webki
 @media(max-width:520px){.news form{flex-direction:column}}
 .ed-note{display:none;margin:0 0 20px;padding:10px 14px;border-radius:12px;border:1px dashed rgba(255,94,168,.6);color:#ffc2dd;font-size:.85rem}
 body.edit .ed-note{display:block}
+.newsline{position:relative;z-index:1;padding:26px 5% 0;border-top:1px solid var(--line);margin-top:20px}
+.newsline form{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.newsline label{color:var(--muted);font-size:.9rem;margin-right:4px}
+.newsline input{flex:1 1 200px;max-width:300px;font:16px 'DM Sans',sans-serif;color:#fff;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:999px;padding:10px 16px}
+.newsline button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(54,229,255,.5);background:rgba(54,229,255,.12);color:#fff;font:600 .9rem 'DM Sans',sans-serif;cursor:pointer}
+#newsm{color:var(--muted);font-size:.85rem;margin-top:6px;min-height:1.2em}
 /* WHY */
 .why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:1000px;margin:50px auto 0;text-align:left}
 .why div{padding:24px;border-radius:22px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
@@ -212,14 +217,14 @@ footer{position:relative;z-index:1;display:flex;justify-content:space-between;fl
 <main>
 <nav>
   <a class="brand" href="#top"><img src="logo.png" alt="" style="width:46px;height:auto">Temple of Art Studio</a>
-  <div class="menu"><a href="#demo">Live demo</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="blog/">Blog</a><a class="login" href="portal/">Client login</a><a class="cta" href="#book">Free consultation</a></div>
+  <div class="menu"><a href="#demo">Live demo</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="faq/">FAQ</a><a href="blog/">Blog</a><a class="login" href="portal/">Client login</a><a class="cta" href="#book">Free consultation</a></div>
 </nav>
 
 <header class="hero" id="top">
   <div class="kicker"><i></i>AI Studio · California</div>
   <h1>Intelligent Solutions. <span class="grad">Crafted Like Art.</span></h1>
   <p class="lead">AI services that help businesses automate work, serve customers, and grow. Temple of Art Studio builds chatbots, automated workflows, AI content and AI-powered websites that fit the way your business already works.</p>
-  <div class="ctas"><a class="btn" href="#book">Book a Free Consultation <b>→</b></a><a class="btn ghost" href="#demo">Try the Live AI Demo</a><a class="btn ghost" href="#services">Explore Services</a></div>
+  <div class="ctas"><a class="btn" href="#book">Book a Free Consultation <b>→</b></a><a class="btn ghost" href="#demo">Try the Live AI Demo</a></div>
 </header>
 
 
@@ -230,7 +235,6 @@ footer{position:relative;z-index:1;display:flex;justify-content:space-between;fl
       <h2>Talk to an AI assistant.</h2>
       <p>This is the kind of assistant we build for businesses. Ask it about our services, how a project works, or leave your details the way a customer would on your site.</p>
       <ul><li>Answers questions right away, day or night</li><li>Collects leads and passes them to your team</li><li>Books consultations straight from the chat</li></ul>
-      <a class="btn" href="#book">Book a Free Consultation <b>→</b></a>
     </div>
     <div class="chat" aria-label="AI assistant demo">
       <div class="chat-h"><img src="logo.png" alt=""><div><b>Temple AI</b><small><i></i>Online now</small></div><span class="badge">Demo</span></div>
@@ -286,30 +290,6 @@ footer{position:relative;z-index:1;display:flex;justify-content:space-between;fl
   <div class="quote1" id="noplans"><div class="card"><span class="tg">Every project</span><h3>Priced to fit your business</h3><p>Every business needs something different, so every project gets its own quote after a free consultation. Tell us what you need and we will give you a clear price before any work starts.</p><a class="btn" href="#book">Book a Free Consultation <b>→</b></a></div></div>
 </section>
 
-<section class="sec" id="faq">
-  <div class="sec-head"><h2>Questions</h2><p>Plain answers about working with us and about AI for your business.</p></div>
-  <div class="faq">
-    <details><summary>What does Temple of Art Studio do?</summary><p>We build AI for businesses: chatbots for customer support and leads, automated workflows, AI content and marketing, websites with AI features, custom AI agents, data dashboards, and AI strategy.</p></details>
-    <details><summary>Do I need to know anything about AI?</summary><p>No. You tell us how your business works and what slows you down. We plan, build and set it up, and show your team how to use it.</p></details>
-    <details><summary>How much does it cost?</summary><p>Each service has a starting price on this page. We are in our launch period, so prices are set about 15% below typical mid-range rates. Your exact quote comes after a free consultation, and you see it before any work starts.</p></details>
-    <details><summary>How long does a project take?</summary><p>It depends on the size of the project. Chatbots, automation, AI content and website AI features are our quick-start services and are the fastest to set up. You get a timeline after the consultation.</p></details>
-    <details><summary>Can a chatbot work on the website I already have?</summary><p>Yes. We can add a chatbot and other AI features to an existing website, or build a new site with them.</p></details>
-    <details><summary>Can the assistant speak other languages?</summary><p>Yes. Chatbots and assistants can be set up to talk with your customers in more than one language.</p></details>
-    <details><summary>What kinds of businesses do you work with?</summary><p>Real estate, hospitality, construction, and any business ready to move faster with AI.</p></details>
-    <details><summary>What happens in the free consultation?</summary><p>We talk about your business and your goals, look at where AI can help most, and tell you what we would build and what it would cost. There is no obligation.</p></details>
-  </div>
-</section>
-
-<section class="sec" id="newsletter">
-  <div class="news">
-    <div class="kicker"><i></i>Newsletter</div>
-    <h2>AI tips for your business</h2>
-    <p>Short, practical ideas for putting AI to work. No spam, and you can unsubscribe anytime.</p>
-    <form id="newsf"><input type="email" id="newse" required placeholder="Your email" aria-label="Your email" autocomplete="email"><button>Subscribe</button></form>
-    <div class="msgline" id="newsm" role="status"></div>
-  </div>
-</section>
-
 <section class="contact" id="contact">
   <h2>Let’s build your AI.</h2>
   <p class="lead" style="margin:0 auto 26px">Have an idea or a problem to solve? Let’s talk about what AI can do for your business.</p>
@@ -354,7 +334,8 @@ footer{position:relative;z-index:1;display:flex;justify-content:space-between;fl
   </form>
 </div>
 
-<footer><span>© 2026 Temple of Art Studio, LLC</span><span><a href="blog/">Blog</a> · <a href="#faq">FAQ</a> · <a href="portal/">Client login</a></span><span>California, USA</span></footer>
+<div class="newsline"><form id="newsf"><label for="newse">AI tips for your business, now and then:</label><input type="email" id="newse" required placeholder="Your email" autocomplete="email"><button>Subscribe</button></form><div id="newsm" role="status"></div></div>
+<footer><span>© 2026 Temple of Art Studio, LLC</span><span><a href="blog/">Blog</a> · <a href="faq/">FAQ</a> · <a href="portal/">Client login</a></span><span>California, USA</span></footer>
 <script>
 // galaxy spiral + "factory" emitter: sparks of AI streaming out of the logo
 const c=document.getElementById('galaxy'),x=c.getContext('2d');let w,h,P=[],E=[];
@@ -444,7 +425,7 @@ const el=(t,c,txt)=>{const n=document.createElement(t);if(c)n.className=c;if(txt
  const w=document.getElementById('workcards'),q=document.getElementById('quotecards'),pl=document.getElementById('plancards');
  WORK.forEach(x=>{const c=el('div','card');c.append(el('span','tg',x.industry||''),el('h3','',x.client||''));const d=el('dl');[['Problem',x.problem],['What we built',x.built],['Result',x.result]].forEach(([k,v])=>{if(v){d.append(el('dt','',k),el('dd','',v))}});c.append(d);if(x.link){const a=el('a','btn',null);a.href=x.link;a.target='_blank';a.rel='noopener';a.innerHTML='See it <b>→</b>';a.style.marginTop='16px';c.append(a)}w.append(c)});
  QUOTES.forEach(x=>{const c=el('div','card');c.append(el('blockquote','','“'+x.quote+'”'),el('cite','',x.name+(x.role?', '+x.role:'')));q.append(c)});
- PLANS.forEach(x=>{const c=el('div','card');c.append(el('span','tg','Starting at'),el('h3','',x.name),el('div','price',null));c.querySelector('.price').append(x.price+' ',el('small','',x.per||''));const u=el('ul');(x.items||[]).forEach(i=>u.append(el('li','',i)));if(u.children.length)c.append(u);if(x.note)c.append(el('p','',x.note));const a=el('a','btn',null);a.href='#book';a.innerHTML='Book a Free Consultation <b>→</b>';c.append(a);pl.append(c)});
+ PLANS.forEach(x=>{const c=el('div','card');c.append(el('span','tg','Starting at'),el('h3','',x.name),el('div','price',null));c.querySelector('.price').append(x.price+' ',el('small','',x.per||''));const u=el('ul');(x.items||[]).forEach(i=>u.append(el('li','',i)));if(u.children.length)c.append(u);if(x.note)c.append(el('p','',x.note));pl.append(c)});
  if(EDIT){
   for(let i=1;i<=3;i++){const c=el('div','card slot');c.append(el('span','tg','Case study '+i),el('h3','','Client name'),el('p','','Industry · the problem they had · what we built · the result (a number if you have one) · a link if it is public.'));w.append(c)}
   for(let i=1;i<=2;i++){const c=el('div','card slot');c.append(el('blockquote','','“A short quote from a real client, used with their permission.”'),el('cite','','Name, role, company'));q.append(c)}
