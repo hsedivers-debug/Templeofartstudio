@@ -257,15 +257,24 @@ footer{position:relative;z-index:1;display:flex;justify-content:space-between;fl
 @media(max-width:560px){.cgrid,.reg-form .two{grid-template-columns:minmax(0,1fr)}.reg{padding-left:4%;padding-right:4%}}
 /* agents that step out of the service windows */
 #agents{position:fixed;inset:0;pointer-events:none;z-index:40}
-.agent{position:absolute;left:0;top:0;opacity:0;transform:translate3d(0,40px,0) scale(.86);transform-origin:50% 100%;transition:opacity .35s ease,transform .55s cubic-bezier(.2,.9,.25,1.12);will-change:transform,opacity}
-.agent.on{opacity:1;transform:translate3d(0,0,0) scale(1)}
+.agent{position:absolute;left:0;top:0;opacity:0;transform-origin:50% 100%;will-change:transform,opacity}
+.agent.on{opacity:1}
+.peek{position:absolute;left:50%;bottom:0;z-index:3;pointer-events:none;transform-origin:50% 100%;opacity:0;will-change:transform}
+.peek img{display:block;height:100%;width:auto;transform-origin:50% 22%;filter:drop-shadow(0 20px 30px rgba(0,0,0,.6))}
 .agent img{display:block;height:100%;width:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.65)) drop-shadow(0 0 28px rgba(120,140,255,.18))}
 .agent .floor{position:absolute;left:12%;right:12%;bottom:-6px;height:22px;border-radius:50%;background:radial-gradient(closest-side,rgba(140,160,255,.45),transparent);opacity:.8}
 .agent .say{position:absolute;top:6%;width:250px;padding:14px 16px;border-radius:16px;background:rgba(14,12,32,.94);border:1px solid rgba(190,200,255,.28);backdrop-filter:blur(8px);color:#eef0ff;font-size:.86rem;line-height:1.45;opacity:0;transform:translate3d(0,8px,0);transition:opacity .3s ease .25s,transform .4s ease .25s}
-.agent.on .say{opacity:1;transform:none}
+.agent.on.out .say{opacity:1;transform:none}
 .agent .say b{display:block;font-family:Syne,sans-serif;font-size:.95rem;letter-spacing:.04em;margin-bottom:2px}
 .agent .say i{display:block;font-style:normal;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--b);margin-bottom:6px}
-.slab{cursor:default}.slab>*{transition:opacity .35s}.slab.lit{border-color:rgba(190,200,255,.5)}.slab.lit>*{opacity:.28}
+.agent .say{pointer-events:auto}
+.agent .say .hi{display:block;font-family:Syne,sans-serif;font-size:1.15rem;margin-bottom:4px}
+.agent .say button{margin-top:10px;border:1px solid rgba(190,200,255,.4);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:.8rem;cursor:pointer}
+.agent .say button:hover{background:rgba(255,255,255,.18)}
+.agent .say .typed{display:inline}
+.fx{position:absolute;left:50%;top:0;width:0;height:0;pointer-events:none;z-index:4}
+.fx i{position:absolute;left:-60px;top:-60px;width:120px;height:120px;border-radius:50%;border:2px solid var(--fx,#ff8a3d);opacity:0;box-shadow:0 0 24px var(--fx,#ff8a3d)}
+.slab{cursor:default}.slab>*{transition:opacity .35s}.slab.lit{border-color:rgba(190,200,255,.5)}.slab.lit>*:not(.peek){opacity:.28}
 @media (prefers-reduced-motion:reduce){.agent,.agent .say{transition:opacity .2s}}
 </style>
 <script src="consent.js" defer></script>
@@ -706,24 +715,51 @@ rf.addEventListener('submit',async e=>{e.preventDefault();rm.className='regm';
 <div id="agents" aria-hidden="true"></div>
 <script>
 (()=>{const A=[
-['Nova','Support agent','Hi, I\'m Nova. I answer your customers day and night and pass the hot leads straight to your team.'],
-['Atlas','Automation agent','I\'m Atlas. Hand me the repetitive work and I\'ll run it quietly in the background, without mistakes.'],
-['Lyra','Content agent','I\'m Lyra. I create your posts, ads and campaigns, fast and always on brand.'],
-['Orion','Web agent','I\'m Orion. I build your website and bring AI into every page of it.'],
-['Vega','Custom agent','I\'m Vega. I\'m built around the way your business works, and I use the tools you already have.'],
-['Cyrus','Data agent','I\'m Cyrus. I turn your numbers into clear dashboards you can act on.'],
-['Sage','Strategy advisor','I\'m Sage. I\'ll show you exactly where AI pays off in your business.']];
+['Nova','Support agent','I\'m Nova. I answer your customers at 3 AM without a single yawn, and I pass the hot leads straight to your team.',['Wait, don\'t leave me!','Are you going somewhere?','I\'m gonna miss you. Come back soon!']],
+['Atlas','Automation agent','I\'m Atlas. Give me your boring, repetitive tasks. I love them. Honestly, it\'s a little weird.',['Leaving already? I just automated your goodbye.','Don\'t go, I was about to save you an hour!','Fine, I\'ll be here. Working. Always.']],
+['Lyra','Content agent','I\'m Lyra. Posts, ads, captions: I write them fast and always on brand. Want to go viral together?',['Don\'t leave me on read!','Wait, I had a caption for you!','I\'m gonna miss you. Like, a lot.']],
+['Orion','Web agent','I\'m Orion. I build websites that load fast, look sharp and actually bring you customers.',['Are you going somewhere? Your new site is right here!','Don\'t close the tab on me!','I\'ll keep the lights on for you.']],
+['Vega','Custom agent','I\'m Vega. I\'m built around the way your business works, and I learn your tools faster than your new hire.',['Hey, don\'t leave me!','We were just getting to know each other.','I\'m gonna miss you. Come back?']],
+['Cyrus','Data agent','I\'m Cyrus. I turn your messy numbers into clear dashboards. Spreadsheets fear me.',['Leaving? The data says you\'ll be back.','Don\'t go, I made you a chart!','I\'m gonna miss you. 87% sure.']],
+['Sage','Strategy advisor','I\'m Sage. Tell me about your business and I\'ll show you where AI really pays off.',['Leaving so soon? We haven\'t made a plan yet.','Don\'t leave me, I\'m wise and lonely.','I\'ll be right here when you\'re ready.']]];
+const QS=['Can I get a chatbot like you?','How can automation help my business?','Can you create content for my business?','Can you build my website?','Tell me about custom AI agents','Can you build dashboards for my data?','Where should my business start with AI?'],FX=['#ff8a3d','#36e5ff','#ff4fa0','#8a7dff','#e8c76a','#36e5ff','#ffffff'];let leaveT,byeT;
 const stage=document.getElementById('agents'),slabs=[...document.querySelectorAll('#rail .slab')],els=[],ok=[];
-A.forEach((a,i)=>{const d=document.createElement('div');d.className='agent';d.innerHTML='<div class="floor"></div><img alt="" decoding="async"><div class="say"><i>'+a[1]+'</i><b>'+a[0]+'</b>'+a[2]+'</div>';
+A.forEach((a,i)=>{const d=document.createElement('div');d.className='agent';d.innerHTML='<div class="floor"></div><img alt="" decoding="async"><div class="say"><i>'+a[1]+'</i><span class="hi">Hi there!</span><span class="typed"></span><br><button type="button">Ask '+a[0]+' a question</button></div>';
+ d.querySelector('button').addEventListener('click',()=>{hide(i);const q=document.getElementById('chatq'),f=document.getElementById('chatf');document.getElementById('demo').scrollIntoView({behavior:'smooth'});setTimeout(()=>{q.value=QS[i];f.requestSubmit()},700)});
+ d.addEventListener('pointerenter',()=>{clearTimeout(leaveT)});d.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')leaveT=setTimeout(()=>bye(i),350)});
  const im=d.querySelector('img');im.onload=()=>ok[i]=true;im.onerror=()=>ok[i]=false;im.src='agents/agent-0'+(i+1)+'.webp';stage.appendChild(d);els.push(d)});
 let cur=-1;
 function place(i){const r=slabs[i].getBoundingClientRect(),d=els[i],h=Math.min(r.height*1.12,innerHeight*.82),im=d.querySelector('img'),w=h*(im.naturalWidth/im.naturalHeight||.42);
  d.style.height=h+'px';d.style.width=w+'px';let x=r.left+r.width*.5-w*.15;if(x+w>innerWidth-8)x=r.left-w*.7;
  d.style.left=Math.max(8,x)+'px';d.style.top=(r.bottom-h+18)+'px';
  const say=d.querySelector('.say'),right=x+w+260<innerWidth;say.style.left=right?(w*.78)+'px':'auto';say.style.right=right?'auto':(w*.78)+'px'}
-function show(i){if(!ok[i])return;if(cur>-1&&cur!==i)hide(cur);cur=i;place(i);slabs[i].classList.add('lit');els[i].classList.add('on')}
-function hide(i){els[i].classList.remove('on');slabs[i].classList.remove('lit');if(cur===i)cur=-1}
-slabs.forEach((s,i)=>{s.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')show(i)});s.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')hide(i)});
+const still2=matchMedia('(prefers-reduced-motion: reduce)').matches;let anims=[];
+function stopA(){anims.forEach(a=>a.cancel());anims=[]}
+function peekOf(i){let p=slabs[i].querySelector('.peek');if(!p){p=document.createElement('div');p.className='peek';p.innerHTML='<img alt="">';p.querySelector('img').src=els[i].querySelector('img').src;slabs[i].appendChild(p)}return p}
+function show(i){if(!ok[i])return;if(cur>-1&&cur!==i)hide(cur);cur=i;stopA();place(i);slabs[i].classList.add('lit');
+ const d=els[i],r=slabs[i].getBoundingClientRect(),H=parseFloat(d.style.height),pk=peekOf(i),pim=pk.querySelector('img');
+ if(still2){d.classList.add('on','out');d.querySelector('.typed').textContent=A[i][2];return}
+ pk.style.height=(r.height*.95)+'px';pk.style.opacity=1;d.classList.remove('out');
+ // 1. head rises inside the window, 2. looks left and right
+ anims.push(pk.animate([{transform:'translate3d(-50%,85%,0)'},{transform:'translate3d(-50%,52%,0)',offset:.3},{transform:'translate3d(-50%,52%,0)',offset:1}],{duration:1500,easing:'cubic-bezier(.2,.8,.25,1)',fill:'both'}));
+ anims.push(pim.animate([{transform:'rotate(0)'},{transform:'rotate(0)',offset:.3},{transform:'rotate(-7deg) translateX(-3%)',offset:.5},{transform:'rotate(7deg) translateX(3%)',offset:.75},{transform:'rotate(0)'}],{duration:1500,easing:'ease-in-out',fill:'both'}));
+ // 3. climbs out: the inner figure rises, the full figure steps out in front
+ const t=setTimeout(()=>{if(cur!==i)return;
+  const dr=d.getBoundingClientRect(),pr=pk.getBoundingClientRect(),dx=(pr.left+pr.width/2)-(dr.left+dr.width/2),dy=pr.bottom-dr.bottom,sc=pr.height/dr.height;
+  anims.push(pk.animate([{transform:'translate3d(-50%,52%,0)',opacity:1},{transform:'translate3d(-50%,-6%,0)',opacity:0}],{duration:420,easing:'ease-in',fill:'both'}));
+  d.classList.add('on');
+  anims.push(d.animate([{opacity:0,transform:`translate3d(${dx}px,${dy-pr.height*.1}px,0) scale(${sc})`},{opacity:1,transform:`translate3d(${dx*.5}px,${-H*.12}px,0) scale(${(sc+1)/2})`,offset:.45},{opacity:1,transform:'translate3d(0,6px,0) scale(1.01)',offset:.8},{opacity:1,transform:'none'}],{duration:760,easing:'cubic-bezier(.3,.7,.3,1)',fill:'both'}));
+  const fx=document.createElement('div');fx.className='fx';fx.style.setProperty('--fx',FX[i]);fx.innerHTML='<i></i><i></i><i></i>';slabs[i].appendChild(fx);
+  [...fx.children].forEach((c,k)=>anims.push(c.animate([{opacity:.9,transform:'scale(.2)'},{opacity:0,transform:'scale(2.6)'}],{duration:900,delay:k*140,easing:'ease-out',fill:'both'})));setTimeout(()=>fx.remove(),1400);
+  setTimeout(()=>{if(cur!==i)return;d.classList.add('out');typeIn(i)},600)},1350);
+ anims.push({cancel:()=>clearTimeout(t)})}
+function typeIn(i){const t=els[i].querySelector('.typed'),txt=A[i][2];t.textContent='';let k=0;const step=()=>{if(cur!==i)return;k+=2;t.textContent=txt.slice(0,k);if(k<txt.length)typeT=setTimeout(step,22)};step()}
+let typeT;
+function bye(i){if(cur!==i)return;const d=els[i];if(!d.classList.contains('out')){hide(i);return}
+ clearTimeout(typeT);const L=A[i][3];d.querySelector('.hi').textContent=L[Math.floor(Math.random()*L.length)];d.querySelector('.typed').textContent='';d.querySelector('button').style.display='none';
+ byeT=setTimeout(()=>{if(cur!==i)return;d.classList.remove('out');anims.push(d.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translate3d(0,30px,0) scale(.85)'}],{duration:420,easing:'ease-in',fill:'both'}));setTimeout(()=>{if(cur===i)hide(i)},430)},1500)}
+function hide(i){stopA();clearTimeout(typeT);clearTimeout(byeT);{const d=els[i];d.querySelector('.hi').textContent='Hi there!';d.querySelector('button').style.display=''}const p=slabs[i].querySelector('.peek');if(p)p.style.opacity=0;els[i].classList.remove('on','out');slabs[i].classList.remove('lit');if(cur===i)cur=-1}
+slabs.forEach((s,i)=>{s.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){clearTimeout(leaveT);if(cur!==i||!els[i].classList.contains('on'))show(i);else if(byeT){clearTimeout(byeT);byeT=0;const d=els[i];d.querySelector('.hi').textContent='You came back!';d.querySelector('.typed').textContent=' I knew it.';d.querySelector('button').style.display=''}}});s.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')leaveT=setTimeout(()=>bye(i),350)});
  s.addEventListener('click',e=>{if(matchMedia('(hover:none)').matches){cur===i?hide(i):show(i)}})});
 const rail=document.getElementById('rail');['scroll','resize'].forEach(ev=>(ev==='scroll'?addEventListener:addEventListener)(ev,()=>{if(cur>-1)place(cur)},{passive:true}));
 rail.addEventListener('scroll',()=>{if(cur>-1)place(cur)},{passive:true});
