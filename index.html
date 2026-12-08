@@ -227,6 +227,34 @@ footer{position:relative;z-index:1;display:flex;justify-content:space-between;fl
 @media(max-width:900px){.inv-why{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.inv-why{grid-template-columns:minmax(0,1fr)}}
 .menu a{white-space:nowrap}.menu .cs{display:none}
 @media(max-width:560px){.menu a.login{display:none}.menu .cl{display:none}.menu .cs{display:inline}.menu a.cta{padding:10px 16px;font-size:.72rem;letter-spacing:.08em}.brand{gap:8px}.brand img{height:40px}.brand .bt b{font-size:.76rem;letter-spacing:.1em}.brand .bt small{font-size:.52rem;letter-spacing:.45em}}
+.reg{padding-top:40px}
+.reg-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:start;max-width:1180px;margin:0 auto;padding:44px;border-radius:32px;border:1px solid rgba(54,229,255,.28);background:linear-gradient(150deg,rgba(138,99,255,.16),rgba(54,229,255,.06) 55%,rgba(255,94,168,.10))}
+.reg h2,#music h2,#creators h2{font-family:Syne,sans-serif;font-weight:800;font-size:clamp(2rem,4.6vw,3.4rem);line-height:1.02;letter-spacing:-.02em;margin-bottom:16px}
+.reg-copy p,.sub{color:var(--muted);font-weight:300;font-size:1.05rem;margin-bottom:20px;max-width:520px}
+.reg-list{list-style:none}.reg-list li{padding-left:24px;position:relative;margin-bottom:8px}.reg-list li::before{content:"✓";position:absolute;left:0;color:var(--b)}
+.reg-form label{display:block;font-size:.82rem;color:var(--muted);margin:12px 0 6px}.reg-form small{opacity:.7}
+.reg-form input:not([type=checkbox]),.reg-form select,.reg-form textarea{width:100%;font:16px 'DM Sans',sans-serif;color:#fff;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px}
+.reg-form select option{color:#000}.reg-form textarea{resize:vertical}
+.reg-form input:focus,.reg-form select:focus,.reg-form textarea:focus{outline:2px solid var(--b);outline-offset:1px}
+.reg-form .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.reg-form fieldset{border:0;margin:6px 0 0}.reg-form legend{font-size:.82rem;color:var(--muted);margin:12px 0 8px}
+.chips-in{display:flex;flex-wrap:wrap;gap:8px}.chips-in label{margin:0;cursor:pointer}.chips-in input{position:absolute;opacity:0;pointer-events:none}
+.chips-in span{display:inline-block;padding:10px 14px;border-radius:999px;border:1px solid var(--line);color:#fff;font-size:.88rem;background:rgba(255,255,255,.04)}
+.chips-in input:checked+span{background:linear-gradient(90deg,var(--a),var(--b));color:#07061a;border-color:transparent;font-weight:600}.chips-in input:focus-visible+span{outline:2px solid var(--b)}
+.reg-form .agree{display:flex;gap:10px;align-items:flex-start;margin-top:16px;color:var(--ink);font-size:.9rem}.reg-form .agree input{width:20px;height:20px;margin-top:2px;accent-color:var(--b);flex:none}
+.reg-form .send{margin-top:16px;width:100%;min-height:52px;border:0;border-radius:999px;font:600 1rem 'DM Sans',sans-serif;color:#07061a;background:linear-gradient(90deg,var(--a),var(--b));cursor:pointer}
+.reg-form .fine{font-size:.78rem;color:var(--muted);margin-top:10px}.reg-form .fine a{text-decoration:underline}
+.regm{margin-top:10px;font-size:.95rem}.regm.ok{color:var(--b)}.regm.err{color:var(--c)}
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ccard{padding:24px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02))}
+.ccard b{display:block;font-family:Syne,sans-serif;font-size:1.1rem;margin-bottom:6px}.ccard span{color:var(--muted);font-weight:300;font-size:.95rem}
+.sec-cta{margin-top:30px;text-align:center}
+.band .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:50px;align-items:center;max-width:1180px;margin:0 auto}
+.band .split.rev>div{order:2}
+.ticks{list-style:none;display:grid;gap:12px}.ticks li{padding:18px 20px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--muted);font-weight:300}
+.ticks b{display:block;color:#fff;font-family:Syne,sans-serif;font-weight:600;margin-bottom:2px}
+@media(max-width:900px){.reg-wrap,.band .split{grid-template-columns:minmax(0,1fr);gap:28px}.band .split.rev>div{order:0}.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.reg-wrap{padding:28px 22px}}
+@media(max-width:560px){.cgrid,.reg-form .two{grid-template-columns:minmax(0,1fr)}.reg{padding-left:4%;padding-right:4%}}
 </style>
 <script src="consent.js" defer></script>
 </head>
@@ -235,15 +263,48 @@ footer{position:relative;z-index:1;display:flex;justify-content:space-between;fl
 <main>
 <nav>
   <a class="brand" href="#top" aria-label="Temple of Art Studio, home"><img class="logo-mark" src="logo-titanium-mark.webp" alt="" width="200" height="131"><span class="bt"><b>Temple of Art</b><small>Studio</small></span></a>
-  <div class="menu"><a href="#demo">Live demo</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#invest">Invest in AI</a><a href="faq/">FAQ</a><a href="blog/">Blog</a><a class="login" href="portal/">Client login</a><a class="cta" href="#book"><span class="cl">Free consultation</span><span class="cs">Book a call</span></a></div>
+  <div class="menu"><a href="#services">AI services</a><a href="#creative">Creative</a><a href="#music">Music</a><a href="#creators">Creators</a><a href="#invest">Invest in AI</a><a href="faq/">FAQ</a><a class="login" href="portal/">Client login</a><a class="cta" href="#register"><span class="cl">Register now</span><span class="cs">Register</span></a></div>
 </nav>
 
 <header class="hero" id="top">
-  <div class="kicker"><i></i>AI Studio · California</div>
+  <div class="kicker"><i></i>AI &amp; Creative Studio · California launch</div>
   <h1>Intelligent Solutions. <span class="grad">Crafted Like Art.</span></h1>
-  <p class="lead">AI services that help businesses automate work, serve customers, and grow. Temple of Art Studio builds chatbots, automated workflows, AI content and AI-powered websites that fit the way your business already works.</p>
-  <div class="ctas"><a class="btn" href="#book">Book a Free Consultation <b>→</b></a><a class="btn ghost" href="#demo">Try the Live AI Demo</a></div>
+  <p class="lead">AI for businesses, and a creative studio for artists and creators. Temple of Art Studio builds chatbots, automations and AI-powered websites, and produces music, video and visual effects.</p>
+  <div class="ctas"><a class="btn" href="#register">Register for the Launch <b>→</b></a><a class="btn ghost" href="#book">Book a Free Consultation</a></div>
 </header>
+
+<section class="sec reg" id="register">
+  <div class="reg-wrap">
+    <div class="reg-copy">
+      <div class="kicker"><i></i>California launch</div>
+      <h2>Be first in line.</h2>
+      <p>We are launching in California. Register to hear first about our AI services, music production for new artists, and creative work for creators and businesses. Tell us what you are interested in and we will reach out.</p>
+      <ul class="reg-list"><li>Launch offers for early registrations</li><li>A free first conversation about your idea</li><li>No spam. Leave any time.</li></ul>
+    </div>
+    <form class="reg-form" id="regf" novalidate>
+      <div class="two"><div><label for="rn">Full name</label><input id="rn" name="name" required maxlength="80" autocomplete="name"></div>
+      <div><label for="re">Email</label><input id="re" name="email" type="email" required maxlength="200" autocomplete="email"></div></div>
+      <div class="two"><div><label for="rp">Phone <small>(optional)</small></label><input id="rp" name="phone" type="tel" maxlength="30" autocomplete="tel"></div>
+      <div><label for="rc">City</label><input id="rc" name="city" maxlength="60" autocomplete="address-level2"></div></div>
+      <label for="rr">I am</label>
+      <select id="rr" name="role" required><option value="">Choose one</option><option>Business owner</option><option>Artist or musician</option><option>Blogger or content creator</option><option>Actor or public figure</option><option>Student or learning AI</option><option>Other</option></select>
+      <fieldset><legend>I am interested in</legend><div class="chips-in">
+        <label><input type="checkbox" name="int" value="AI for my business"><span>AI for my business</span></label>
+        <label><input type="checkbox" name="int" value="Music production"><span>Music production</span></label>
+        <label><input type="checkbox" name="int" value="Video and visual effects"><span>Video &amp; visual effects</span></label>
+        <label><input type="checkbox" name="int" value="Creator and celebrity services"><span>Creator services</span></label>
+        <label><input type="checkbox" name="int" value="Learning AI"><span>Learning AI</span></label>
+      </div></fieldset>
+      <label for="rm">Anything you want to tell us <small>(optional)</small></label>
+      <textarea id="rm" name="message" maxlength="1000" rows="3"></textarea>
+      <label class="agree"><input type="checkbox" id="rk" required><span>Temple of Art Studio may contact me about its services and launch offers.</span></label>
+      <button class="send" type="submit">Register now →</button>
+      <p class="fine">We use your details only to contact you about Temple of Art Studio services. We never sell them. <a href="privacy/">Privacy policy</a></p>
+      <div id="regm" role="status" class="regm"></div>
+    </form>
+  </div>
+</section>
+
 
 
 <section class="sec" id="demo">
@@ -280,6 +341,76 @@ footer{position:relative;z-index:1;display:flex;justify-content:space-between;fl
   <div class="railnav"><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></div>
 </section>
 
+<section class="sec" id="invest">
+  <div class="sec-head"><h2>Invest in AI</h2><p>AI is an investment in how your business runs. Start small or go all in: every path begins with a free conversation about your goals.</p></div>
+  <div class="cards invest">
+    <div class="card"><span class="tg">Option 1 · Free</span><h3>Start with a consultation</h3><p>A free call about your business and your goals. We show you where AI can save time or bring in customers, and what is worth doing first.</p><a class="btn" href="#book">Book a Free Consultation <b>→</b></a></div>
+    <div class="card"><span class="tg">Option 2 · Fast start</span><h3>Start with one project</h3><p>Pick one quick-start service, like a customer chatbot or an automated workflow. See AI working in your business before you invest more.</p><a class="btn" href="#contact">Start a Project <b>→</b></a></div>
+    <div class="card"><span class="tg">Option 3 · Long term</span><h3>Grow with an AI partner</h3><p>We plan, build and keep improving AI across your business: new automations, agents and reports as your needs grow.</p><a class="btn ghost" href="#contact">Talk to Us <b>→</b></a></div>
+  </div>
+  <h3 class="inv-h">What your business gets</h3>
+  <div class="why inv-why">
+    <div><b>Save time</b><span>Repetitive tasks run on their own, so your team spends time on the work that matters.</span></div>
+    <div><b>Answer customers faster</b><span>Questions get answered day and night, and new leads are captured instead of missed.</span></div>
+    <div><b>See your numbers clearly</b><span>Your data turned into simple reports, so decisions are based on facts.</span></div>
+    <div><b>Grow without the extra load</b><span>Handle more customers and more work without the same growth in manual effort.</span></div>
+  </div>
+</section>
+
+<section class="sec" id="creative">
+  <div class="sec-head"><h2>Creative Studio</h2><p>Music, film and visual work, made with skilled hands and the newest AI tools. One studio from the first idea to the final file.</p></div>
+  <div class="cgrid">
+    <div class="ccard"><b>Music composing &amp; scoring</b><span>Original music for songs, films, ads, games and brands.</span></div>
+    <div class="ccard"><b>Music production, mixing &amp; mastering</b><span>Beats, arrangement, mixing and a release-ready master.</span></div>
+    <div class="ccard"><b>Film &amp; video editing</b><span>Short films, music videos, ads and long-form edits, cut to tell your story.</span></div>
+    <div class="ccard"><b>Visual effects &amp; motion graphics</b><span>VFX, compositing, titles and animated graphics that make video stand out.</span></div>
+    <div class="ccard"><b>AI video &amp; image creation</b><span>AI-generated scenes, product shots and campaign visuals.</span></div>
+    <div class="ccard"><b>AI voice-over &amp; dubbing</b><span>Voice-overs and translated versions of your videos in other languages.</span></div>
+    <div class="ccard"><b>Short videos for social media</b><span>Reels, TikToks and Shorts edited for reach, with captions and sound.</span></div>
+    <div class="ccard"><b>Brand &amp; logo design</b><span>Logos, cover art and brand looks for artists and businesses.</span></div>
+    <div class="ccard"><b>Podcast production</b><span>Recording guidance, editing, sound clean-up and clips for promotion.</span></div>
+  </div>
+  <div class="sec-cta"><a class="btn" href="#register" data-int="Video and visual effects">Register for creative work <b>→</b></a></div>
+</section>
+
+<section class="sec band" id="music">
+  <div class="split">
+    <div>
+      <div class="kicker"><i></i>New artists · California launch</div>
+      <h2>Make your music with us.</h2>
+      <p class="sub">For young artists and new musicians who want to make real music. We help you go from an idea to a finished song, and get it ready to share.</p>
+      <a class="btn" href="#register" data-role="Artist or musician" data-int="Music production">Register as an artist <b>→</b></a>
+    </div>
+    <ul class="ticks">
+      <li><b>Production</b>Beats and arrangement built around your sound.</li>
+      <li><b>Song development</b>Help with structure, hooks and finishing your track.</li>
+      <li><b>Mixing &amp; mastering</b>A clean, loud, release-ready version.</li>
+      <li><b>AI tools, the right way</b>Faster demos and ideas, with your voice and style at the center.</li>
+      <li><b>Cover art &amp; music video</b>The visuals to release your song with.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec band" id="creators">
+  <div class="split rev">
+    <div>
+      <div class="kicker"><i></i>Bloggers · Actors · Public figures</div>
+      <h2>Built for creators and celebrities.</h2>
+      <p class="sub">Your name is your brand. We produce the content, the edits and the AI tools that help you post more, look better and reach further, while you stay in control.</p>
+      <a class="btn" href="#register" data-role="Blogger or content creator" data-int="Creator and celebrity services">Register as a creator <b>→</b></a>
+    </div>
+    <ul class="ticks">
+      <li><b>Content production</b>Shooting plans, editing and a steady flow of posts.</li>
+      <li><b>Show reels &amp; press kits</b>A reel, photos and a page that casting and brands can use.</li>
+      <li><b>Personal website</b>A fast, beautiful site with your links, work and bookings.</li>
+      <li><b>AI assistants</b>Help answering fans and brand inquiries, so nothing is missed.</li>
+      <li><b>AI voice &amp; digital likeness</b>Only with your written consent, and only for your own projects.</li>
+    </ul>
+  </div>
+</section>
+
+
+
 
 <section class="sec" id="work" hidden>
   <div class="sec-head"><h2>Our Work</h2><p>Real projects for real businesses: the problem, what we built, and what changed.</p></div>
@@ -300,29 +431,9 @@ footer{position:relative;z-index:1;display:flex;justify-content:space-between;fl
   <div class="cards" id="quotecards"></div>
 </section>
 
-<section class="sec" id="pricing">
-  <div class="sec-head"><h2>Pricing</h2><p>Clear starting prices for every service. Your exact quote comes after a free consultation, before any work starts.</p></div>
-  <div class="launch"><span class="tg">Launch pricing</span><b>We are opening our doors, so our first clients get launch prices.</b><p>Each starting price is set about 15% below the low end of typical mid-range US rates for that service (checked December 2026). Same quality build, same care. A lower launch price, not a lower standard.</p></div>
-  <div class="cards" id="plancards"></div>
-  <p class="price-foot" id="pricefoot" hidden>Prices are starting points in US dollars. Monthly AI service or hosting costs, if your project needs them, are quoted separately.</p>
-  <div class="quote1" id="noplans"><div class="card"><span class="tg">Every project</span><h3>Priced to fit your business</h3><p>Every business needs something different, so every project gets its own quote after a free consultation. Tell us what you need and we will give you a clear price before any work starts.</p><a class="btn" href="#book">Book a Free Consultation <b>→</b></a></div></div>
-</section>
 
-<section class="sec" id="invest">
-  <div class="sec-head"><h2>Invest in AI</h2><p>AI is an investment in how your business runs. Start small or go all in: every path begins with a free conversation and a clear price before any work starts.</p></div>
-  <div class="cards invest">
-    <div class="card"><span class="tg">Option 1 · Free</span><h3>Start with a consultation</h3><p>A free call about your business and your goals. We show you where AI can save time or bring in customers, and what is worth doing first.</p><a class="btn" href="#book">Book a Free Consultation <b>→</b></a></div>
-    <div class="card"><span class="tg">Option 2 · Fast start</span><h3>Start with one project</h3><p>Pick one quick-start service, like a customer chatbot or an automated workflow. See AI working in your business before you invest more.</p><a class="btn" href="#contact">Start a Project <b>→</b></a></div>
-    <div class="card"><span class="tg">Option 3 · Long term</span><h3>Grow with an AI partner</h3><p>We plan, build and keep improving AI across your business: new automations, agents and reports as your needs grow.</p><a class="btn ghost" href="#contact">Talk to Us <b>→</b></a></div>
-  </div>
-  <h3 class="inv-h">What your business gets</h3>
-  <div class="why inv-why">
-    <div><b>Save time</b><span>Repetitive tasks run on their own, so your team spends time on the work that matters.</span></div>
-    <div><b>Answer customers faster</b><span>Questions get answered day and night, and new leads are captured instead of missed.</span></div>
-    <div><b>See your numbers clearly</b><span>Your data turned into simple reports, so decisions are based on facts.</span></div>
-    <div><b>Grow without the extra load</b><span>Handle more customers and more work without the same growth in manual effort.</span></div>
-  </div>
-</section>
+
+
 
 <section class="contact" id="contact">
   <h2>Let’s build your AI.</h2>
@@ -454,15 +565,7 @@ const WORK=[];
 // Client quotes (with the client's permission): {quote:"", name:"", role:""}
 const QUOTES=[];
 // Pricing plans: {name:"", price:"$___", per:"one-time or /month", items:["",""], note:""}
-const PLANS=[
- {name:"AI Chatbots for Customer Support & Lead Generation",price:"$4,250",per:"one-time build",note:"A chatbot for your website that answers customers and collects leads."},
- {name:"AI Automation & Workflow Optimization",price:"$2,125",per:"per workflow",note:"One repetitive task in your business, automated end to end."},
- {name:"AI Content Creation & Marketing Solutions",price:"$1,019",per:"per month",note:"On-brand content for your website and social media, every month."},
- {name:"Website & AI Integration",price:"$2,550",per:"one-time build",note:"A modern website, or AI features added to the one you have."},
- {name:"Custom AI Agents & Virtual Assistants",price:"$4,250",per:"one-time build",note:"An AI agent built around your process and the tools you use."},
- {name:"Business Intelligence & Data Insights",price:"$6,800",per:"one-time build",note:"Your business data turned into a clear dashboard."},
- {name:"AI Strategy & Consulting",price:"$3,400",per:"per project",note:"A review of your business and a clear plan for where AI fits."}
-];
+const PLANS=[];
 
 const EDIT=new URLSearchParams(location.search).has('edit');if(EDIT)document.body.classList.add('edit');
 const el=(t,c,txt)=>{const n=document.createElement(t);if(c)n.className=c;if(txt!=null)n.textContent=txt;return n};
@@ -474,11 +577,11 @@ const el=(t,c,txt)=>{const n=document.createElement(t);if(c)n.className=c;if(txt
  if(EDIT){
   for(let i=1;i<=3;i++){const c=el('div','card slot');c.append(el('span','tg','Case study '+i),el('h3','','Client name'),el('p','','Industry · the problem they had · what we built · the result (a number if you have one) · a link if it is public.'));w.append(c)}
   for(let i=1;i<=2;i++){const c=el('div','card slot');c.append(el('blockquote','','“A short quote from a real client, used with their permission.”'),el('cite','','Name, role, company'));q.append(c)}
-  if(!PLANS.length)['Starter','Growth','Custom'].forEach(n=>{const c=el('div','card slot');c.append(el('span','tg',n),el('div','price','$___'),el('p','','Your price and what is included. Tell me the numbers and I will fill these in.'));pl.append(c)});
+  if(!PLANS.length)['Starter','Growth','Custom'].forEach(n=>{const c=el('div','card slot');c.append(el('span','tg',n),el('div','price','$___'),el('p','','Your price and what is included. Tell me the numbers and I will fill these in.'));pl&&pl.append(c)});
  }
  if(WORK.length||EDIT)document.getElementById('work').hidden=false;
  if(QUOTES.length||EDIT)document.getElementById('reviews').hidden=false;
- if(PLANS.length){document.getElementById('noplans').hidden=true;document.getElementById('pricefoot').hidden=false}
+ 
 })();
 
 /* ===== BOOKING REQUEST ===== */
@@ -511,12 +614,12 @@ const el=(t,c,txt)=>{const n=document.createElement(t);if(c)n.className=c;if(txt
   agent:['Custom AI Agents & Virtual Assistants','AI agents built for your business: they handle tasks, answer questions, and work with the tools you already use.'],
   bi:['Business Intelligence & Data Insights','We turn your business data into clear dashboards and reports, so you can see what is working and decide what to do next.'],
   strategy:['AI Strategy & Consulting','Not sure where AI fits? We review your business, find the best opportunities, and give you a clear plan to put AI to work.']};
- const MAIN=['What do you offer?','Can I get a chatbot like you?','How much does it cost?','Book a free consultation','Leave my details'];
+ const MAIN=['What do you offer?','Can I get a chatbot like you?','How does pricing work?','Book a free consultation','Leave my details'];
  const R=[
   [/\b(book|meeting|meet|appointment|schedule|call me|consult)/,()=>({t:'Happy to set that up. The free consultation is a short talk about your business and where AI can help. Pick a day and time here:',act:['Pick a time',()=>window.openBooking&&openBooking()]})],
-  [/(price|pricing|cost|how much|quote|budget|expensive|cheap|\$)/,()=>({t:'We have launch prices right now. Starting prices: automation from $2,125 per workflow, websites from $2,550, chatbots and custom AI agents from $4,250, content from $1,019 a month. Your exact quote comes after a free consultation, before any work starts.',act:['See all prices',()=>document.getElementById('pricing').scrollIntoView({behavior:'smooth'})],c:['Book a free consultation','Leave my details']})],
+  [/(price|pricing|cost|how much|quote|budget|expensive|cheap|\$)/,()=>({t:'Every project gets its own quote after a free consultation, so you only pay for what your business needs. You get a clear quote before any work starts.',act:['Book a free consultation',()=>window.openBooking&&openBooking()]})],
   [/(how long|timeline|how fast|how soon|weeks|days to|turnaround)/,()=>({t:'It depends on the project. Chatbots, automation, AI content and website AI features are our quick-start services, the fastest to set up. You get a timeline after the free consultation.',c:['Book a free consultation']})],
-  [/(like you|one like|my own bot|for my (business|site|website|store|shop|company)|how does this work|this demo)/,()=>({t:'Yes. A chatbot like me can live on your website and answer your customers 24/7, collect leads, and book appointments. Yours would be trained on your own business: your services, hours, prices and questions your customers ask.',c:['How much does it cost?','Book a free consultation']})],
+  [/(like you|one like|my own bot|for my (business|site|website|store|shop|company)|how does this work|this demo)/,()=>({t:'Yes. A chatbot like me can live on your website and answer your customers 24/7, collect leads, and book appointments. Yours would be trained on your own business: your services, hours and the questions your customers ask.',c:['How does pricing work?','Book a free consultation']})],
   [/(chat ?bot|bot\b|support|lead|customer service)/,()=>svc('chatbot')],
   [/(content|marketing|social|instagram|facebook|\bposts?\b|\bads?\b|\bseo\b)/,()=>svc('content')],
   [/(automat|workflow|repetitive|manual|save time|zapier)/,()=>svc('automation')],
@@ -534,7 +637,7 @@ const el=(t,c,txt)=>{const n=document.createElement(t);if(c)n.className=c;if(txt
   [/(thank|thx|great|awesome|cool|perfect)/,()=>({t:'You are welcome! Anything else I can help with?',c:MAIN})],
   [/^(hi|hello|hey|yo|good (morning|afternoon|evening))\b/,()=>({t:'Hi! What would you like to know?',c:MAIN})]];
  const ALIAS={'chatbots':'chatbot','automation':'automation','websites':'web','custom agents':'agent','not sure':'strategy'};
- function svc(k){const [n,d]=S[k];return{t:n+'\n\n'+d,c:['How much does it cost?','How long does it take?','Book a free consultation']}}
+ function svc(k){const [n,d]=S[k];return{t:n+'\n\n'+d,c:['How does pricing work?','How long does it take?','Book a free consultation']}}
  let lead=null;
  function startLead(){lead={step:'name'};return{t:'Great, I will pass your details to the team. What is your name?',c:[]}}
  function leadStep(q){
@@ -565,6 +668,28 @@ f.addEventListener('submit',async e=>{e.preventDefault();const email=document.ge
   await addDoc(collection(db,'subscribers'),{email,source:String(src).slice(0,100),createdAt:serverTimestamp()});
   m.textContent='You are subscribed. Thank you!';f.reset();window.track&&track('CompleteRegistration',{content_name:'Newsletter'});
  }catch(err){m.textContent='Could not save right now. Opening your email app instead.';location.href='mailto:info@templeofartstudio.com?subject='+encodeURIComponent('Newsletter sign-up')+'&body='+encodeURIComponent('Please add '+email+' to the newsletter.')}});
+</script>
+<script type="module">
+/* ===== REGISTRATION: saved in the studio's Firebase database (collection "registrations") ===== */
+const rf=document.getElementById('regf'),rm=document.getElementById('regm');
+document.querySelectorAll('a[href="#register"][data-int],a[href="#register"][data-role]').forEach(a=>a.addEventListener('click',()=>{
+ if(a.dataset.role)document.getElementById('rr').value=a.dataset.role;
+ if(a.dataset.int)rf.querySelectorAll('input[name=int]').forEach(c=>{if(c.value===a.dataset.int)c.checked=true})}));
+rf.addEventListener('submit',async e=>{e.preventDefault();rm.className='regm';
+ const v=id=>document.getElementById(id).value.trim();
+ const d={name:v('rn').slice(0,80),email:v('re').slice(0,200),phone:v('rp').slice(0,30),city:v('rc').slice(0,60),role:v('rr').slice(0,60),interests:[...rf.querySelectorAll('input[name=int]:checked')].map(c=>c.value).slice(0,8),message:v('rm').slice(0,1000)};
+ if(!d.name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)||!d.role){rm.classList.add('err');rm.textContent='Please add your name, a valid email, and who you are.';return}
+ if(!document.getElementById('rk').checked){rm.classList.add('err');rm.textContent='Please tick the box so we can contact you.';return}
+ rm.textContent='Saving…';
+ let src='';try{src=Object.values(JSON.parse(sessionStorage.getItem('toa_src')||'{}'))[0]||''}catch(_){}
+ try{const [{initializeApp},{getFirestore,addDoc,collection,serverTimestamp},{firebaseConfig}]=await Promise.all([import('https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js'),import('https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js'),import('./portal/config.js')]);
+  const db=getFirestore(initializeApp(firebaseConfig,'reg'));
+  try{await addDoc(collection(db,'registrations'),{...d,source:String(src).slice(0,100),createdAt:serverTimestamp()})}
+  catch(err){// until the registrations rule is published, keep the lead in the newsletter list (email + a short summary)
+   const sum=('reg|'+d.role+'|'+d.interests.join(',')+'|'+d.name+'|'+d.city).slice(0,100);
+   await addDoc(collection(db,'subscribers'),{email:d.email,source:sum,createdAt:serverTimestamp()})}
+  rf.reset();rm.classList.add('ok');rm.textContent='You are registered. Thank you! We will be in touch soon.';window.track&&track('CompleteRegistration',{content_name:'Launch registration'});
+ }catch(err){rm.classList.add('err');rm.textContent='Could not save right now. Please try again, or email info@templeofartstudio.com.'}});
 </script>
 </body>
 </html>
