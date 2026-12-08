@@ -255,6 +255,18 @@ footer{position:relative;z-index:1;display:flex;justify-content:space-between;fl
 .ticks b{display:block;color:#fff;font-family:Syne,sans-serif;font-weight:600;margin-bottom:2px}
 @media(max-width:900px){.reg-wrap,.band .split{grid-template-columns:minmax(0,1fr);gap:28px}.band .split.rev>div{order:0}.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.reg-wrap{padding:28px 22px}}
 @media(max-width:560px){.cgrid,.reg-form .two{grid-template-columns:minmax(0,1fr)}.reg{padding-left:4%;padding-right:4%}}
+/* agents that step out of the service windows */
+#agents{position:fixed;inset:0;pointer-events:none;z-index:40}
+.agent{position:absolute;left:0;top:0;opacity:0;transform:translate3d(0,40px,0) scale(.86);transform-origin:50% 100%;transition:opacity .35s ease,transform .55s cubic-bezier(.2,.9,.25,1.12);will-change:transform,opacity}
+.agent.on{opacity:1;transform:translate3d(0,0,0) scale(1)}
+.agent img{display:block;height:100%;width:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.65)) drop-shadow(0 0 28px rgba(120,140,255,.18))}
+.agent .floor{position:absolute;left:12%;right:12%;bottom:-6px;height:22px;border-radius:50%;background:radial-gradient(closest-side,rgba(140,160,255,.45),transparent);opacity:.8}
+.agent .say{position:absolute;top:6%;max-width:250px;padding:14px 16px;border-radius:16px;background:rgba(14,12,32,.88);border:1px solid rgba(190,200,255,.28);backdrop-filter:blur(8px);color:#eef0ff;font-size:.86rem;line-height:1.45;opacity:0;transform:translate3d(0,8px,0);transition:opacity .3s ease .25s,transform .4s ease .25s}
+.agent.on .say{opacity:1;transform:none}
+.agent .say b{display:block;font-family:Syne,sans-serif;font-size:.95rem;letter-spacing:.04em;margin-bottom:2px}
+.agent .say i{display:block;font-style:normal;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--b);margin-bottom:6px}
+.slab{cursor:default}.slab.lit{border-color:rgba(190,200,255,.5)}
+@media (prefers-reduced-motion:reduce){.agent,.agent .say{transition:opacity .2s}}
 </style>
 <script src="consent.js" defer></script>
 </head>
@@ -690,6 +702,32 @@ rf.addEventListener('submit',async e=>{e.preventDefault();rm.className='regm';
    await addDoc(collection(db,'subscribers'),{email:d.email,source:sum,createdAt:serverTimestamp()})}
   rf.reset();rm.classList.add('ok');rm.textContent='You are registered. Thank you! We will be in touch soon.';window.track&&track('CompleteRegistration',{content_name:'Launch registration'});
  }catch(err){rm.classList.add('err');rm.textContent='Could not save right now. Please try again, or email info@templeofartstudio.com.'}});
+</script>
+<div id="agents" aria-hidden="true"></div>
+<script>
+(()=>{const A=[
+['Nova','Support agent','Hi, I\'m Nova. I answer your customers day and night and pass the hot leads straight to your team.'],
+['Atlas','Automation agent','I\'m Atlas. Hand me the repetitive work and I\'ll run it quietly in the background, without mistakes.'],
+['Lyra','Content agent','I\'m Lyra. I create your posts, ads and campaigns, fast and always on brand.'],
+['Orion','Web agent','I\'m Orion. I build your website and bring AI into every page of it.'],
+['Vega','Custom agent','I\'m Vega. I\'m built around the way your business works, and I use the tools you already have.'],
+['Cyrus','Data agent','I\'m Cyrus. I turn your numbers into clear dashboards you can act on.'],
+['Sage','Strategy advisor','I\'m Sage. I\'ll show you exactly where AI pays off in your business.']];
+const stage=document.getElementById('agents'),slabs=[...document.querySelectorAll('#rail .slab')],els=[],ok=[];
+A.forEach((a,i)=>{const d=document.createElement('div');d.className='agent';d.innerHTML='<div class="floor"></div><img alt="" decoding="async"><div class="say"><i>'+a[1]+'</i><b>'+a[0]+'</b>'+a[2]+'</div>';
+ const im=d.querySelector('img');im.onload=()=>ok[i]=true;im.onerror=()=>ok[i]=false;im.src='agents/agent-0'+(i+1)+'.webp';stage.appendChild(d);els.push(d)});
+let cur=-1;
+function place(i){const r=slabs[i].getBoundingClientRect(),d=els[i],h=Math.min(r.height*1.12,innerHeight*.82),im=d.querySelector('img'),w=h*(im.naturalWidth/im.naturalHeight||.42);
+ d.style.height=h+'px';d.style.width=w+'px';let x=r.left+r.width*.5-w*.15;if(x+w>innerWidth-8)x=r.left-w*.7;
+ d.style.left=Math.max(8,x)+'px';d.style.top=(r.bottom-h+18)+'px';
+ const say=d.querySelector('.say'),right=x+w+260<innerWidth;say.style.left=right?(w*.78)+'px':'auto';say.style.right=right?'auto':(w*.78)+'px'}
+function show(i){if(!ok[i])return;if(cur>-1&&cur!==i)hide(cur);cur=i;place(i);slabs[i].classList.add('lit');els[i].classList.add('on')}
+function hide(i){els[i].classList.remove('on');slabs[i].classList.remove('lit');if(cur===i)cur=-1}
+slabs.forEach((s,i)=>{s.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')show(i)});s.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')hide(i)});
+ s.addEventListener('click',e=>{if(matchMedia('(hover:none)').matches){cur===i?hide(i):show(i)}})});
+const rail=document.getElementById('rail');['scroll','resize'].forEach(ev=>(ev==='scroll'?addEventListener:addEventListener)(ev,()=>{if(cur>-1)place(cur)},{passive:true}));
+rail.addEventListener('scroll',()=>{if(cur>-1)place(cur)},{passive:true});
+})();
 </script>
 </body>
 </html>
