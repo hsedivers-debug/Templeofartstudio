@@ -225,6 +225,8 @@ footer{position:relative;z-index:1;display:flex;justify-content:space-between;fl
 .inv-why{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:26px;max-width:none}
 .invest .card{display:flex;flex-direction:column}.invest .card p{color:var(--muted);font-weight:300;margin-bottom:24px;flex:1}.invest .btn{align-self:flex-start;padding:14px 22px;font-size:.92rem}.invest .btn b{width:30px;height:30px}
 @media(max-width:900px){.inv-why{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.inv-why{grid-template-columns:minmax(0,1fr)}}
+.menu a{white-space:nowrap}.menu .cs{display:none}
+@media(max-width:560px){.menu a.login{display:none}.menu .cl{display:none}.menu .cs{display:inline}.menu a.cta{padding:10px 16px;font-size:.72rem;letter-spacing:.08em}.brand{gap:8px}.brand img{height:40px}.brand .bt b{font-size:.76rem;letter-spacing:.1em}.brand .bt small{font-size:.52rem;letter-spacing:.45em}}
 </style>
 <script src="consent.js" defer></script>
 </head>
@@ -233,7 +235,7 @@ footer{position:relative;z-index:1;display:flex;justify-content:space-between;fl
 <main>
 <nav>
   <a class="brand" href="#top" aria-label="Temple of Art Studio, home"><img class="logo-mark" src="logo-titanium-mark.webp" alt="" width="200" height="131"><span class="bt"><b>Temple of Art</b><small>Studio</small></span></a>
-  <div class="menu"><a href="#demo">Live demo</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#invest">Invest in AI</a><a href="faq/">FAQ</a><a href="blog/">Blog</a><a class="login" href="portal/">Client login</a><a class="cta" href="#book">Free consultation</a></div>
+  <div class="menu"><a href="#demo">Live demo</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#invest">Invest in AI</a><a href="faq/">FAQ</a><a href="blog/">Blog</a><a class="login" href="portal/">Client login</a><a class="cta" href="#book"><span class="cl">Free consultation</span><span class="cs">Book a call</span></a></div>
 </nav>
 
 <header class="hero" id="top">
