@@ -658,7 +658,14 @@ const el=(t,c,txt)=>{const n=document.createElement(t);if(c)n.className=c;if(txt
   [/(thank|thx|great|awesome|cool|perfect)/,()=>({t:'You are welcome! Anything else I can help with?',c:MAIN})],
   [/^(hi|hello|hey|yo|good (morning|afternoon|evening))\b/,()=>({t:'Hi! What would you like to know?',c:MAIN})]];
  const ALIAS={'chatbots':'chatbot','automation':'automation','websites':'web','custom agents':'agent','not sure':'strategy'};
- function svc(k){const [n,d]=S[k];return{t:n+'\n\n'+d,c:['How does pricing work?','How long does it take?','Book a free consultation']}}
+ const UP={chatbot:['automation','Most clients pair the chatbot with automation, so every lead it captures lands straight in your CRM and gets a follow-up on its own.','Tell me about automation'],
+  automation:['bi','Once tasks run on their own, a live dashboard shows you exactly how much time and money you are saving.','Tell me about dashboards'],
+  content:['web','Great content works twice as hard on a fast website built to turn visitors into customers.','Tell me about websites'],
+  web:['chatbot','A site with its own AI assistant answers visitors day and night and books calls while you sleep.','Can I get a chatbot like you?'],
+  agent:['strategy','We usually start custom agents with a short strategy session, so the agent does the work that pays off most.','Tell me about AI strategy'],
+  bi:['automation','When the numbers show a bottleneck, automation is usually the fastest fix.','Tell me about automation'],
+  strategy:['chatbot','Most strategy clients start with a quick win: a customer chatbot live in days, while the bigger plan rolls out.','Can I get a chatbot like you?']};
+ function svc(k){const [n,d]=S[k],u=UP[k];return{t:n+'\n\n'+d+(u?'\n\nTip: '+u[1]:''),c:[u?u[2]:'How does pricing work?','Book a free consultation','How long does it take?']}}
  let lead=null;
  function startLead(){lead={step:'name'};return{t:'Great, I will pass your details to the team. What is your name?',c:[]}}
  function leadStep(q){
