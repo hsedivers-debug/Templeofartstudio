@@ -261,19 +261,19 @@ footer{position:relative;z-index:1;display:flex;justify-content:space-between;fl
 #buddy .bot{position:relative;height:190px;pointer-events:auto;cursor:pointer;animation:bob 3.2s ease-in-out infinite;transform-origin:50% 100%}
 #buddy .bot img{height:100%;width:auto;display:block;filter:drop-shadow(0 16px 22px rgba(0,0,0,.6)) drop-shadow(0 0 18px rgba(255,138,61,.18))}
 #buddy .bot::after{content:"";position:absolute;left:10%;right:10%;bottom:-4px;height:12px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,138,61,.45),transparent)}
-#buddy .msg{pointer-events:auto;position:relative;margin-bottom:96px;width:260px;padding:14px 16px 12px;border-radius:16px 16px 16px 4px;background:rgba(14,12,32,.94);border:1px solid rgba(190,200,255,.28);backdrop-filter:blur(8px);color:#eef0ff;font-size:.86rem;line-height:1.45;transition:opacity .35s,transform .35s}
-#buddy .msg.gone{opacity:0;transform:translateY(8px);pointer-events:none}
-#buddy .msg i{display:block;font-style:normal;font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:#ff9b57;margin-bottom:4px}
-#buddy .msg a,#buddy .msg button.go{display:inline-block;margin-top:9px;border:1px solid rgba(190,200,255,.4);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:6px 13px;font:inherit;font-size:.78rem;cursor:pointer;text-decoration:none}
+#buddy .bmsg{pointer-events:auto;position:relative;margin-bottom:96px;width:260px;padding:14px 16px 12px;border-radius:16px 16px 16px 4px;background:rgba(14,12,32,.94);border:1px solid rgba(190,200,255,.28);backdrop-filter:blur(8px);color:#eef0ff;font-size:.86rem;line-height:1.45;transition:opacity .35s,transform .35s}
+#buddy .bmsg.gone{opacity:0;transform:translateY(8px);pointer-events:none}
+#buddy .bmsg i{display:block;font-style:normal;font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:#ff9b57;margin-bottom:4px}
+#buddy .bmsg a,#buddy .bmsg button.go{display:inline-block;margin-top:9px;border:1px solid rgba(190,200,255,.4);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:6px 13px;font:inherit;font-size:.78rem;cursor:pointer;text-decoration:none}
 #buddy .ctl{position:absolute;top:6px;right:8px;display:flex;gap:2px}
 #buddy .ctl button{width:24px;height:24px;border:0;border-radius:50%;background:transparent;color:#aab;font-size:15px;line-height:1;cursor:pointer}
 #buddy .ctl button:hover{background:rgba(255,255,255,.1);color:#fff}
-#buddy.min .msg{display:none}
+#buddy.min .bmsg{display:none}
 #buddy.min .bot{height:auto;width:62px;height:62px;border-radius:50%;overflow:hidden;border:1px solid rgba(255,138,61,.5);background:#0d0b20;box-shadow:0 0 22px rgba(255,138,61,.3);animation:none}
 #buddy.min .bot img{height:420%;width:auto;margin:6% 0 0 -30%;filter:none}
 #buddy.min .bot::after{display:none}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-@media (max-width:700px){#buddy .bot{height:118px}#buddy .msg{width:min(220px,58vw);margin-bottom:58px;font-size:.8rem}}
+@media (max-width:700px){#buddy .bot{height:118px}#buddy .bmsg{width:min(220px,58vw);margin-bottom:58px;font-size:.8rem}}
 @media (prefers-reduced-motion:reduce){#buddy .bot{animation:none}}
 /* agents that step out of the service windows */
 #agents{position:fixed;inset:0;pointer-events:none;z-index:40}
@@ -739,9 +739,9 @@ rf.addEventListener('submit',async e=>{e.preventDefault();rm.className='regm';
   rf.reset();rm.classList.add('ok');rm.textContent='You are registered. Thank you! We will be in touch soon.';window.track&&track('CompleteRegistration',{content_name:'Launch registration'});
  }catch(err){rm.classList.add('err');rm.textContent='Could not save right now. Please try again, or email info@templeofartstudio.com.'}});
 </script>
-<div id="buddy" aria-live="polite"><div class="bot" title="Nova"><img alt="Nova, your guide"></div><div class="msg"><div class="ctl"><button type="button" class="mn" aria-label="Minimize Nova">&#8211;</button><button type="button" class="cl" aria-label="Close Nova">&times;</button></div><i>Nova · your guide</i><span class="t"></span><br><span class="act"></span></div></div>
+<div id="buddy" aria-live="polite"><div class="bot" title="Nova"><img alt="Nova, your guide"></div><div class="bmsg"><div class="ctl"><button type="button" class="mn" aria-label="Minimize Nova">&#8211;</button><button type="button" class="cl" aria-label="Close Nova">&times;</button></div><i>Nova · your guide</i><span class="t"></span><br><span class="nact"></span></div></div>
 <script>
-(()=>{const B=document.getElementById('buddy');if(!B)return;const img=B.querySelector('img'),msg=B.querySelector('.msg'),T=B.querySelector('.t'),ACT=B.querySelector('.act');
+(()=>{const B=document.getElementById('buddy');if(!B)return;const img=B.querySelector('img'),msg=B.querySelector('.bmsg'),T=B.querySelector('.t'),ACT=B.querySelector(".nact");
 img.src='agents/agent-01.webp';
 const L={register:['Smart move. Register now and you are first in line for the launch offers.',['Register now','#register']],
  demo:['This is the kind of assistant we build. Go ahead, test it. I won\'t be jealous.',['Ask a question','chat']],
