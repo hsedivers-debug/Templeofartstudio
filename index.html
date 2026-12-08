@@ -258,10 +258,10 @@ footer{position:relative;z-index:1;display:flex;justify-content:space-between;fl
 /* Nova walks with the visitor */
 #buddy{position:fixed;left:14px;bottom:14px;z-index:42;display:none;align-items:flex-end;gap:10px;pointer-events:none}
 #buddy.on{display:flex}
-#buddy .bot{position:relative;height:190px;pointer-events:auto;cursor:pointer;animation:bob 3.2s ease-in-out infinite;transform-origin:50% 100%}
+#buddy .bot{position:relative;height:240px;pointer-events:auto;cursor:pointer;animation:bob 3.2s ease-in-out infinite;transform-origin:50% 100%}
 #buddy .bot img{height:100%;width:auto;display:block;filter:drop-shadow(0 16px 22px rgba(0,0,0,.6)) drop-shadow(0 0 18px rgba(255,138,61,.18))}
 #buddy .bot::after{content:"";position:absolute;left:10%;right:10%;bottom:-4px;height:12px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,138,61,.45),transparent)}
-#buddy .bmsg{pointer-events:auto;position:relative;margin-bottom:96px;width:260px;padding:14px 16px 12px;border-radius:16px 16px 16px 4px;background:rgba(14,12,32,.94);border:1px solid rgba(190,200,255,.28);backdrop-filter:blur(8px);color:#eef0ff;font-size:.86rem;line-height:1.45;transition:opacity .35s,transform .35s}
+#buddy .bmsg{pointer-events:auto;position:relative;margin-bottom:120px;width:260px;padding:14px 16px 12px;border-radius:16px 16px 16px 4px;background:rgba(14,12,32,.94);border:1px solid rgba(190,200,255,.28);backdrop-filter:blur(8px);color:#eef0ff;font-size:.86rem;line-height:1.45;transition:opacity .35s,transform .35s}
 #buddy .bmsg.gone{opacity:0;transform:translateY(8px);pointer-events:none}
 #buddy .bmsg i{display:block;font-style:normal;font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:#ff9b57;margin-bottom:4px}
 #buddy .bmsg a,#buddy .bmsg button.go{display:inline-block;margin-top:9px;border:1px solid rgba(190,200,255,.4);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:6px 13px;font:inherit;font-size:.78rem;cursor:pointer;text-decoration:none}
@@ -273,7 +273,7 @@ footer{position:relative;z-index:1;display:flex;justify-content:space-between;fl
 #buddy.min .bot img{height:420%;width:auto;margin:6% 0 0 -30%;filter:none}
 #buddy.min .bot::after{display:none}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-@media (max-width:700px){#buddy .bot{height:118px}#buddy .bmsg{width:min(220px,58vw);margin-bottom:58px;font-size:.8rem}}
+@media (max-width:700px){#buddy .bot{height:130px}#buddy .bmsg{width:min(220px,58vw);margin-bottom:64px;font-size:.8rem}}
 @media (prefers-reduced-motion:reduce){#buddy .bot{animation:none}}
 /* agents that step out of the service windows */
 #agents{position:fixed;inset:0;pointer-events:none;z-index:40}
@@ -756,7 +756,7 @@ const L={register:['Smart move. Register now and you are first in line for the l
  contact:['Ready when you are. The first conversation is free, and I\'ll be right here.',['Book a free consultation','#book']]};
 let cur='',tt,ht;
 function say(txt,act){clearTimeout(tt);clearTimeout(ht);msg.classList.remove('gone');T.textContent='';ACT.innerHTML='';let k=0;
- const step=()=>{k+=2;T.textContent=txt.slice(0,k);if(k<txt.length)tt=setTimeout(step,20);else{if(act){const a=act[1]==='chat'?Object.assign(document.createElement('button'),{type:'button',className:'go'}):Object.assign(document.createElement('a'),{href:act[1]});a.textContent=act[0];if(act[1]==='chat')a.onclick=()=>{const q=document.getElementById('chatq');document.getElementById('demo').scrollIntoView({behavior:'smooth'});setTimeout(()=>q&&q.focus(),600)};ACT.append(a)}ht=setTimeout(()=>msg.classList.add('gone'),9000)}};step()}
+ const step=()=>{k+=2;T.textContent=txt.slice(0,k);if(k<txt.length)tt=setTimeout(step,20);else{if(act){const a=act[1]==='chat'?Object.assign(document.createElement('button'),{type:'button',className:'go'}):Object.assign(document.createElement('a'),{href:act[1]});a.textContent=act[0];if(act[1]==='chat')a.onclick=()=>{const q=document.getElementById('chatq');document.getElementById('demo').scrollIntoView({behavior:'smooth'});setTimeout(()=>q&&q.focus(),600)};ACT.append(a)}ht=setTimeout(()=>msg.classList.add("gone"),15000)}};step()}
 function state(v){try{sessionStorage.setItem('nova',v)}catch(e){}}
 function on(){B.classList.add('on');B.classList.remove('min');state('on');window.novaWalking=true;sec(true)}
 function sec(force){const ids=Object.keys(L);let best='',bv=0;for(const id of ids){const el=document.getElementById(id);if(!el)continue;const r=el.getBoundingClientRect(),v=Math.min(r.bottom,innerHeight*.75)-Math.max(r.top,innerHeight*.25);if(v>bv){bv=v;best=id}}
