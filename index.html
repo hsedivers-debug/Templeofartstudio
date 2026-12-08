@@ -261,11 +261,11 @@ footer{position:relative;z-index:1;display:flex;justify-content:space-between;fl
 .agent.on{opacity:1;transform:translate3d(0,0,0) scale(1)}
 .agent img{display:block;height:100%;width:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.65)) drop-shadow(0 0 28px rgba(120,140,255,.18))}
 .agent .floor{position:absolute;left:12%;right:12%;bottom:-6px;height:22px;border-radius:50%;background:radial-gradient(closest-side,rgba(140,160,255,.45),transparent);opacity:.8}
-.agent .say{position:absolute;top:6%;max-width:250px;padding:14px 16px;border-radius:16px;background:rgba(14,12,32,.88);border:1px solid rgba(190,200,255,.28);backdrop-filter:blur(8px);color:#eef0ff;font-size:.86rem;line-height:1.45;opacity:0;transform:translate3d(0,8px,0);transition:opacity .3s ease .25s,transform .4s ease .25s}
+.agent .say{position:absolute;top:6%;width:250px;padding:14px 16px;border-radius:16px;background:rgba(14,12,32,.94);border:1px solid rgba(190,200,255,.28);backdrop-filter:blur(8px);color:#eef0ff;font-size:.86rem;line-height:1.45;opacity:0;transform:translate3d(0,8px,0);transition:opacity .3s ease .25s,transform .4s ease .25s}
 .agent.on .say{opacity:1;transform:none}
 .agent .say b{display:block;font-family:Syne,sans-serif;font-size:.95rem;letter-spacing:.04em;margin-bottom:2px}
 .agent .say i{display:block;font-style:normal;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--b);margin-bottom:6px}
-.slab{cursor:default}.slab.lit{border-color:rgba(190,200,255,.5)}
+.slab{cursor:default}.slab>*{transition:opacity .35s}.slab.lit{border-color:rgba(190,200,255,.5)}.slab.lit>*{opacity:.28}
 @media (prefers-reduced-motion:reduce){.agent,.agent .say{transition:opacity .2s}}
 </style>
 <script src="consent.js" defer></script>
