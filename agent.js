@@ -50,11 +50,11 @@ var css=`
 #nova-panel .hd b{display:block;font-family:Syne,sans-serif;font-size:1rem}
 #nova-panel .hd small{color:#9d97c4;font-size:.75rem}
 #nova-panel .hd .x{margin-left:auto;width:42px;height:42px;border:0;border-radius:50%;background:rgba(255,255,255,.08);color:#fff;font-size:1.3rem;cursor:pointer}
-#nova-panel .chat-log{flex:1}
+#nova-panel .chat-log{flex:1;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.18) transparent}
 @media(prefers-reduced-motion:reduce){#nova.idle .bot img,#nova.idle .pt{animation:none}#nova .bot{transform:translate(-50%,0)}}
 `;
 
-var root,bot,pt,bub,txt,row,face,panel,chat,phase='hidden',bubT,lookT;
+var root,bot,pt,bub,txt,row,face,panel,chat,phase='hidden',bubT,lookT,podOpen=false;
 function h(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
 
 function build(){
@@ -78,6 +78,15 @@ function build(){
  bub.querySelector('.mn').onclick=minimize;
  face.onclick=function(){setSt('');face.classList.remove('on');rise(true)};
  panel.querySelector('.x').onclick=closePanel;
+ // an answer's button that leads elsewhere on the page (booking, prices) closes the panel first
+ panel.querySelector('.chat-log').addEventListener('click',function(e){var b=e.target.closest('button');if(b&&!/send/i.test(b.textContent))closePanel(true)},true);
+ // step aside while the booking screen is open, come back after
+ var pod=document.getElementById('pod');
+ if(pod&&window.MutationObserver)new MutationObserver(function(){
+  var open=pod.classList.contains('open');
+  if(open){podOpen=true;if(phase==='up'||phase==='rising')sink()}
+  else if(podOpen){podOpen=false;if(st()!=='min'&&!panel.classList.contains('on'))setTimeout(function(){rise(false)},300)}
+ }).observe(pod,{attributes:true,attributeFilter:['class']});
  addEventListener('keydown',function(e){if(e.key==='Escape'&&panel.classList.contains('on'))closePanel()});
 }
 
@@ -91,7 +100,7 @@ function chatBtn(){return['Chat with me',openPanel,1]}
 function bookBtn(){return['Book a call',function(){bub.classList.remove('on');if(window.openBooking)openBooking();else location.hash='book'}]}
 
 function rise(greet){
- if(phase==='up'||phase==='rising')return;phase='rising';root.style.display='';
+ if(phase==='up'||phase==='rising'||podIsOpen())return;phase='rising';root.style.display='';
  var B=bot.animate?bot:null;
  if(still||!B){bot.style.transform='translate(-50%,0)';pt.style.opacity=.9;pt.style.transform='translateX(-50%) scale(1)';done();return}
  pt.animate([{transform:'translateX(-50%) scale(0)',opacity:0},{transform:'translateX(-50%) scale(1.25)',opacity:1,offset:.6},{transform:'translateX(-50%) scale(1)',opacity:.9}],{duration:700,easing:'ease-out',fill:'forwards'});
@@ -129,7 +138,8 @@ function openPanel(){
   "Hi, I'm Nova, the AI agent of Temple of Art Studio. Ask me about our services, prices, or how a project works, or tap a question below. I can also book you a free consultation.")}
  sink(function(){panel.classList.add('on');var i=panel.querySelector('input');if(matchMedia('(min-width:700px)').matches)i.focus({preventScroll:true})});
 }
-function closePanel(){panel.classList.remove('on');setTimeout(function(){rise(false)},250)}
+function podIsOpen(){var p=document.getElementById('pod');return !!(p&&p.classList.contains('open'))}
+function closePanel(away){panel.classList.remove('on');setTimeout(function(){if(!podIsOpen())rise(false)},away?900:250)}
 
 function start(){
  build();
@@ -137,7 +147,7 @@ function start(){
  if(s==='min'){root.style.display='none';face.classList.add('on');return}
  root.style.display='none';
  // wait for the cookie banner (if shown) so they never overlap
- (function wait(n){if(document.getElementById('toa-cc')&&n<120){setTimeout(function(){wait(n+1)},1000);return}rise(true)})(0);
+ (function wait(n){if((document.getElementById('toa-cc')||podIsOpen())&&n<120){setTimeout(function(){wait(n+1)},1000);return}rise(true)})(0);
 }
 function go(){setTimeout(start,still?600:4200)}
 if(document.readyState==='complete')go();else addEventListener('load',go);
