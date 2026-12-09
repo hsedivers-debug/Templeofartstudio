@@ -97,7 +97,7 @@ function rise(greet){
  pt.animate([{transform:'translateX(-50%) scale(0)',opacity:0},{transform:'translateX(-50%) scale(1.25)',opacity:1,offset:.6},{transform:'translateX(-50%) scale(1)',opacity:.9}],{duration:700,easing:'ease-out',fill:'forwards'});
  bot.animate([{transform:'translate(-50%,110%)'},{transform:'translate(-50%,110%)',offset:.25},{transform:'translate(-50%,-14%) rotate(-3deg)',offset:.75},{transform:'translate(-50%,0) rotate(0)'}],{duration:1300,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'})
   .finished.then(done,done);
- function done(){bot.getAnimations().forEach(function(a){a.cancel()});pt.getAnimations().forEach(function(a){a.cancel()});pt.style.opacity='';pt.style.transform='';bot.style.transform='';
+ function done(){bot.getAnimations().forEach(function(a){a.cancel()});pt.getAnimations().forEach(function(a){a.cancel()});pt.style.opacity='';pt.style.transform='';bot.style.transform='translate(-50%,0)';
   root.classList.add('idle');phase='up';
   if(greet){
    say("Hi! I'm Nova, the AI agent of Temple of Art Studio.",[],0);
@@ -118,9 +118,9 @@ function look(){
 function sink(cb){
  if(phase==='hidden'){cb&&cb();return}
  phase='sinking';clearTimeout(lookT);bub.classList.remove('on');root.classList.remove('idle');
- if(still||!bot.animate){root.style.display='none';phase='hidden';cb&&cb();return}
+ if(still||!bot.animate){root.style.display='none';bot.style.transform='';phase='hidden';cb&&cb();return}
  bot.animate([{transform:'translate(-50%,0)'},{transform:'translate(-50%,-8%)',offset:.25},{transform:'translate(-50%,110%)'}],{duration:600,easing:'cubic-bezier(.5,0,.75,0)',fill:'forwards'})
-  .finished.then(function(){root.style.display='none';bot.getAnimations().forEach(function(a){a.cancel()});phase='hidden';cb&&cb()},function(){});
+  .finished.then(function(){root.style.display='none';bot.getAnimations().forEach(function(a){a.cancel()});bot.style.transform='';phase='hidden';cb&&cb()},function(){});
 }
 function minimize(){setSt('min');sink(function(){face.classList.add('on')})}
 function openPanel(){
