@@ -27,7 +27,7 @@ var css=`
  padding:12px 14px 12px;box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 24px rgba(54,229,255,.15);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
  opacity:0;transform:translateY(8px) scale(.96);transform-origin:0 100%;transition:opacity .35s,transform .35s;visibility:hidden}
 #nova .bub.on{opacity:1;transform:none;visibility:visible}
-@media(min-width:700px){#nova .bub{bottom:calc(var(--nw)*1.35)}}
+@media(min-width:700px){#nova .bub{bottom:calc(var(--nw)*.22);width:232px}}
 #nova .bub b{display:block;font-family:Syne,sans-serif;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:#36e5ff;margin-bottom:4px}
 #nova .bub p{margin:0;min-height:2.9em}
 #nova .bub .row{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
