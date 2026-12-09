@@ -20,7 +20,7 @@ var css=`
 #nova .bot:focus-visible{outline:2px solid #36e5ff;outline-offset:4px;border-radius:12px}
 #nova.idle .bot img{animation:nvBob 3.4s ease-in-out infinite;transform-origin:50% 100%}
 @keyframes nvBob{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-7px) rotate(1.2deg)}}
-#nova.idle .pt{animation:nvPt 3.4s ease-in-out infinite}
+#nova.idle .pt{opacity:.9;transform:translateX(-50%) scale(1);animation:nvPt 3.4s ease-in-out infinite}
 @keyframes nvPt{0%,100%{transform:translateX(-50%) scale(1);opacity:.9}50%{transform:translateX(-50%) scale(.85);opacity:.6}}
 #nova .bub{position:absolute;left:calc(100% + 4px);bottom:calc(var(--nw)*.9);width:min(250px,calc(100vw - var(--nw) - 40px));pointer-events:auto;
  font:14px/1.45 "DM Sans",system-ui,sans-serif;color:#f4f2ff;background:rgba(10,8,30,.94);border:1px solid rgba(54,229,255,.4);border-radius:16px 16px 16px 4px;
