@@ -209,6 +209,7 @@ footer{position:relative;z-index:1;display:flex;justify-content:space-between;fl
 @media(max-width:900px){nav{mix-blend-mode:normal;background:linear-gradient(180deg,rgba(7,6,26,.9),transparent)}.menu a:not(.cta):not(.login){display:none}.menu a.login{padding:10px 14px;border-color:var(--line)}.hero{padding-top:100px}.sec-head{align-items:start}}
 </style>
 <script src="consent.js" defer></script>
+<script src="agent.js" defer></script>
 </head>
 <body>
 <canvas id="galaxy"></canvas><div class="veil"></div>
@@ -454,8 +455,7 @@ const el=(t,c,txt)=>{const n=document.createElement(t);if(c)n.className=c;if(txt
 })();
 
 /* ===== LIVE DEMO ASSISTANT (runs in the visitor's browser: no AI service, no key, no cost) ===== */
-(function(){
- const log=document.getElementById('chatlog'),chips=document.getElementById('chips'),form=document.getElementById('chatf'),inp=document.getElementById('chatq');
+window.initChat=function(log,chips,form,inp,greet){
  const S={
   chatbot:['AI Chatbots for Customer Support & Lead Generation','Chatbots that answer customer questions, qualify leads, and pass the right conversations to your team. Your customers get fast answers, and you capture more opportunities. (You are talking to one right now.)'],
   automation:['AI Automation & Workflow Optimization','We find the repetitive tasks that slow your team down and automate them. Fewer manual steps, fewer errors, and more time for the work that matters.'],
@@ -506,8 +506,10 @@ const el=(t,c,txt)=>{const n=document.createElement(t);if(c)n.className=c;if(txt
  function send(q){if(busy||!q.trim())return;busy=true;add('me',q);setChips([]);const r=answer(q);const ty=el('div','typing');ty.innerHTML='<i></i><i></i><i></i>';log.append(ty);log.scrollTop=log.scrollHeight;
   setTimeout(()=>{ty.remove();add('bot',r.t,r.act);setChips(r.c===undefined?(lead?[]:MAIN):r.c);busy=false},Math.min(1400,500+r.t.length*6))}
  form.addEventListener('submit',e=>{e.preventDefault();const q=inp.value;inp.value='';send(q)});
- add('bot','Hi, I am Temple AI, a demo of the assistants we build. Ask me anything about our services, or tap a question below.');setChips(MAIN);
-})();
+ add('bot',greet||'Hi, I am Temple AI, a demo of the assistants we build. Ask me anything about our services, or tap a question below.');setChips(MAIN);
+ return {send:send};
+};
+initChat(document.getElementById('chatlog'),document.getElementById('chips'),document.getElementById('chatf'),document.getElementById('chatq'));
 </script>
 <script type="module">
 /* ===== NEWSLETTER: saves the email in the studio's free Firebase database ===== */
