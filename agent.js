@@ -50,6 +50,7 @@ var css=`
 #nova-panel .hd b{display:block;font-family:Syne,sans-serif;font-size:1rem}
 #nova-panel .hd small{color:#9d97c4;font-size:.75rem}
 #nova-panel .hd .x{margin-left:auto;width:42px;height:42px;border:0;border-radius:50%;background:rgba(255,255,255,.08);color:#fff;font-size:1.3rem;cursor:pointer}
+#nova-panel .chips{flex-wrap:wrap;overflow:visible;padding-top:2px}
 #nova-panel .chat-log{flex:1;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.18) transparent}
 @media(prefers-reduced-motion:reduce){#nova.idle .bot img,#nova.idle .pt{animation:none}#nova .bot{transform:translate(-50%,0)}}
 `;
