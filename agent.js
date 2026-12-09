@@ -16,7 +16,7 @@ var css=`
  background:radial-gradient(closest-side,rgba(54,229,255,.95),rgba(138,99,255,.55) 55%,transparent);filter:blur(1px);box-shadow:0 0 28px rgba(54,229,255,.6);opacity:0}
 #nova .clip{position:absolute;left:-40%;right:-40%;bottom:18px;top:-30px;overflow:hidden;border-radius:0 0 50% 50%/0 0 14px 14px}
 #nova .bot{position:absolute;left:50%;bottom:0;width:var(--nw);transform:translate(-50%,110%);touch-action:manipulation;pointer-events:auto;cursor:pointer;border:0;padding:0;background:none;-webkit-tap-highlight-color:transparent}
-#nova .bot img{width:100%;height:auto;display:block;transform-origin:50% 100%;filter:drop-shadow(0 10px 18px rgba(0,0,0,.6)) drop-shadow(0 0 16px rgba(54,229,255,.22))}
+#nova .bot img{width:100%;height:auto;display:block;transform-origin:50% 100%;filter:drop-shadow(0 10px 18px rgba(0,0,0,.6)) drop-shadow(0 0 16px rgba(255,110,80,.2))}
 #nova .bot:focus-visible{outline:2px solid #36e5ff;outline-offset:4px;border-radius:12px}
 #nova.idle .bot img{animation:nvBob 3.4s ease-in-out infinite;transform-origin:50% 100%}
 @keyframes nvBob{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-7px) rotate(1.2deg)}}
@@ -64,7 +64,7 @@ function build(){
  pt=h('div','pt');
  var clip=h('div','clip');
  bot=h('button','bot');bot.type='button';bot.setAttribute('aria-label','Chat with Nova, our AI agent');
- bot.innerHTML='<img src="'+IMG+'" alt="Nova, the Temple of Art AI agent" width="310" height="720">';
+ bot.innerHTML='<img src="'+IMG+'" alt="Nova, the Temple of Art AI agent" width="308" height="720">';
  clip.appendChild(bot);
  bub=h('div','bub');bub.setAttribute('role','status');
  bub.innerHTML='<button type="button" class="mn" aria-label="Hide Nova">&minus;</button><b>Nova · AI agent</b><p></p><div class="row"></div>';
