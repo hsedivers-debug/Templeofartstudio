@@ -40,7 +40,7 @@ var css=`
 #nova-face.on{transform:scale(1)}
 #nova-face::after{content:"";position:absolute;right:2px;top:2px;width:12px;height:12px;border-radius:50%;background:#3ef08f;box-shadow:0 0 8px #3ef08f;border:2px solid #0a081e}
 #nova-panel{position:fixed;z-index:55;left:16px;bottom:16px;width:min(380px,calc(100vw - 32px));height:min(560px,calc(100vh - 110px));display:flex;flex-direction:column;
- border-radius:24px;overflow:hidden;background:linear-gradient(165deg,rgba(54,229,255,.12),rgba(138,99,255,.1) 45%,rgba(10,8,30,.96));border:1px solid rgba(54,229,255,.35);
+ border-radius:24px;overflow:hidden;background:linear-gradient(165deg,rgba(54,229,255,.12),rgba(138,99,255,.1) 45%,rgba(10,8,30,0)),#0a081e;border:1px solid rgba(54,229,255,.35);
  box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 40px rgba(54,229,255,.15);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
  opacity:0;transform:translateY(20px) scale(.97);transform-origin:0 100%;transition:opacity .3s,transform .3s;visibility:hidden;font-family:"DM Sans",system-ui,sans-serif;color:#f4f2ff}
 #nova-panel.on{opacity:1;transform:none;visibility:visible}
