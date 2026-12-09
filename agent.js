@@ -54,7 +54,7 @@ var css=`
 @media(prefers-reduced-motion:reduce){#nova.idle .bot img,#nova.idle .pt{animation:none}#nova .bot{transform:translate(-50%,0)}}
 `;
 
-var root,bot,pt,bub,txt,row,face,panel,chat,phase='hidden',bubT,lookT,podOpen=false;
+var root,bot,pt,bub,txt,row,face,panel,chat,phase='hidden',bubT,lookT,podOpen=false,gen=0;
 function h(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
 
 function build(){
@@ -100,13 +100,13 @@ function chatBtn(){return['Chat with me',openPanel,1]}
 function bookBtn(){return['Book a call',function(){bub.classList.remove('on');if(window.openBooking)openBooking();else location.hash='book'}]}
 
 function rise(greet){
- if(phase==='up'||phase==='rising'||podIsOpen())return;phase='rising';root.style.display='';
+ if(phase==='up'||phase==='rising'||podIsOpen())return;phase='rising';root.style.display='';var g=++gen;
  var B=bot.animate?bot:null;
  if(still||!B){bot.style.transform='translate(-50%,0)';pt.style.opacity=.9;pt.style.transform='translateX(-50%) scale(1)';done();return}
  pt.animate([{transform:'translateX(-50%) scale(0)',opacity:0},{transform:'translateX(-50%) scale(1.25)',opacity:1,offset:.6},{transform:'translateX(-50%) scale(1)',opacity:.9}],{duration:700,easing:'ease-out',fill:'forwards'});
  bot.animate([{transform:'translate(-50%,110%)'},{transform:'translate(-50%,110%)',offset:.25},{transform:'translate(-50%,-14%) rotate(-3deg)',offset:.75},{transform:'translate(-50%,0) rotate(0)'}],{duration:1300,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'})
   .finished.then(done,done);
- function done(){bot.getAnimations().forEach(function(a){a.cancel()});pt.getAnimations().forEach(function(a){a.cancel()});pt.style.opacity='';pt.style.transform='';bot.style.transform='translate(-50%,0)';
+ function done(){if(g!==gen)return;bot.getAnimations().forEach(function(a){a.cancel()});pt.getAnimations().forEach(function(a){a.cancel()});pt.style.opacity='';pt.style.transform='';bot.style.transform='translate(-50%,0)';
   root.classList.add('idle');phase='up';
   if(greet){
    say("Hi! I'm Nova, the AI agent of Temple of Art Studio.",[],0);
@@ -126,10 +126,10 @@ function look(){
 }
 function sink(cb){
  if(phase==='hidden'){cb&&cb();return}
- phase='sinking';clearTimeout(lookT);bub.classList.remove('on');root.classList.remove('idle');
+ phase='sinking';clearTimeout(lookT);var g=++gen;bot.getAnimations().forEach(function(a){a.cancel()});pt.getAnimations().forEach(function(a){a.cancel()});bot.style.transform='translate(-50%,0)';bub.classList.remove('on');root.classList.remove('idle');
  if(still||!bot.animate){root.style.display='none';bot.style.transform='';phase='hidden';cb&&cb();return}
  bot.animate([{transform:'translate(-50%,0)'},{transform:'translate(-50%,-8%)',offset:.25},{transform:'translate(-50%,110%)'}],{duration:600,easing:'cubic-bezier(.5,0,.75,0)',fill:'forwards'})
-  .finished.then(function(){root.style.display='none';bot.getAnimations().forEach(function(a){a.cancel()});bot.style.transform='';phase='hidden';cb&&cb()},function(){});
+  .finished.then(function(){if(g!==gen)return;root.style.display='none';bot.getAnimations().forEach(function(a){a.cancel()});bot.style.transform='';phase='hidden';cb&&cb()},function(){});
 }
 function minimize(){setSt('min');sink(function(){face.classList.add('on')})}
 function openPanel(){
@@ -139,7 +139,7 @@ function openPanel(){
  sink(function(){panel.classList.add('on');var i=panel.querySelector('input');if(matchMedia('(min-width:700px)').matches)i.focus({preventScroll:true})});
 }
 function podIsOpen(){var p=document.getElementById('pod');return !!(p&&p.classList.contains('open'))}
-function closePanel(away){panel.classList.remove('on');setTimeout(function(){if(!podIsOpen())rise(false)},away?900:250)}
+function closePanel(away){panel.classList.remove('on');setTimeout(function(){if(!podIsOpen())rise(false)},away?1600:250)}
 
 function start(){
  build();
