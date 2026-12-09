@@ -54,7 +54,7 @@ var css=`
 @media(prefers-reduced-motion:reduce){#nova.idle .bot img,#nova.idle .pt{animation:none}#nova .bot{transform:translate(-50%,0)}}
 `;
 
-var root,bot,pt,bub,txt,row,face,panel,chat,phase='hidden',bubT,lookT,podOpen=false,gen=0;
+var root,bot,pt,bub,txt,row,face,panel,chat,phase='hidden',bubT,lookT,podOpen=false,gen=0,demoOn=false,started=false;
 function h(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
 
 function build(){
@@ -87,6 +87,13 @@ function build(){
   if(open){podOpen=true;if(phase==='up'||phase==='rising')sink()}
   else if(podOpen){podOpen=false;if(st()!=='min'&&!panel.classList.contains('on'))setTimeout(function(){rise(false)},300)}
  }).observe(pod,{attributes:true,attributeFilter:['class']});
+ // the page's own demo chat already does Nova's job: step aside while it is on screen
+ var demo=document.querySelector('.chat[aria-label="AI assistant demo"]');
+ if(demo&&window.IntersectionObserver)new IntersectionObserver(function(es){
+  demoOn=es[es.length-1].isIntersecting;
+  if(demoOn){if(phase==='up'||phase==='rising')sink()}
+  else if(started&&st()!=='min'&&!panel.classList.contains('on')&&!podIsOpen())rise(false);
+ },{threshold:.35}).observe(demo);
  addEventListener('keydown',function(e){if(e.key==='Escape'&&panel.classList.contains('on'))closePanel()});
 }
 
@@ -100,7 +107,7 @@ function chatBtn(){return['Chat with me',openPanel,1]}
 function bookBtn(){return['Book a call',function(){bub.classList.remove('on');if(window.openBooking)openBooking();else location.hash='book'}]}
 
 function rise(greet){
- if(phase==='up'||phase==='rising'||podIsOpen())return;phase='rising';root.style.display='';var g=++gen;
+ if(phase==='up'||phase==='rising'||podIsOpen()||demoOn)return;phase='rising';root.style.display='';var g=++gen;
  var B=bot.animate?bot:null;
  if(still||!B){bot.style.transform='translate(-50%,0)';pt.style.opacity=.9;pt.style.transform='translateX(-50%) scale(1)';done();return}
  pt.animate([{transform:'translateX(-50%) scale(0)',opacity:0},{transform:'translateX(-50%) scale(1.25)',opacity:1,offset:.6},{transform:'translateX(-50%) scale(1)',opacity:.9}],{duration:700,easing:'ease-out',fill:'forwards'});
@@ -147,7 +154,7 @@ function start(){
  if(s==='min'){root.style.display='none';face.classList.add('on');return}
  root.style.display='none';
  // wait for the cookie banner (if shown) so they never overlap
- (function wait(n){if((document.getElementById('toa-cc')||podIsOpen())&&n<120){setTimeout(function(){wait(n+1)},1000);return}rise(true)})(0);
+ (function wait(n){if((document.getElementById('toa-cc')||podIsOpen()||demoOn)&&n<120){setTimeout(function(){wait(n+1)},1000);return}started=true;rise(true)})(0);
 }
 function go(){setTimeout(start,still?600:4200)}
 if(document.readyState==='complete')go();else addEventListener('load',go);
