@@ -794,7 +794,7 @@ let cur=-1;
 function place(i){const r=slabs[i].getBoundingClientRect(),d=els[i],h=Math.min(r.height*1.12,innerHeight*.82),im=d.querySelector('img'),w=h*(im.naturalWidth/im.naturalHeight||.42);
  d.style.height=h+'px';d.style.width=w+'px';let x=r.left+r.width*.5-w*.15;if(x+w>innerWidth-8)x=r.left-w*.7;
  d.style.left=Math.max(8,x)+'px';d.style.top=(r.bottom-h+18)+'px';
- const say=d.querySelector('.say'),right=x+w+260<innerWidth;say.style.left=right?(w*.78)+'px':'auto';say.style.right=right?'auto':(w*.78)+'px'}
+ const say=d.querySelector('.say'),right=x+w+260<innerWidth;say.style.left=right?(w*.78)+'px':'auto';say.style.right=right?'auto':(w*1.02)+'px'}
 const still2=matchMedia('(prefers-reduced-motion: reduce)').matches;let anims=[];
 function stopA(){anims.forEach(a=>a.cancel());anims=[]}
 function peekOf(i){let p=slabs[i].querySelector('.peek');if(!p){p=document.createElement('div');p.className='peek';p.innerHTML='<img alt="">';p.querySelector('img').src=els[i].querySelector('img').src;slabs[i].appendChild(p)}return p}
