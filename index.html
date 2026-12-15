@@ -281,10 +281,8 @@ footer{position:relative;z-index:1;display:flex;justify-content:space-between;fl
 </section>
 
 <section class="sec" id="pricing">
-  <div class="sec-head"><h2>Pricing</h2><p>Clear starting prices for every service. Your exact quote comes after a free consultation, before any work starts.</p></div>
-  <div class="launch"><span class="tg">Launch pricing</span><b>We are opening our doors, so our first clients get launch prices.</b><p>Each starting price is set about 15% below the low end of typical mid-range US rates for that service (checked December 2026). Same quality build, same care. A lower launch price, not a lower standard.</p></div>
+  <div class="sec-head"><h2>Pricing</h2><p>Every project gets its own quote after a free consultation, so you only pay for what your business needs.</p></div>
   <div class="cards" id="plancards"></div>
-  <p class="price-foot" id="pricefoot" hidden>Prices are starting points in US dollars. Monthly AI service or hosting costs, if your project needs them, are quoted separately.</p>
   <div class="quote1" id="noplans"><div class="card"><span class="tg">Every project</span><h3>Priced to fit your business</h3><p>Every business needs something different, so every project gets its own quote after a free consultation. Tell us what you need and we will give you a clear price before any work starts.</p><a class="btn" href="#book">Book a Free Consultation <b>→</b></a></div></div>
 </section>
 
@@ -407,15 +405,7 @@ const WORK=[];
 // Client quotes (with the client's permission): {quote:"", name:"", role:""}
 const QUOTES=[];
 // Pricing plans: {name:"", price:"$___", per:"one-time or /month", items:["",""], note:""}
-const PLANS=[
- {name:"AI Chatbots for Customer Support & Lead Generation",price:"$4,250",per:"one-time build",note:"A chatbot for your website that answers customers and collects leads."},
- {name:"AI Automation & Workflow Optimization",price:"$2,125",per:"per workflow",note:"One repetitive task in your business, automated end to end."},
- {name:"AI Content Creation & Marketing Solutions",price:"$1,019",per:"per month",note:"On-brand content for your website and social media, every month."},
- {name:"Website & AI Integration",price:"$2,550",per:"one-time build",note:"A modern website, or AI features added to the one you have."},
- {name:"Custom AI Agents & Virtual Assistants",price:"$4,250",per:"one-time build",note:"An AI agent built around your process and the tools you use."},
- {name:"Business Intelligence & Data Insights",price:"$6,800",per:"one-time build",note:"Your business data turned into a clear dashboard."},
- {name:"AI Strategy & Consulting",price:"$3,400",per:"per project",note:"A review of your business and a clear plan for where AI fits."}
-];
+const PLANS=[];
 
 const EDIT=new URLSearchParams(location.search).has('edit');if(EDIT)document.body.classList.add('edit');
 const el=(t,c,txt)=>{const n=document.createElement(t);if(c)n.className=c;if(txt!=null)n.textContent=txt;return n};
@@ -431,7 +421,7 @@ const el=(t,c,txt)=>{const n=document.createElement(t);if(c)n.className=c;if(txt
  }
  if(WORK.length||EDIT)document.getElementById('work').hidden=false;
  if(QUOTES.length||EDIT)document.getElementById('reviews').hidden=false;
- if(PLANS.length){document.getElementById('noplans').hidden=true;document.getElementById('pricefoot').hidden=false}
+ if(PLANS.length){document.getElementById('noplans').hidden=true}
 })();
 
 /* ===== BOOKING REQUEST ===== */
@@ -467,7 +457,7 @@ const el=(t,c,txt)=>{const n=document.createElement(t);if(c)n.className=c;if(txt
  const MAIN=['What do you offer?','Can I get a chatbot like you?','How much does it cost?','Book a free consultation','Leave my details'];
  const R=[
   [/\b(book|meeting|meet|appointment|schedule|call me|consult)/,()=>({t:'Happy to set that up. The free consultation is a short talk about your business and where AI can help. Pick a day and time here:',act:['Pick a time',()=>window.openBooking&&openBooking()]})],
-  [/(price|pricing|cost|how much|quote|budget|expensive|cheap|\$)/,()=>({t:'We have launch prices right now. Starting prices: automation from $2,125 per workflow, websites from $2,550, chatbots and custom AI agents from $4,250, content from $1,019 a month. Your exact quote comes after a free consultation, before any work starts.',act:['See all prices',()=>document.getElementById('pricing').scrollIntoView({behavior:'smooth'})],c:['Book a free consultation','Leave my details']})],
+  [/(price|pricing|cost|how much|quote|budget|expensive|cheap|\$)/,()=>({t:'Every project gets its own quote after a free consultation, so you only pay for what your business needs. You get a clear quote before any work starts.',act:['Book a free consultation',()=>window.openBooking&&openBooking()],c:['Leave my details']})],
   [/(how long|timeline|how fast|how soon|weeks|days to|turnaround)/,()=>({t:'It depends on the project. Chatbots, automation, AI content and website AI features are our quick-start services, the fastest to set up. You get a timeline after the free consultation.',c:['Book a free consultation']})],
   [/(like you|one like|my own bot|for my (business|site|website|store|shop|company)|how does this work|this demo)/,()=>({t:'Yes. A chatbot like me can live on your website and answer your customers 24/7, collect leads, and book appointments. Yours would be trained on your own business: your services, hours, prices and questions your customers ask.',c:['How much does it cost?','Book a free consultation']})],
   [/(chat ?bot|bot\b|support|lead|customer service)/,()=>svc('chatbot')],
